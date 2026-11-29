@@ -37,7 +37,7 @@ library(posterior); rhat(matrix(rnorm(4000), ncol = 4))
 
 What does R-hat measure?
 ??
-The ratio of pooled (between plus within chain) variance to within-chain variance. Near 1 when chains agree.
+The square root of the ratio of pooled (between plus within chain) variance to within-chain variance. Near 1 when chains agree.
 ++++
 
 What R-hat value is considered acceptable?

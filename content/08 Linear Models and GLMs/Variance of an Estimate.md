@@ -17,7 +17,7 @@ Clamp a rifle in a vice and fire: the spread of the bullet holes shows how stead
 
 With p = 0.3 and n = 50, the variance of the estimated proportion is 0.3 × 0.7 / 50 = 0.0042, so the standard error is 0.065; the code below confirms both by simulating 100,000 studies. It falls as n rises: quadrupling n halves the standard error. Variances of independent estimates add, var(A − B) = var(A) + var(B), which is how you get the standard error of a difference; two estimates with SEs 0.05 and 0.07 have a difference with SE √(0.05² + 0.07²) = 0.086. For functions of estimates, such as a product of survival rates or a ratio, use the [[Delta Method]] or simulate.
 
-An estimate without its variance cannot be compared, combined or tested, which is why [[Powell and Gale 2015 Ch3]] and Chapter 4 derive variances for both estimates and [[Derived Quantities|derived quantities]] ([[Precision]]). Do not confuse the variance of an estimate with the variance of the data: the first shrinks with n, the second does not.
+An estimate without its variance cannot be compared, combined or tested, which is why [[Powell and Gale 2015 Ch3]] and Chapter 5 derive variances for both estimates and [[Derived Quantities|derived quantities]] ([[Precision]]). Do not confuse the variance of an estimate with the variance of the data: the first shrinks with n, the second does not.
 
 ```r
 p <- 0.3; n <- 50; c(var = p * (1 - p) / n, se = sqrt(p * (1 - p) / n))

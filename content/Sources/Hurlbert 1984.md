@@ -13,7 +13,7 @@ status: seedling
 # Hurlbert 1984
 
 > [!summary] In plain words
-> Pseudoreplication means treating measurements as independent repeats when they are not, like counting the same field three times and pretending it is three fields. This famous paper named the problem, showed how common it was, and explained why it makes results look far more certain than they are. It matters because Ajay visits each point three times, which is exactly why his model gives each point its own baseline (a random intercept for point).
+> Pseudoreplication means treating measurements as independent repeats when they are not, like counting the same field three times and pretending it is three fields. This famous paper named the problem, showed how common it was, and explained why it makes results look far more certain than they are. It matters because Ajay visits each point three times: the October Project Report gave each point its own baseline (a random intercept for point), and the Final Draft combines the three visits into one record per point, citing this paper.
 
 **Citation:** Hurlbert, S. H. 1984. Pseudoreplication and the design of ecological field experiments. *Ecological Monographs* 54(2):187-211. https://doi.org/10.2307/1942661
 
@@ -35,7 +35,7 @@ The paper that named **pseudoreplication**: using inferential statistics to test
 - [[Why a random intercept for point]]
 - [[Hypotheses]]
 - [[Why the point-visit is the sampling unit]]
-- [[Preliminary Results]]: the Oct 13 point variance was 0.20 for focal richness but 0 for all-species richness, so visits to a point were clearly alike for focal species only. The random intercept stays in every model as designed.
+- [[Preliminary Results]]: in the October Project Report, the Oct 13 point variance was 0.20 for focal richness but 0 for all-species richness, so visits to a point were clearly alike for focal species only. The random intercept stayed in every October model as designed.
 
 ## Connections
 - **Part of:** [[MOC 21 - Course Readings|MOC - Course Readings]], [[MOC 23 - Grassland Bird Richness Project|MOC - Grassland Bird Richness Project]]

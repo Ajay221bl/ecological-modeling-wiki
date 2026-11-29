@@ -42,7 +42,7 @@ Every study has limitations. Knowing them, and knowing what each one does to the
 
 > [!question] Check yourself (Q13)
 > Of all the limitations above, which one most limits what you can say about *why properties differ*, and why can no statistical fix solve it?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q13|Q13 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q13|Q13 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[Confounding]], [[Detection Covariates]], [[Hierarchical GAM]], [[Imperfect Detection]], [[Occupancy Model]], [[Roadside Surveys]], [[Spatial Autocorrelation]], [[Spatial Covariance]], [[Spatial Smooths]], [[Underdispersion]]

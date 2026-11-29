@@ -17,7 +17,7 @@ Every photocopy of a painting loses some detail. You can't see the original, but
 
 Akaike (1973) showed that the maximised [[Log-likelihood|log-likelihood]], corrected for the [[Number of Parameters|number of parameters]], estimates this relative distance; that is [[AIC]]. The framework, after Burnham and Anderson, is to build a set of models before seeing the data ([[Candidate Model Set]]), compute AIC for each, rank them, compute an [[Akaike Weight]] for each, and base inference on the whole set. There is no [[Null Hypothesis|null hypothesis]] and no p-value; evidence is relative among the models considered.
 
-It is the philosophy behind [[Multiple Working Hypotheses]] made quantitative ([[Anderson and Burnham 2002]], [[Johnson and Omland 2004]], [[Course Website]]). It borrows Kullback-Leibler information from the information theory of computer science, but its use here is statistical.
+It is the philosophy behind [[Multiple Working Hypotheses]] made quantitative ([[Anderson and Burnham 2002]], [[Johnson and Omland 2004]], [[Course Website]]). It borrows Kullback-Leibler information from information theory, the mathematics of communication and coding, but its use here is statistical.
 
 ## Connections
 - **Builds on:** [[Kullback-Leibler Information]], [[Likelihood]], [[Log-likelihood]], [[Number of Parameters]], [[Null Hypothesis]]

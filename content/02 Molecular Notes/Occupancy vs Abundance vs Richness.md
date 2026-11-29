@@ -15,7 +15,7 @@ status: seedling
 # Occupancy vs Abundance vs Richness
 
 > [!summary] In plain words
-> One field sheet can answer three questions: is a Dickcissel here (occupancy, yes or no), how many Dickcissels (abundance, a count of individuals) and how many kinds of bird (richness, a count of species). Each is a different "state variable", needs its own model and is hit by missed detections in its own way. The project models richness, considered abundance and keeps occupancy for the Final Draft.
+> One field sheet can answer three questions: is a Dickcissel here (occupancy, yes or no), how many Dickcissels (abundance, a count of individuals) and how many kinds of bird (richness, a count of species). Each is a different "state variable", needs its own model and is hit by missed detections in its own way. The project models richness, considered abundance and leaves occupancy as the next step named in the Final Draft.
 
 ## The question
 Why does it matter which of the three a study models, and why did the project choose richness?
@@ -42,7 +42,7 @@ Why does it matter which of the three a study models, and why did the project ch
 4. **So the state variable is chosen before the model.** Hobbs and Hooten stress that a clear question guides which variables and parameters a model needs ([[Hobbs and Hooten 2015 Ch1]], p. 11).
 
 ## So in practice
-Richness is the current response: unique species per point-visit after trimming codes and keeping ground detections. On the 376 model points the site averages are BK 4.73, HO 5.56, DC 6.54, HB 6.64 and CR 7.58, with variance/mean ratios of 0.56 to 0.93, so a [[Poisson Distribution]] is a reasonable start ([[Preliminary Results]], [[Why richness instead of single-species counts]]). Abundance was considered: the [[Distance Bands]] hold individual counts, and a backup idea was Wind effects on [[Dickcissel]] counts, but those are strongly overdispersed (variance/mean about 12) and it is a survey-methods question, not a habitat one ([[Alternatives Considered]]). Occupancy is a Final Draft option after the Nov 3-5 lecture, using detection histories for focal species such as Dickcissel or [[Northern Bobwhite]]; [[Berry et al. 2026]] modelled community occupancy for six declining species. Each step toward realism needs more modelling of detection.
+Richness is the current response: unique species per point across its three visits, after trimming codes and keeping ground detections. On the 376 model points the site averages are BK 9.0, HO 10.3, HB 12.4, DC 12.5 and CR 14.4, with variance/mean ratios of 0.61 to 0.70 at four properties and 1.59 at BK, so a [[Poisson Distribution]] is a reasonable start ([[Project Deep Dive 07 - Every Result Explained]], [[Why richness instead of single-species counts]]). Abundance was considered: the [[Distance Bands]] hold individual counts, and a backup idea was Wind effects on [[Dickcissel]] counts, but those are strongly overdispersed (variance/mean about 12) and it is a survey-methods question, not a habitat one ([[Alternatives Considered]]). Occupancy is the next step named in the Final Draft's Discussion, using detection histories for focal species such as Dickcissel or [[Northern Bobwhite]]; [[Berry et al. 2026]] modelled community occupancy for six declining species. Each step toward realism needs more modelling of detection.
 
 ## What would go wrong otherwise
 - You would read richness as total birds, when it counts kinds, not individuals.

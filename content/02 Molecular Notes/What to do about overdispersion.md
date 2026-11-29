@@ -45,7 +45,7 @@ flowchart TD
 6. **Prefer negative binomial when you need a likelihood** (AIC, simulation, prediction intervals). Quasi-Poisson only rescales standard errors.
 7. **Recheck the new model.** A negative binomial can still be zero-inflated or have a wrong mean.
 
-**A worked example in numbers.** Poisson slope 0.73, SE 0.11, z = 6.5. Dispersion 3.5. Corrected SE = 0.11 × √3.5 = 0.21, z = 3.5. Same estimate, far weaker certainty.
+**A worked example in numbers.** Poisson slope 0.73, SE 0.11, z = 6.6. Dispersion 3.5. Corrected SE = 0.11 × √3.5 = 0.21, z = 3.5. Same estimate, far weaker certainty.
 
 ## So in practice
 In R: `glm(..., family = poisson)` then the dispersion check, then `MASS::glm.nb()` or `glmmTMB(..., family = nbinom2)`, then residual checks again.

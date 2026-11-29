@@ -37,7 +37,7 @@ Effects multiply, so two SDs give 0.65 × 0.65 = 0.42: about 58% fewer focal spe
 Richness is a sum of yes-or-no outcomes (each species found or not, counted at most once), and such a sum has variance Σ p(1 − p), which is smaller than its mean Σ p. A Poisson model assumes the variance equals the mean, so it overstates the uncertainty: its standard errors are too large and its confidence intervals too wide, which makes the results conservative.
 
 ### Q7
-Adding spatial covariance at 0.81 ha raised the [[Log-likelihood|log-likelihood]] by only 0.16 (from −956.21 to −956.05), far less than the extra penalty of 2 units for one more parameter (plus a slightly larger small-sample correction). [[AICc]] rewards fit only when it outweighs the added complexity, so a useless [[Predictor Variable|predictor]] makes the model worse.
+Adding spatial covariance at 0.81 ha raised the [[Log-likelihood|log-likelihood]] by only 0.16 (from −956.21 to −956.05), which lowers −2 log L by only 0.32, far less than the extra penalty of 2 units for one more parameter (plus a slightly larger small-sample correction). [[AICc]] rewards fit only when it outweighs the added complexity, so a useless [[Predictor Variable|predictor]] makes the model worse.
 
 ### Q8
 Tree cover is by far the most important predictor of focal richness. But four models contain tree cover (M3a, M1, M3b and M3c), and M3a and M1 are within 2 units of each other, with M3a’s extra term possibly uninformative. The data are clear about the tree effect but cannot pick a single best model.
@@ -46,7 +46,7 @@ Tree cover is by far the most important predictor of focal richness. But four mo
 “Yes, the counts are [[Underdispersion|underdispersed]], which makes our intervals conservative, and the residuals show weak [[Spatial Autocorrelation|spatial autocorrelation]], which makes them slightly too narrow, so the two partly cancel. A generalized Poisson refit that models the underdispersion gave the same rankings, and the main effects have intervals well away from 1, so the conclusions are robust, though a spatial model would be the next improvement.”
 
 ### Q10
-The model over-predicts richness at points with low and high [[Predicting New Data|predicted values]] and under-predicts at mid-range points. A nonlinear effect, such as a [[Smoother|smooth term]] in a GAM, or a missing predictor could fix it.
+The model over-predicts richness at points with low and high [[Fitted Value|predicted values]] and under-predicts at mid-range points. A nonlinear effect, such as a [[Smoother|smooth term]] in a GAM, or a missing predictor could fix it.
 
 ### Q11
 All species: predicted richness falls from about 14 to about 10 as spatial covariance rises from the strongest tree-grass boundaries to no separation, and rises with tree and scrub cover, so edges and woody cover add species. Focal species: predicted richness falls from about 1.2 to 0.35 as tree cover within 50 m goes from 0% to 100%, so [[Habitat Specialist|grassland specialists]] avoid trees.
@@ -67,7 +67,7 @@ If the mislabeled HO55 record were still present, sorting by date would put the 
 The species must have been present on visit 2, because it was detected before and after, yet it was missed, so detection is imperfect (p \< 1). With a single visit, a non-detection cannot be told apart from absence, so p and ψ cannot be separated.
 
 ## Connections
-- **Concept notes linked in this part:** [[AICc]], [[Biodiversity]], [[Confounding]], [[Focal Species]], [[Habitat Specialist]], [[Log-likelihood]], [[Northern Bobwhite]], [[Numerical Optimization]], [[Predicting New Data]], [[Predictor Variable]], [[Random Intercept]], [[Sampling Effort]], [[Smoother]], [[Spatial Autocorrelation]], [[Spatial Covariance]], [[Species Richness]], [[Underdispersion]]
+- **Concept notes linked in this part:** [[AICc]], [[Biodiversity]], [[Confounding]], [[Fitted Value]], [[Focal Species]], [[Habitat Specialist]], [[Log-likelihood]], [[Northern Bobwhite]], [[Numerical Optimization]], [[Predictor Variable]], [[Random Intercept]], [[Sampling Effort]], [[Smoother]], [[Spatial Autocorrelation]], [[Spatial Covariance]], [[Species Richness]], [[Underdispersion]]
 - **Part of:** [[MOC 27 - Project Deep Dive and Presentation|MOC - Project Deep Dive and Presentation]]
 - **Previous:** [[Project Deep Dive 13 - Glossary]]
 - **Next:** [[Project Deep Dive 15 - References]]

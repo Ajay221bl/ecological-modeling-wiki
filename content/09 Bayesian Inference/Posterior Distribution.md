@@ -22,7 +22,7 @@ It is a compromise between prior and data, weighted by how informative each is, 
 It is the output of every `brm()` fit in the labs ([[Course Website]], [[Hobbs and Hooten 2015 Ch5]]). The posterior is not the truth: it is what the model, prior and data together imply, and a wrong model gives a confident wrong posterior. Nor is the [[Posterior Summary|posterior mean]] "the result"; the distribution is the result and the mean one summary of it.
 
 ![[Prior likelihood posterior.png|700]]
-*What to look at:* the posterior curve, and how it is narrower than either parent.
+*What to look at:* the posterior curve, and how, with the informative prior on the right, it is narrower than either parent.
 
 ```r
 a <- 1 + 3; b <- 1 + 7                                           # Beta(1, 1) prior + 3 successes, 7 failures

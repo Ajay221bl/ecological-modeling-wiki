@@ -14,7 +14,7 @@ status: seedling
 
 A child's growth has a rapid early spurt, then years of slowing growth creeping toward adult height; the fastest growth happens well before half the final size is reached. The **Gompertz function** is an S-shaped growth curve with that lopsided shape: it rises quickly early on and approaches its ceiling slowly. Its formula uses the exponential twice: y = a·exp(−b·e^(−c·x)) ([[Exponential Function]]). a is the [[Asymptote]], b sets where the curve starts, and c is the growth-rate constant.
 
-Its steepest point is at y = a/e ≈ 0.37a, not at a/2 as in the symmetric logistic curve. The code below finds the steepest point numerically for a = 100 and confirms it is at 36.8, then draws the Gompertz beside a symmetric logistic for comparison. The mechanism behind it is a per-capita growth rate that declines exponentially through time, or linearly with log size.
+Its steepest point is at y = a/e ≈ 0.37a, not at a/2 as in the symmetric logistic curve. The code below finds the steepest point numerically for a = 100 and confirms it is close to a/e = 36.8, then draws the Gompertz beside a symmetric logistic for comparison. The mechanism behind it is a per-capita growth rate that declines exponentially through time, or linearly with log size.
 
 It is used for tumour and body growth, and for population models in which [[Density Dependence]] acts on log abundance, common in time-series models of abundance ([[Hobbs and Hooten 2015 Ch2]]). Gompertz and logistic do not differ only in name: their inflection points and tails differ, which matters when fitting growth data ([[Logistic Growth Model]]).
 

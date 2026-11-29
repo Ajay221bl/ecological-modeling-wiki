@@ -24,7 +24,7 @@ A p-value mixes effect size, noise and [[Sample Size|sample size]], so a trivial
 *What to look at:* the shaded tails beyond the observed statistic. Their total area is the p-value.
 
 ```r
-sum(dbinom(9:10, 10, 0.5)); binom.test(9, 10)$p.value
+sum(dbinom(9:10, 10, 0.5)); 2 * sum(dbinom(9:10, 10, 0.5)); binom.test(9, 10)$p.value
 tval <- 2.3; 2 * pt(-abs(tval), df = 20)                    # p for t = 2.3 on 20 df
 set.seed(4); p <- replicate(5000, t.test(rnorm(20))$p.value); mean(p < 0.05); hist(p)     # when H0 is true, p-values are uniform: 5% fall below 0.05
 ```

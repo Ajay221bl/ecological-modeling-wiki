@@ -16,7 +16,7 @@ status: seedling
 
 The code below fits fuel economy against weight and number of cylinders in the built-in `mtcars` data. Because `factor(cyl)` is a factor, `lm()` dummy-codes it automatically, giving one [[Regression Coefficient|coefficient]] for 6 cylinders and one for 8, each compared with 4. The last line reports the number of observations used, the residual standard error and R².
 
-Two cautions. Rows with any missing value are dropped silently, so check `nobs(m)` against the size of your data. And `lm()` is not only for straight lines: it fits any model that is linear in its coefficients, including polynomials, factors and interactions. Tidy tables of its output come from [[tidy()]], and its extension to non-normal responses is `glm()` ([[Generalized Linear Model]], [[Course Website]]).
+Two cautions. Rows with a missing value in any variable of the model are dropped without a warning, so check `nobs(m)` against the size of your data. And `lm()` is not only for straight lines: it fits any model that is linear in its coefficients, including polynomials, factors and interactions. Tidy tables of its output come from [[tidy()]], and its extension to non-normal responses is `glm()` ([[Generalized Linear Model]], [[Course Website]]).
 
 ```r
 m <- lm(mpg ~ wt + factor(cyl), data = mtcars)

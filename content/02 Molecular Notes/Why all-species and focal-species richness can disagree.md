@@ -56,7 +56,7 @@ Even the best scale differed: the largest window for all species, the smallest f
 
 **Watch out.**
 - *"Highest richness = best grassland."* Camp Robinson has the most species and among the fewest focal species.
-- *"Most focal species = intact grassland core."* Bald Knob's points are open and treeless, but near-zero spatial covariance means "no tree-grass contrast", which open farmland also gives. Its focal score is mostly Dickcissel and Bobwhite, which together make up 76% of focal detections.
+- *"Most focal species = intact grassland core."* Bald Knob's points are mostly open and treeless, but near-zero spatial covariance means "no tree-grass contrast", which open farmland also gives. Its focal score is mostly Dickcissel and Eastern Meadowlark, which together make up 78% of its focal detections.
 - *Property differences are tangled with year, dates and observers* ([[Why site and year cannot be separated]]). The point-level habitat effects are the stronger evidence.
 
 ```r

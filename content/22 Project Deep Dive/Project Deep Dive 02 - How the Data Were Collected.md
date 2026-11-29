@@ -108,7 +108,7 @@ So if Camp Robinson has more species, it could be because of its habitat, its ma
 | `PtNum`                           | Survey point. The leading letters are the property (BK, CR, DC, HB, HO); the numbers identify the point |
 | `Survey`                          | Survey round within the season (1, 2 or 3)                                                              |
 | `StartTime`                       | Time the count began                                                                                    |
-| `Wind`, `Sky`                     | Detection conditions (Section [[Project Deep Dive 02 - How the Data Were Collected#2.3 Detection conditions: wind and sky|2.3]])                                                                      |
+| `Wind`, `Sky`                     | Detection conditions (Section [[Project Deep Dive 02 - How the Data Were Collected#2.3 Detection conditions: wind and sky\|2.3]])                                                                      |
 | `SpeciesCode`                     | Four-letter species code                                                                                |
 | `Dist_50`, `Dist_100`, `Dist_400` | Individuals counted 0 to 50 m, 51 to 100 m and 101 to 400 m from the point                              |
 | `FlyOver`                         | Individuals seen only flying over                                                                       |
@@ -127,7 +127,7 @@ The file also has field vegetation columns (`ROBEL_AVG`, `DENS_NO101`, `DENS_101
 
 **Quirks that the wrangling script handles.** Real data always have a few problems. Yours had five.
 
-1. **Stray spaces in codes.** Two [[Four-Letter Species Codes|species codes]] (” FISP” and “EUST”) and one observer code (“EAL”) contain a space. To a computer, ” FISP” and “FISP” are different words, so the raw file shows 91 species codes instead of 89. The `read_csv()` function used in your script removes spaces at the start and end of text by default, and the script’s `str_trim()` then makes sure. That second step also protects you if the file is ever read another way: base R’s `read.csv()` keeps the spaces and finds 91 codes (from the data).
+1. **Stray spaces in codes.** Two [[Four-Letter Species Codes|species codes]] (” FISP” and “EUST ”) and one observer code (“EAL ”) contain a space. To a computer, ” FISP” and “FISP” are different words, so the raw file shows 91 species codes instead of 89. The `read_csv()` function used in your script removes spaces at the start and end of text by default, and the script’s `str_trim()` then makes sure. That second step also protects you if the file is ever read another way: base R’s `read.csv()` keeps the spaces and finds 91 codes (from the data).
 
 2. **Missing counts.** Despite “NAOMIT” (NA omitted) in the file name, `Dist_50` is missing once (an American Crow record at HB94 with 2 birds at 101 to 400 m) and `FlyOver` five times. The script treats a missing band count as 0 when adding up the bands, so those records still count correctly.
 
@@ -143,7 +143,7 @@ The file also has field vegetation columns (`ROBEL_AVG`, `DENS_NO101`, `DENS_101
 
 > [!question] Check yourself (Q2)
 > Fixing HO55 raised its all-species richness from 10 to 12 but left its focal richness at 2, and its mean wind and sky stayed the same, so the focal results did not change at all. What does that tell you about the species recorded on the real July 6 visit?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q2|Q2 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q2|Q2 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[Breeding Season Timing]], [[Confounding]], [[Distance Bands]], [[Four-Letter Species Codes]], [[Plant Functional Groups]], [[Point Count Survey]], [[README]], [[Random Intercept]], [[Roadside Surveys]], [[Spatial Covariance]]

@@ -12,7 +12,7 @@ status: seedling
 
 # Median
 
-Line up a class by height and pick the person standing in the middle. That person's height is the **median**: the middle value once the data are *sorted* (arranged from smallest to largest), so that half the observations lie below it and half above. If a basketball player [[Joins|joins]] the end of the line, the middle person barely changes. With an even number of people there is no single middle person, so you average the two in the middle. In general, with n sorted values the median sits at position (n + 1) / 2.
+Line up a class by height and pick the person standing in the middle. That person's height is the **median**: the middle value once the data are *sorted* (arranged from smallest to largest), so that half the observations lie below it and half above. If a basketball player joins the end of the line, the middle person barely changes. With an even number of people there is no single middle person, so you average the two in the middle. In general, with n sorted values the median sits at position (n + 1) / 2.
 
 Here is why it matters. Five foxes have [[Home Range|home ranges]] of 2, 3, 3, 5 and 37 km². The middle (third) value is 3, so the median is 3 km². The [[Mean]] is 50 / 5 = 10 km², bigger than four of the five foxes, so it describes almost nobody. Now replace 37 with 370: the median stays at 3 while the mean jumps to 76.6. The median only asks "which value is in the middle?", so how far away the extremes are makes no difference. The mean is a balance point, and a far-away value sits on a long lever that tips it a lot. A summary that extreme values cannot throw off is called *robust*. For an even count, such as 2, 3, 5 and 9, the median is (3 + 5) / 2 = 4.
 
@@ -32,7 +32,7 @@ summary(range_km)  # min, quartiles, median, mean, max together
 
 ## Connections
 - **Builds on:** [[Mean]]
-- **Leads to:** [[Quantile]], [[Boxplot]], [[Outlier]], [[Joins]], [[Home Range]]
+- **Leads to:** [[Quantile]], [[Boxplot]], [[Outlier]], [[Home Range]]
 - **See also:** [[Observation]]
 - **Part of:** [[MOC 01 - Basics from Zero|MOC - Basics from Zero]], molecular note [[Mean, Median and Mode]]
 

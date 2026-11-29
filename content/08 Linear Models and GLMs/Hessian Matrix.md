@@ -14,7 +14,7 @@ status: seedling
 
 # Hessian Matrix
 
-On a needle-like summit, one step sideways drops you a long way, so you know exactly where the top is; on a broad [[Asymptote|plateau]] you can wander without losing height, so the top's location is vague. The **Hessian matrix** measures that sharpness in every direction: it holds the curvatures of the [[Log-likelihood|log-likelihood]] surface at its peak. At the [[Maximum Likelihood Estimation|maximum likelihood estimate]] the slope of the log-likelihood is zero, and the second [[Derivative]] measures how quickly it falls away. Strong curvature means a lot of information and a small standard error. For one parameter, SE = 1 / √(curvature of the [[Negative Log-likelihood|negative log-likelihood]]). For several, the second derivatives form a matrix, the Hessian, and its inverse is the [[Variance-Covariance Matrix]] of the estimates. Statisticians call this curvature "information" (Fisher information).
+On a needle-like summit, one step sideways drops you a long way, so you know exactly where the top is; on a broad plateau you can wander without losing height, so the top's location is vague. The **Hessian matrix** measures that sharpness in every direction: it holds the curvatures of the [[Log-likelihood|log-likelihood]] surface at its peak. At the [[Maximum Likelihood Estimation|maximum likelihood estimate]] the slope of the log-likelihood is zero, and the second [[Derivative]] measures how quickly it falls away. Strong curvature means a lot of information and a small standard error. For one parameter, SE = 1 / √(curvature of the [[Negative Log-likelihood|negative log-likelihood]]). For several, the second derivatives form a matrix, the Hessian, and its inverse is the [[Variance-Covariance Matrix]] of the estimates. Statisticians call this curvature "information" (Fisher information).
 
 In the code below, `optim()` with `hessian = TRUE` fits a Poisson mean to 60 counts. One over the [[Square Root|square root]] of the Hessian gives a standard error that matches the theoretical √(λ̂/n), and `glm()` reports its own standard error from the same inverse information, on the log scale ([[Standard Error]], [[Variance of an Estimate]]).
 
@@ -28,7 +28,7 @@ m <- glm(y ~ 1, family = poisson); sqrt(diag(vcov(m)))            # SE on the lo
 ```
 
 ## Connections
-- **Builds on:** [[Maximum Likelihood Estimation]], [[Derivative]], [[Asymptote]], [[Log-likelihood]], [[Negative Log-likelihood]], [[Square Root]]
+- **Builds on:** [[Maximum Likelihood Estimation]], [[Derivative]], [[Log-likelihood]], [[Negative Log-likelihood]], [[Square Root]]
 - **Leads to:** [[Standard Error]], [[Wald Confidence Interval]], [[Convergence Warnings]], [[Variance of an Estimate]]
 - **Part of:** [[MOC 07 - Likelihood and Estimation|MOC - Likelihood and Estimation]]
 

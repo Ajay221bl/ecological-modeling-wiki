@@ -35,7 +35,7 @@ status: seedling
 | 71% | +0.99 | about one SD more tree than average |
 | 100% | +1.83 | almost two SD above average |
 
-Now every habitat effect is "per SD", and the rate ratios in your paper (tree 0.65, spatial covariance 0.94, scrub 1.05) are directly comparable ([[Rate Ratio]]).
+Now every habitat effect is "per SD", and the rate ratios in your paper (tree 0.65 for focal species; spatial covariance 0.94 and scrub 1.05 for all species) are directly comparable ([[Rate Ratio]]).
 
 **Why do it.** Three reasons. Effects become comparable across predictors. The intercept becomes the expected value at an *average* point, which is meaningful, instead of at "0% tree and 0 covariance". And model fitting is more stable when predictors are on similar scales, which helps [[glmer()]] converge.
 

@@ -48,7 +48,7 @@ The fixed choice paid off for H1: it gives a named answer per property. In the t
 ## What would go wrong otherwise
 - `(1|Site)` would estimate one shaky variance from 5 sites, might give a singular fit warning ([[Convergence Warnings|Singular Fits and Convergence Warnings]]), and would not give direct site-by-site comparisons for H1.
 - It would also imply that the five properties are a random sample from a wider population, which they are not; they were chosen for the original study.
-- Treating point as fixed instead would waste 415 parameters ([[Why a random intercept for point]]).
+- Treating point as fixed instead would waste 375 parameters ([[Why a random intercept for point]]).
 
 ## Connections
 - **Related:** [[Why site identity is a weak test of a habitat hypothesis]], [[Why site and year cannot be separated]], [[Partial Pooling]]

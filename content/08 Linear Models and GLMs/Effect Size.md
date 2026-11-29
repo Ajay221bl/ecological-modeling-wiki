@@ -23,7 +23,7 @@ Judge an effect size against biology: what change would matter to the population
 ```r
 set.seed(6); big_n <- data.frame(g = rep(0:1, each = 50000)); big_n$y <- 10 + 0.02 * big_n$g + rnorm(1e5)
 round(summary(lm(y ~ g, big_n))$coefficients[2, c(1, 4)], 4)       # effect 0.02 (trivial), p tiny
-small_n <- data.frame(g = rep(0:1, each = 6)); small_n$y <- 10 + 1 * small_n$g + rnorm(12)
+set.seed(10); small_n <- data.frame(g = rep(0:1, each = 6)); small_n$y <- 10 + 1 * small_n$g + rnorm(12)
 round(summary(lm(y ~ g, small_n))$coefficients[2, c(1, 4)], 3)     # effect about 1 (large), p may exceed 0.05
 ```
 

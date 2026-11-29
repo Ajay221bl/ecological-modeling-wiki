@@ -13,7 +13,7 @@ status: seedling
 
 # Trend Surface Analysis
 
-**Trend surface analysis** adds a polynomial of the x and y coordinates as predictors, capturing broad spatial gradients in the response ([[Polynomial|Polynomial Regression]]). A first-order surface, y ~ x + y, is a tilted plane; second order adds x², y² and x·y for a dome or saddle; third order adds more. It captures large-scale trends, not local patches ([[Spatial Scale]]), and removing a trend can make the remaining residuals more stationary ([[Stationarity]]).
+**Trend surface analysis** adds a polynomial of the x and y coordinates as predictors, capturing broad spatial gradients in the response ([[Polynomial|Polynomial Regression]]). A first-order surface, response ~ x + y, is a tilted plane; second order adds x², y² and x·y for a dome or saddle; third order adds more. It captures large-scale trends, not local patches ([[Spatial Scale]]), and removing a trend can make the remaining residuals more stationary ([[Stationarity]]).
 
 Diniz-Filho et al. list trend surfaces and partial regression as ways to account for macro-scale structure, shifting the explanation toward local scales ([[Diniz-Filho et al. 2003]], [[Variance Partitioning]]). In the code below [[Species Richness|richness]] that peaks in the middle of the north-south axis is fitted with a plane (R² = 0.47) and a quadratic surface (R² = 0.55), and the quadratic is better by 26 AIC units.
 

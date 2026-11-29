@@ -16,7 +16,7 @@ A shaky hand on a lever: if the lever magnifies movement five-fold, a 1 mm tremo
 
 An example: a log-scale estimate b = 0.5 has SE 0.1, and you want the SE of exp(b). The derivative of exp(b) is exp(b) = 1.65, so the SE is about 1.65 × 0.1 = 0.165, and the code below confirms it by simulation. With b = 1 and SE 0.2 it would be e × 0.2 = 0.54. The code also finds the SE of the product of two independent survival rates, 0.8 and 0.6, by the delta method and by simulation, and the two agree.
 
-It is an approximation, good when the SE is small relative to the curvature of g. Alternatives are to transform an interval's endpoints for one parameter ([[Back-transformation]]), to simulate from the estimates' [[Multivariate Distribution|multivariate]] normal, to use the [[Bootstrap]], or to go Bayesian, where [[Derived Quantities]] come free from the [[Posterior Draws|posterior draws]] ([[Powell and Gale 2015 Ch4]], [[Hobbs and Hooten 2015 Ch8]]). The common slip is applying the function to the SE: exp(SE) is not the SE of exp(estimate).
+It is an approximation, good when the SE is small relative to the curvature of g. Alternatives are to transform an interval's endpoints for one parameter ([[Back-transformation]]), to simulate from the estimates' [[Multivariate Distribution|multivariate]] normal, to use the [[Bootstrap]], or to go Bayesian, where [[Derived Quantities]] come free from the [[Posterior Draws|posterior draws]] ([[Powell and Gale 2015|Powell and Gale 2015 Ch5]], [[Hobbs and Hooten 2015 Ch8]]). The common slip is applying the function to the SE: exp(SE) is not the SE of exp(estimate).
 
 ```r
 b <- 0.5; se <- 0.1; exp(b) * se                                   # delta method: 0.165

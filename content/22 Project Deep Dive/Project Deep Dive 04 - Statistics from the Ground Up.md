@@ -265,15 +265,15 @@ The random intercept absorbs *every* property-level difference at once: manageme
 
 > [!question] Check yourself (Q4)
 > In model M3c, the intercept is 2.470. What is the expected all-species richness, in species, at a point with average habitat on an average property, surveyed on calm, clear mornings? Why is this different from the 11.29 quoted in Section [[Project Deep Dive 04 - Statistics from the Ground Up#4.8 Rate ratios: how to read a Poisson coefficient|4.8]]?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q4|Q4 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q4|Q4 in Part 14]]
 
 > [!question] Check yourself (Q5)
 > Focal richness has a rate ratio of 0.65 per SD of tree cover. A point has tree cover 2 SDs above average. Compared with an otherwise identical point with average tree cover, what is its expected focal richness, as a multiplier and as a percent change?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q5|Q5 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q5|Q5 in Part 14]]
 
 > [!question] Check yourself (Q6)
 > Why is species richness expected to be underdispersed relative to a Poisson distribution, and what does underdispersion do to the confidence intervals of a Poisson model?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q6|Q6 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q6|Q6 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[Complete Pooling]], [[Confidence Interval]], [[Convergence]], [[Convergence Warnings]], [[Detection Covariates]], [[Effect Size]], [[Equation of a Line]], [[Expected Value]], [[Factorial]], [[Fixed Effect]], [[Focal Species]], [[GLMM]], [[Generalized Linear Model]], [[Homogeneity of Variance]], [[Independence of Observations]], [[Interpreting Poisson Coefficients]], [[Laplace Approximation]], [[Least Squares]], [[Linear Model]], [[Linear Predictor]], [[Link Function]], [[Log Link]], [[Log-likelihood]], [[Maximum Likelihood Estimation]], [[Mean]], [[Model Selection]], [[No Pooling]], [[Normal Distribution]], [[Null Model]], [[Numerical Optimization]], [[Overdispersion]], [[Parameter Estimation]], [[Partial Pooling]], [[Poisson Distribution]], [[Predictor Variable]], [[Probability Distribution]], [[Random Effect]], [[Random Intercept]], [[Random Variable]], [[Rate Ratio]], [[Residual Sum of Squares]], [[Sampling Unit]], [[Shrinkage]], [[Spatial Covariance]], [[Species Richness]], [[Square Root]], [[Standard Deviation]], [[Standard Error]], [[Standardizing]], [[Statistical Model]], [[Stochastic Component]], [[Underdispersion]], [[check_overdispersion()]], [[lmer()]]

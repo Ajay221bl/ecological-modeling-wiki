@@ -45,8 +45,8 @@ coef(lm(y ~ x)); min(predict(lm(y ~ x)))                      # the straight lin
 min(predict(glm(y ~ x, family = poisson), type = "response")) # the Poisson GLM never does
 ```
 
-**Use it.** A linear model of focal richness gives intercept 0.97 and slope −0.40 per SD of tree cover. (1) What does it predict at +2.5 SD? (2) What does a Poisson model with intercept log(0.97) and rate ratio 0.65 predict there?
-*Answers:* (1) 0.97 − 0.40 × 2.5 = −0.03 species, impossible. (2) 0.97 × 0.65^2.5 = 0.33 species, small but positive.
+**Use it.** A linear model of focal richness on your data, `lm(CumFocalRichness ~ Tree50_z)`, gives intercept 0.97 and slope −0.47 per SD of tree cover. (1) What does it predict at +2.5 SD, a point with more trees than any you surveyed (your maximum is about +1.8 SD)? (2) What does a Poisson model with intercept log(0.97) and rate ratio 0.65 predict there?
+*Answers:* (1) 0.97 − 0.47 × 2.5 = −0.21 species, impossible. (2) 0.97 × 0.65^2.5 = 0.33 species, small but positive.
 
 **Explain it back:** name three ways a bell curve misdescribes bird counts, and how the Poisson fixes each.
 

@@ -151,12 +151,12 @@ Both best models were [[Underdispersion|underdispersed]] (dispersion ratios 0.73
 | All species higher with more tree cover?  | Yes, slightly                                                                    | Tree cover 1.05 per SD (CI 1.01 to 1.08); scrub also 1.05                                                     |
 | Focal species lower with more tree cover? | Yes, strongly                                                                    | Tree cover 0.65 per SD (CI 0.56 to 0.75)                                                                      |
 | Focal species higher in cores?            | Suggested but not clear                                                          | Spatial covariance 1.15 per SD at 0.81 ha, CI 0.99 to 1.34                                                    |
-| Best scale for spatial covariance?        | Largest (65.61 ha) for all species; smallest (0.81 ha) for focal species, weakly | Model rankings in Section [[Project Deep Dive 07 - Every Result Explained#7.4 Model selection|7.4]]                                                                                 |
+| Best scale for spatial covariance?        | Largest (65.61 ha) for all species; smallest (0.81 ha) for focal species, weakly | Model rankings in Section [[Project Deep Dive 07 - Every Result Explained#7.4 Model selection\|7.4]]                                                                                 |
 | Is anything left for property?            | Yes, especially for focal species, but it cannot be interpreted                  | Property is [[Confounding\|confounded]] with year, dates and partly observers                                                  |
 
 > [!question] Check yourself (Q11)
 > Using Figure 7.3 and the table in Section [[Project Deep Dive 07 - Every Result Explained#7.6 Predicted richness across the habitat gradients|7.6]], explain in one sentence each why the all-species and focal results support the “edges add species, specialists avoid trees” story.
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q11|Q11 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q11|Q11 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[AICc]], [[Confounding]], [[Convergence]], [[Convergence Warnings]], [[Delta AIC]], [[Evidence Ratio]], [[Focal Species]], [[Interpreting Poisson Coefficients]], [[Model Selection]], [[Northern Bobwhite]], [[Null Model]], [[Overdispersion]], [[Predicting New Data]], [[Predictor Variable]], [[Rate Ratio]], [[Spatial Autocorrelation]], [[Spatial Covariance]], [[Spatial Scale]], [[Underdispersion]], [[Writing Results Sections]]

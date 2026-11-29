@@ -34,7 +34,7 @@ status: seedling
 The blend for a random intercept is roughly: estimate = w × (group's own mean) + (1 − w) × (overall mean), with w = σ²_b / (σ²_b + σ²/n). Here σ²_b is how much groups really differ, σ² the noise within a group, and n the group's sample size. Example: groups truly differ with σ²_b = 4, noise σ² = 100. A group with n = 5 has w = 4 / (4 + 20) = 0.17, so its estimate stays close to the overall mean. A group with n = 100 has w = 4 / (4 + 1) = 0.80, so it mostly keeps its own mean.
 
 ![[Partial pooling shrinkage.png|700]]
-*What to look at:* the arrows from each site's own estimate to its pooled estimate are long for sites with 2 or 3 observations and short for sites with 20 or more.
+*What to look at:* the arrows from each site's own estimate to its pooled estimate are long for sites with 3 to 5 observations and short for sites with 20 or more.
 
 **In your project.** The property effects come from partial pooling. Your properties have 35 to 94 points each, so pooling is mild, and Camp Robinson, with only 35 points, is pulled the most. Raw property means relative to the overall mean of 11.3 species are BK 0.80, CR 1.28, DC 1.11, HB 1.10, HO 0.91. The null model's estimates are 0.82, 1.19, 1.05, 1.05, 0.93: every one sits closer to 1. Part of that gap is pooling and part is the model adjusting for wind and sky, so don't read the whole gap as shrinkage. Adding habitat pulls them closer still (all species, M3c: 0.89 to 1.11) ([[Project Deep Dive 04 - Statistics from the Ground Up]]).
 
@@ -48,7 +48,7 @@ The blend for a random intercept is roughly: estimate = w × (group's own mean) 
 ```r
 w <- function(sb2, s2, n) sb2 / (sb2 + s2 / n)
 c(n5 = w(4, 100, 5), n100 = w(4, 100, 100))              # 0.17 and 0.80
-round(c(BK = 9.00, CR = 14.40, DC = 12.54, HB = 12.44, HO = 10.30) / 11.29, 2)   # raw ratios to the overall mean
+round(c(BK = 9.00, CR = 14.40, DC = 12.54, HB = 12.44, HO = 10.30) / 11.26, 2)   # raw ratios to the overall mean
 library(lme4)
 m <- lmer(Reaction ~ Days + (Days | Subject), data = sleepstudy)
 L <- lmList(Reaction ~ Days | Subject, data = sleepstudy)

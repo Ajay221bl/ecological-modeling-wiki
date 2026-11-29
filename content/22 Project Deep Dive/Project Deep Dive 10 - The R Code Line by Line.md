@@ -152,7 +152,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 | 28          | Load librarian                                                                                                                                                                                                                                |
 | 31 to 34    | `shelf()` installs (if needed) and loads the tidyverse and here. `lib = tempdir()` puts any newly installed package in a temporary folder; `quiet = TRUE` reduces messages                                                                    |
 | 37          | `DataPath` holds the data folder’s name, used to build file paths                                                                                                                                                                             |
-| 39 to 42    | `focalSpecies`: the [[Focal Species|six focal species]] codes, used later to count focal richness                                                                                                                                                               |
+| 39 to 42    | `focalSpecies`: the [[Focal Species\|six focal species]] codes, used later to count focal richness                                                                                                                                                               |
 
 ### Lines 44 to 61: load and look at the data
 
@@ -179,9 +179,9 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                 |
 |-------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| 49 to 50    | Read the bird file into `rawDat`. `here(DataPath, "...csv")` [[Joins|joins]] the project folder, the data folder and the file name into a [[Absolute Path|full path]] |
+| 49 to 50    | Read the bird file into `rawDat`. `here(DataPath, "...csv")` joins the project folder, the data folder and the file name into a [[Absolute Path\|full path]] |
 | 53 to 54    | Read the habitat file into `habDat`                                                                                                       |
-| 60          | `str()` shows the structure: the numbers of [[Data Table Rows and Columns|rows and columns]] and each column’s type                                                       |
+| 60          | `str()` shows the structure: the numbers of [[Data Table Rows and Columns\|rows and columns]] and each column’s type                                                       |
 | 61          | List the point names, sorted, as a quick look at the codes                                                                                |
 
 ### Lines 63 to 72: clean the codes and add the property
@@ -201,7 +201,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                                                                                                                                                                                                                           |
 |-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 68 to 72    | `mutate()` changes three columns and saves the result back into `rawDat`. `str_trim()` removes spaces at both ends of `SpeciesCode` and `Obs` (a safety net, since `read_csv()` already trims by default; Section [[Project Deep Dive 02 - How the Data Were Collected#2.6 The two data files and their quirks|2.6]]). `str_extract(PtNum, "^[A-Za-z]+")` pulls out the letters at the start of the point name: `^` means “start of the text”, `[A-Za-z]` means “any letter” and `+` means “one or more”, so “BK1001” becomes “BK” |
+| 68 to 72    | `mutate()` changes three columns and saves the result back into `rawDat`. `str_trim()` removes spaces at both ends of `SpeciesCode` and `Obs` (a safety net, since `read_csv()` already trims by default; Section [[Project Deep Dive 02 - How the Data Were Collected#2.6 The two data files and their quirks\|2.6]]). `str_extract(PtNum, "^[A-Za-z]+")` pulls out the letters at the start of the point name: `^` means “start of the text”, `[A-Za-z]` means “any letter” and `+` means “one or more”, so “BK1001” becomes “BK” |
 
 ### Lines 74 to 84: keep birds detected on the ground
 
@@ -221,8 +221,8 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                                          |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 82 to 83    | `GroundCount` adds up the three [[Distance Bands|distance bands]]. `coalesce(x, 0)` replaces a missing value with 0, because in R anything plus `NA` is `NA`                          |
-| 84          | Keep records with at least one bird on the ground. This drops the 119 fly-over-only records but keeps the 90 records with birds both on the ground and flying over |
+| 82 to 83    | `GroundCount` adds up the three [[Distance Bands\|distance bands]]. `coalesce(x, 0)` replaces a missing value with 0, because in R anything plus `NA` is `NA`                          |
+| 84          | Keep records with at least one bird on the ground. This drops 119 records (117 fly-over-only records and 2 with every count 0) but keeps the 90 records with birds both on the ground and flying over |
 
 ### Lines 86 to 96: list every point-visit
 
@@ -354,7 +354,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                                                                                                                                                                 |
 |-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 152 to 153  | Join the habitat values to every visit, matching on `PtNum`                                                                                                                                                                                                                                                                                                               |
-| 154 to 155  | Keep only rows where all five habitat covariates are present, so every model uses the same 376 points (Section [[Project Deep Dive 05 - Choosing Among Models with AICc#5.11 Every model must use the same rows|5.11]])                                                                                                                                                                                                                                                      |
+| 154 to 155  | Keep only rows where all five habitat covariates are present, so every model uses the same 376 points (Section [[Project Deep Dive 05 - Choosing Among Models with AICc#5.11 Every model must use the same rows\|5.11]])                                                                                                                                                                                                                                                      |
 | 160 to 164  | [[Standardizing\|Standardize]] the five habitat columns. `across()` applies the same function to each; `~ as.numeric(scale(.x))` is a short way to write a function, where `.x` stands for each column in turn; `scale()` subtracts the mean and divides by the SD; `as.numeric()` turns its output into a plain vector; `.names = "{.col}_z"` names the new columns, for example `Tree50_z` |
 | 165 to 166  | Make `Site` and `Survey` factors (categories)                                                                                                                                                                                                                                                                                                                             |
 | 168 to 175  | Sanity checks: 1,130 visits at 376 points, points and visits per property, and no missing values                                                                                                                                                                                                                                                                          |
@@ -394,7 +394,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                                                  |
 |-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 180 to 193  | Comments explaining why visits are combined, and the two points with an extra visit (DC67 and HO55; Section [[Project Deep Dive 02 - How the Data Were Collected#2.6 The two data files and their quirks|2.6]])                                                                                                                                           |
+| 180 to 193  | Comments explaining why visits are combined, and the two points with an extra visit (DC67 and HO55; Section [[Project Deep Dive 02 - How the Data Were Collected#2.6 The two data files and their quirks\|2.6]])                                                                                                                                           |
 | 196         | Drop the single mislabeled HO55 record. The condition inside `!( )` is TRUE only for the row that matches all three parts (`&` means AND), so `filter()` removes exactly that row                                                                          |
 | 197         | Sort each point’s visits by date                                                                                                                                                                                                                           |
 | 198         | `distinct(PtNum, Survey, .keep_all = TRUE)` keeps the first row for each point and round, which after sorting is the earliest visit of the round. This is the “first visit” rule; for DC67 it keeps June 7. `.keep_all = TRUE` keeps all the other columns |
@@ -436,7 +436,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                                                                                                |
 |-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 208 to 210  | Start again from the ground records. Their dates are still text and their survey round a number, so convert both to match `ptVisits`                                                                                                                                                                     |
+| 208 to 210  | Start again from the ground records. Their dates are still text and their survey round a number, so convert the dates to real dates and the round to text. Line 211 also turns the round in `ptVisits` (a factor) into text, so the two match                                                                                                                                                                     |
 | 211 to 212  | `semi_join()` keeps only the ground records that belong to a kept visit (matching point, date and round) without adding any columns                                                                                                                                                                      |
 | 213 to 216  | For each point, count the different species across its kept visits (`CumRichness`) and the different focal species (`CumFocalRichness`)                                                                                                                                                                  |
 | 221 to 228  | One row per point. Grouping by `PtNum` *and* by columns that never change within a point (site, year, roadside, coordinates, raw habitat) is a trick to keep those columns, since `summarize()` keeps only grouping columns and new summaries. It records the number of visits and the mean wind and sky |
@@ -465,7 +465,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                      |
 |-------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| 235 to 239  | Standardize the habitat covariates again, now across the 376 points, so each [[Point Count Survey\|point counts]] once. These `_z` columns are the ones the models use |
+| 235 to 239  | Standardize the habitat covariates again, now across the 376 points, so each point counts once. These `_z` columns are the ones the models use |
 | 242 to 248  | Sanity checks: 376 rows, points and mean richness per property, and no missing values                                                          |
 
 ## 10.4 The analysis script
@@ -504,7 +504,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 | **Line(s)** | **What it does, and why**                                                                                            |
 |-------------|----------------------------------------------------------------------------------------------------------------------|
 | 5 to 14     | Purpose: the question, the two responses, and the model structure ([[Random Intercept\|random intercept]] for property, mean wind and sky) |
-| 16 to 22    | The changes made after Dr. Roberts’ feedback on the Project Report (Part [[Project Deep Dive 11 - How the Project Changed and Why|11]])                                         |
+| 16 to 22    | The changes made after Dr. Roberts’ feedback on the Project Report (Part [[Project Deep Dive 11 - How the Project Changed and Why\|11]])                                         |
 | 24 to 26    | Citation pointer                                                                                                     |
 
 ### Lines 28 to 66: preparations
@@ -555,7 +555,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 |-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 32 to 37    | Install librarian if needed, then load it (as in the wrangling script)                                                                                                                                                                                         |
 | 40 to 48    | Install if needed and load the packages: tidyverse (data handling, plots), lme4 (`glmer()`), MuMIn (`model.sel()`, [[AICc]]), performance (`check_overdispersion()`), DHARMa (simulated residuals, Moran’s I), glmmTMB (generalized Poisson) and here (file paths) |
-| 52          | `set.seed(580)` fixes R’s [[Random Numbers and set.seed()|random number generator]], so DHARMa’s simulations and the jittered plot points come out the same on every run                                                                                                                         |
+| 52          | `set.seed(580)` fixes R’s [[Random Numbers and set.seed()\|random number generator]], so DHARMa’s simulations and the jittered plot points come out the same on every run                                                                                                                         |
 | 55 to 57    | Folder names                                                                                                                                                                                                                                                   |
 | 61 to 62    | Create the Results and Figures folders if they do not exist; `showWarnings = FALSE` stays quiet if they do                                                                                                                                                     |
 | 66          | `source()` runs the whole wrangling script, which creates `ptClean`                                                                                                                                                                                            |
@@ -671,7 +671,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 |-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 117 to 125  | Comments listing the eight models                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 126 to 134  | `habTerms`: a named vector holding the habitat part of each model’s formula. Each ends in “+” so the shared terms can be added after it; M0’s is empty                                                                                                                                                                                                                                                                             |
-| 138 to 152  | `fitCandidates()` fits the whole set for one response. Line 141 pastes the response, “~”, each habitat part and “WindMean + SkyMean + (1\|Site)” into eight formulas at once (for M1 and all species: `CumRichness ~ Tree50_z + Scrub50_z + WindMean + SkyMean + (1|Site)`). Lines 146 to 148 fit each formula with `glmer()`: Poisson family, data `ptClean`, [[Convergence Warnings|bobyqa]] [[Numerical Optimization|optimizer]]. The result is a [[Lists in R|named list]] of eight fitted models |
+| 138 to 152  | `fitCandidates()` fits the whole set for one response. Line 141 pastes the response, “~”, each habitat part and “WindMean + SkyMean + (1\|Site)” into eight formulas at once (for M1 and all species: `CumRichness ~ Tree50_z + Scrub50_z + WindMean + SkyMean + (1|Site)`). Lines 146 to 148 fit each formula with `glmer()`: Poisson family, data `ptClean`, [[Convergence Warnings\|bobyqa]] [[Numerical Optimization\|optimizer]]. The result is a [[Lists in R\|named list]] of eight fitted models |
 | 155 to 156  | Fit the eight models for each response: 16 models in all                                                                                                                                                                                                                                                                                                                                                                           |
 
 > [!tip] Key idea
@@ -728,7 +728,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                                                     |
 |-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 177 to 180  | `model.sel(..., rank = "AICc")` from MuMIn builds the [[Model Ranking Tables|model selection table]], sorted by AICc, with each model’s coefficients, `df` (K), `logLik`, `AICc`, `delta` and `weight` |
+| 177 to 180  | `model.sel(..., rank = "AICc")` from MuMIn builds the [[Model Ranking Tables\|model selection table]], sorted by AICc, with each model’s coefficients, `df` (K), `logLik`, `AICc`, `delta` and `weight` |
 | 183 to 186  | Save both tables, turning the row names (model names) into a `Model` column                                                                                                   |
 | 189 to 190  | `rownames(selRich)[1]` is the name of the best model; `fitsRich[[...]]` takes that model from the list                                                                        |
 | 191 to 192  | Print the full summaries of the two best models                                                                                                                               |
@@ -774,7 +774,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                      |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 199 to 202  | `check_overdispersion()` (performance) on each best model, saved as `odRich` and `odFocal` and printed                                                                                                                         |
-| 206 to 207  | `simulateResiduals(n = 250)`: DHARMa’s [[Randomized Quantile Residuals|scaled residuals]] from 250 simulations (Section [[Project Deep Dive 06 - Checking the Models#6.5 DHARMa simulated residuals|6.5]])                                                                                                                                     |
+| 206 to 207  | `simulateResiduals(n = 250)`: DHARMa’s [[Randomized Quantile Residuals\|scaled residuals]] from 250 simulations (Section [[Project Deep Dive 06 - Checking the Models#6.5 DHARMa simulated residuals\|6.5]])                                                                                                                                     |
 | 208 to 211  | `testDispersion()`: DHARMa’s dispersion test                                                                                                                                                                                   |
 | 213 to 218  | `png()` opens an image file 8 × 4.5 inches at 300 dots per inch, `plot()` draws DHARMa’s two-panel plot into it, and `dev.off()` closes and saves it                                                                           |
 | 223 to 226  | `testSpatialAutocorrelation()`: Moran’s I of the scaled residuals with inverse-distance weights, using longitude as x and latitude as y. This works because `ptClean` has one row per point in the same order as the residuals |
@@ -825,7 +825,7 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 | 240 to 241  | Fit them for both responses                                                                                          |
 | 244 to 245  | Print whether each fit’s [[Hessian Matrix\|Hessian]] is positive definite (`pdHess` TRUE means a clean fit)                              |
 | 247 to 250  | AICc tables for the generalized Poisson models                                                                       |
-| 254 to 255  | `sigma()` gives the dispersion index of each best generalized Poisson model; below 1 means [[Underdispersion|underdispersion]]           |
+| 254 to 255  | `sigma()` gives the dispersion index of each best generalized Poisson model; below 1 means [[Underdispersion\|underdispersion]]           |
 | 257 to 262  | Save both tables in one file with a `Response` column, keeping `Model`, `df`, `logLik`, `AICc`, `delta` and `weight` |
 
 ### Lines 264 to 288: the diagnostics table
@@ -904,8 +904,8 @@ The `.Rproj` file tells RStudio “this folder is the project”. The `here()` f
 
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                                                          |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 297 to 308  | `coefTable()` takes the coefficient table from `summary(fit)` (Estimate, [[Standard Error|Std. Error]], [[z-test|z value]], Pr(\>\|z\|)), adds the Wald 95% CI on the log scale (estimate ± 1.96 SE), the [[Rate Ratio|rate ratio]] `exp(Estimate)` and the exponentiated CI, and labels the response and model |
-| 312 to 315  | `closeModels()` keeps every model with [[Delta AIC|ΔAICc]] below 2 and stacks their coefficient tables                                                                                                                                                                           |
+| 297 to 308  | `coefTable()` takes the coefficient table from `summary(fit)` (Estimate, [[Standard Error\|Std. Error]], [[z-test\|z value]], Pr(\>\|z\|)), adds the Wald 95% CI on the log scale (estimate ± 1.96 SE), the [[Rate Ratio\|rate ratio]] `exp(Estimate)` and the exponentiated CI, and labels the response and model |
+| 312 to 315  | `closeModels()` keeps every model with [[Delta AIC\|ΔAICc]] below 2 and stacks their coefficient tables                                                                                                                                                                           |
 | 316 to 322  | For all species only M3c qualifies; for focal species, M3a and M1. Saved as TopModel_Coefficients.csv                                                                                                                                                              |
 
 ### Lines 324 to 355: property variance and property effects
@@ -1036,12 +1036,12 @@ This is the most mathematical code in the project.
 
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                                                                             |
 |-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 399 to 400  | The habitat covariates in the model (`intersect()` of a list with the names of the model’s [[Fixed Effect|fixed effects]])                                                                                                                                                                             |
+| 399 to 400  | The habitat covariates in the model (`intersect()` of a list with the names of the model’s [[Fixed Effect\|fixed effects]])                                                                                                                                                                             |
 | 401 to 405  | For each one, `newDat` holds 100 evenly spaced values from its minimum to its maximum, with the other habitat z-scores at 0 and wind and sky at their means                                                                                                                           |
 | 407         | The name of the unstandardized column (“Tree50_z” becomes “Tree50”)                                                                                                                                                                                                                   |
-| 411         | `X`, the [[Model Matrix|model matrix]]: one row per prediction, with a column of 1s for the intercept and one column per predictor                                                                                                                                                                     |
+| 411         | `X`, the [[Model Matrix\|model matrix]]: one row per prediction, with a column of 1s for the intercept and one column per predictor                                                                                                                                                                     |
 | 412         | `eta = X β`: the predicted log richness for each row                                                                                                                                                                                                                                  |
-| 413         | The standard error of each prediction on the log scale: the [[Square Root\|square root]] of the diagonal of X V X<sup>T</sup>, where V = `vcov(fit)` is the [[Variance-Covariance Matrix|covariance matrix]] of the estimated coefficients. `rowSums((X %*% V) * X)` computes exactly that diagonal without building the whole matrix |
+| 413         | The standard error of each prediction on the log scale: the [[Square Root\|square root]] of the diagonal of X V X<sup>T</sup>, where V = `vcov(fit)` is the [[Variance-Covariance Matrix\|covariance matrix]] of the estimated coefficients. `rowSums((X %*% V) * X)` computes exactly that diagonal without building the whole matrix |
 | 414 to 419  | Convert x back to original units (z × SD + mean), and the predictions and band ends back to species with `exp()`                                                                                                                                                                      |
 
 The curves leave out the property random intercept (an average property), and the band shows the uncertainty of the fixed effects only.
@@ -1128,7 +1128,7 @@ The curves leave out the property random intercept (an average property), and th
 
 | **Line(s)** | **What it does, and why**                                                                                                                                             |
 |-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 463 to 478  | Boxplots of richness by property for both responses, with every point drawn and jittered (`outlier.shape = NA` stops the [[Boxplot|boxplot]] from drawing [[Outlier|outliers]] a second time) |
+| 463 to 478  | Boxplots of richness by property for both responses, with every point drawn and jittered (`outlier.shape = NA` stops the [[Boxplot\|boxplot]] from drawing [[Outlier\|outliers]] a second time) |
 | 481 to 486  | `ggsave()` saves the three ggplot figures at 300 dots per inch                                                                                                        |
 
 ### Lines 488 to 494: record the software versions
@@ -1145,7 +1145,7 @@ The curves leave out the property random intercept (an average property), and th
 
 | **Line(s)** | **What it does, and why**                                                                                                                                                                                                                                                                                       |
 |-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 490 to 494  | Look up each package’s version (`NA` if a package is missing) and write the R version and [[Session Info|package versions]] to SessionInfo.txt: R 4.5.1, lme4 2.0-6, MuMIn 1.48.19, performance 0.18.1, DHARMa 0.5.1, glmmTMB 1.1.14, tidyverse 2.0.0 and here 1.0.2 in your run. The citations in your paper use these versions |
+| 490 to 494  | Look up each package’s version (`NA` if a package is missing) and write the R version and [[Session Info\|package versions]] to SessionInfo.txt: R 4.5.1, lme4 2.0-6, MuMIn 1.48.19, performance 0.18.1, DHARMa 0.5.1, glmmTMB 1.1.14, tidyverse 2.0.0 and here 1.0.2 in your run. The citations in your paper use these versions |
 
 ## 10.5 Every output file
 
@@ -1194,11 +1194,11 @@ The curves leave out the property random intercept (an average property), and th
 
 > [!question] Check yourself (Q14)
 > In `fitCandidates()`, why is the formula built as text with `paste()` and then turned into a formula with `as.formula()`, instead of writing eight `glmer()` calls by hand?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q14|Q14 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q14|Q14 in Part 14]]
 
 > [!question] Check yourself (Q15)
 > Line 198 keeps the *first* visit of each round. Why must line 196 come before line 198 rather than after it?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q15|Q15 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q15|Q15 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[AICc]], [[Absolute Path]], [[Boxplot]], [[Categorical Variable]], [[Confidence Envelopes]], [[Console]], [[Convergence Warnings]], [[Data Frame]], [[Data Table Rows and Columns]], [[Delta AIC]], [[Distance Bands]], [[Error Bars]], [[Fixed Effect]], [[Focal Species]], [[Hessian Matrix]], [[Interpreting Poisson Coefficients]], [[Joins]], [[Lists in R]], [[Missing Values]], [[Model Matrix]], [[Model Ranking Tables]], [[Null Model]], [[Numerical Optimization]], [[Outlier]], [[Overdispersion]], [[Point Count Survey]], [[Predictor Variable]], [[Random Intercept]], [[Random Numbers and set.seed()]], [[Randomized Quantile Residuals]], [[Rate Ratio]], [[Session Info]], [[Spatial Covariance]], [[Square Root]], [[Standard Error]], [[Standardizing]], [[Stepwise Selection]], [[Strings in R]], [[Underdispersion]], [[Variance-Covariance Matrix]], [[check_overdispersion()]], [[librarian shelf()]], [[pivot_longer()]], [[z-test]]

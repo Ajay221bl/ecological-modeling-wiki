@@ -13,7 +13,7 @@ status: seedling
 
 # Strings in R
 
-Find-and-replace in a word processor, applied to a whole column at once, is the idea behind string functions. A **string** is a piece of text, written in quotes such as `"oak"` ([[Data Types in R]]), and **string functions** search, cut, replace and tidy text values. The tidyverse package stringr names them all with `str_`: `str_to_lower()`, `str_trim()` (remove leading and trailing spaces), `str_detect()` (does a pattern occur?), `str_replace()` and `str_sub()` (extract characters by position). Base R has equivalents: `tolower()`, `trimws()`, `grepl()`, `gsub()` and `substr()` ([[Tidyverse]]).
+Find-and-replace in a word processor, applied to a whole column at once, is the idea behind string functions. A **string** is a piece of text, written in quotes such as `"oak"` ([[Data Types in R]]), and **string functions** search, cut, replace and tidy text values. The tidyverse package stringr names them all with `str_`: `str_to_lower()`, `str_trim()` (remove leading and trailing spaces), `str_detect()` (does a pattern occur?), `str_replace()` and `str_sub()` (extract characters by position). Base R has equivalents: `tolower()`, `trimws()`, `grepl()`, `sub()` and `substr()` ([[Tidyverse]]).
 
 The main reason ecologists care is that messy text makes false categories. To R, `"Oak"`, `"oak "` and `" OAK"` are three different values, so a model would treat them as three species. In the code below, `table(sp)` finds four "species" in a list containing only oak and pine; trimming spaces and converting to lowercase brings it down to the true two. Cleaning text like this is a core part of [[Data Wrangling]].
 

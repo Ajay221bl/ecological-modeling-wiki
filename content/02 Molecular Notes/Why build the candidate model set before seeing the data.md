@@ -44,7 +44,7 @@ Because the set was fixed, picking the best of three planned window sizes is a f
 ```r
 set.seed(2); y <- rnorm(100); X <- matrix(rnorm(100 * 40), 100, 40)
 p <- apply(X, 2, function(x) summary(lm(y ~ x))$coef[2, 4])
-sum(p < 0.05); round(min(p), 3)        # 3 "significant" predictors from pure noise (other seeds give 0 to 4)
+sum(p < 0.05); round(min(p), 3)        # 3 "significant" predictors from pure noise (other seeds usually give 0 to 4)
 40 * 0.05                              # 2 expected by chance
 ```
 

@@ -15,7 +15,7 @@ status: seedling
 
 A **bubble plot** draws each residual at its location, with x and y the coordinates, bubble size showing the residual's [[Absolute Value|magnitude]] and colour or fill its sign ([[Residual|Residuals]], [[Spatial Autocorrelation]]). For a good model the signs are mixed like salt and pepper; groups of positive residuals in one region and negative in another reveal spatial autocorrelation ([[Residual Autocorrelation]]).
 
-Zuur et al. use it before computing variograms, with `gstat::bubble()` or ggplot using `size` and `colour`. The code below builds one in ggplot for residuals with an east-west wave, plotting |residual| as size and sign as colour.
+Zuur et al. use it before computing variograms, with `bubble()` from the sp package (Zuur load it through gstat) or ggplot using `size` and `colour`. The code below builds one in ggplot for residuals with an east-west wave, plotting |residual| as size and sign as colour.
 
 It is quick and intuitive but needs a formal check, a [[Variogram]] or [[Moran's I]], to judge how strong the pattern is; it belongs among the checks of [[Model Validation]] ([[Zuur et al. 2009 Ch7]]). Big bubbles are not the problem; clusters of the same sign are.
 

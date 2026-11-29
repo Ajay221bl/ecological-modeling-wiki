@@ -17,7 +17,7 @@ Variance measures how blurred a photograph is; **precision** states the same inf
 
 BUGS and JAGS write normals with precision, as `dnorm(mu, tau)`, so a "vague" `dnorm(0, 0.001)` means variance 1,000 and standard deviation about 32 ([[JAGS and BUGS]]). Stan, brms and R use the standard deviation: `normal(mu, sigma)` and `dnorm(x, mean, sd)`. The code below converts both ways: τ = 0.001 is sd 31.6, and sd 2.5 is τ = 0.16. Mixing them up is a classic error, since `dnorm(0, 0.001)` read as an sd of 0.001 is an extremely tight prior.
 
-[[Hobbs and Hooten 2015 Ch5]] and later chapters write JAGS code with precisions. The word has other uses: the φ of [[Beta Regression|beta regression]] is also called a precision, and in the everyday sense precision means low sampling variability ([[Bias and Precision]]).
+[[Hobbs and Hooten 2015 Ch7]] writes JAGS code with precisions. The word has other uses: the φ of [[Beta Regression|beta regression]] is also called a precision, and in the everyday sense precision means low sampling variability ([[Bias and Precision]]).
 
 ```r
 tau <- 0.001; c(variance = 1 / tau, sd = 1 / sqrt(tau))

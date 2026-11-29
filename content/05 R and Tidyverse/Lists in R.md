@@ -24,7 +24,7 @@ mods <- list(null = lm(birds ~ 1, d), cover = lm(birds ~ tree, d))   # a named l
 names(mods)
 mods$cover                 # one model
 sapply(mods, AIC)          # the same function applied to every slot
-str(mods$cover, max.level = 1, give.attr = FALSE)[1:3]   # a model is itself a list
+str(mods$cover, max.level = 1, give.attr = FALSE)   # a model is itself a list
 ```
 Keeping models in a named list is the pattern the model selection lab uses before `aictab()`.
 

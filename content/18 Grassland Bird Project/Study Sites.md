@@ -14,7 +14,7 @@ status: seedling
 # Study Sites
 
 > [!summary] In plain words
-> The birds were counted at five grassland properties in north-central Arkansas: Bald Knob NWR (BK), Camp Robinson SUA (CR), the Dark Corner (DC) and Howell (HO) tracts of Cache River NWR, and Holla Bend NWR (HB). BK has the fewest species per visit (about 4.5) and CR the most (about 7.8). But the sites also differ in year, season and survey crew, so this ranking does not yet tell me that habitat is the cause.
+> The birds were counted at five grassland properties in north-central Arkansas: Bald Knob NWR (BK), Camp Robinson SUA (CR), the Dark Corner (DC) and Howell (HO) tracts of Cache River NWR, and Holla Bend NWR (HB). BK has the fewest species per visit (about 4.7) and CR the most (about 7.8). But the sites also differ in year, season and survey crew, so this ranking does not yet tell me that habitat is the cause.
 
 > [!success] Site names confirmed (Oct 12, 2026)
 > The USGS data release metadata ([[Roberts et al. 2025]]) defines every code, and the published paper uses the same five sites ([[Berry et al. 2026]]). **CR is Camp Robinson, not Cache River.** The earlier version of this note said the mapping was unconfirmed; that question is now answered (see [[Decision Log]]).
@@ -46,7 +46,7 @@ The sites lie in two [[Ecoregions]]: the [[Mississippi Alluvial Valley]] (flat, 
 ## What the codes are
 Each code is the letter prefix of `PtNum` (e.g. BK1001 → BK). `GrasslandBirdRichness_Wrangling.R` extracts it with:
 ```r
-  mutate(Site = str_extract(PtNum, "^[A-Za-z]+"))
+  mutate(Site = str_extract(PtNum, "^[A-Za-z]+"))   # norun: excerpt from the wrangling script, needs the project data
 ```
 In words: "make a new column called Site, filled with the letters at the start of PtNum." (`^[A-Za-z]+` is a text pattern meaning "one or more letters at the very start".) See [[R Scripts Walkthrough]] for every line.
 
@@ -66,7 +66,7 @@ In the models Site is a **fixed effect** with BK as the **reference level**. A f
 
 Notes on the table:
 - An earlier version of this table (Oct 12) used the old `FlyOver == 0` filter, which gave BK 4.53 and a var/mean range of 0.55 to 1.08; superseded Oct 13.
-- Point-visit counts include 2 fly-over-only visits (one at BK, one at HO) counted as richness 0. The final R script also keeps them as 0 (the old one dropped them; fixed Oct 13). See [[R Scripts Walkthrough]].
+- Point-visit counts include 1 fly-over-only visit (HO55 on Jun 20, 2022) counted as richness 0. The final R script also keeps it as 0 (the old `FlyOver == 0` script dropped it, and also dropped one BK visit whose only species was seen both on the ground and flying over; fixed Oct 13). See [[R Scripts Walkthrough]].
 - **The models use 376 of these points** (complete habitat data). On those, mean richness is BK 4.73, HO 5.56, DC 6.54, HB 6.64, CR 7.58: the same order at the ends, BK lowest and CR highest. Full summary: [[Preliminary Results]].
 - "Observer codes" counts distinct values of `Obs` after trimming; several codes are teams (e.g. "KAS, CPR"), so this is a rough guide to how many different crews surveyed each site.
 - CR has about half as many points as the others, so its estimates will be less precise. Fewer data points means a wider range of plausible values ([[Standard Error]], [[Population and Sample|Sample vs Population]]).
@@ -80,6 +80,6 @@ Notes on the table:
 ## Ecological context
 The properties are grassland conservation areas in a fragmented landscape, where [[Habitat Fragmentation]] (grassland broken into smaller pieces), [[Woody Encroachment|Woody Plant Encroachment]] (trees and shrubs spreading into grassland) and [[Edge Effects]] (changes where grassland meets woods) shape which birds can use them. The original study measured this with [[Spatial Covariance]], a satellite-based measure of whether grass and trees are separated by a boundary near each point, to locate [[Grassland Core Habitat]] (the large open middles of grassland, away from edges). Nearby points within a site may also be similar simply because they are close ([[Spatial Autocorrelation]]). The bird file has no coordinates, but the habitat file in the data release does (latitude and longitude for every point). The Oct 13 check found weak but significant spatial autocorrelation in the model residuals ([[Preliminary Results]]).
 
-Management and land cover differ a lot, and not always as expected: CR is said to be burned often (see the Verify box above), yet it is the most wooded property in the habitat file (woodland 40% + forest 10% within 50 m), while BK is open largely because much of it is cropland ([[EDA Findings]]). Measured habitat at each point, not the site code, is what can test a habitat explanation ([[Grassland Restoration and Management]], [[Why site identity is a weak test of a habitat hypothesis]]).
+Management and land cover differ a lot, and not always as expected: CR is said to be burned often (see the Verify box above), yet it is one of the two most wooded properties in the habitat file (woodland 40% + forest 10% within 50 m; HB has forest 50% + woodland 2%), while BK is open largely because much of it is cropland ([[EDA Findings]]). Measured habitat at each point, not the site code, is what can test a habitat explanation ([[Grassland Restoration and Management]], [[Why site identity is a weak test of a habitat hypothesis]]).
 
 **Part of:** [[MOC 23 - Grassland Bird Richness Project|MOC - Grassland Bird Richness Project]], [[MOC 25 - Landscape and Remote Sensing|MOC - Landscape and Remote Sensing]]

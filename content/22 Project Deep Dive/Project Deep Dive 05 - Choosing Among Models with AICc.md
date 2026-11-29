@@ -156,11 +156,11 @@ AICc is a *relative* measure. It picks the best model in the set, even if every 
 
 > [!question] Check yourself (Q7)
 > Model M2a (spatial covariance at 0.81 ha) has a *higher* AICc for all-species richness than the null model M0 (1,922.3 versus 1,920.5). How can adding a predictor make a model worse?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q7|Q7 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q7|Q7 in Part 14]]
 
 > [!question] Check yourself (Q8)
 > For focal species, every model containing tree cover is more than 30 AICc units ahead of every model without it. What does that tell you, and why does your paper still describe the best *model* for focal species as unclear?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q8|Q8 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q8|Q8 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[AIC]], [[AICc]], [[Akaike Weight]], [[Candidate Model Set]], [[Confidence Interval]], [[Delta AIC]], [[Dispersion Parameter]], [[Evidence Ratio]], [[Fixed Effect]], [[Focal Species]], [[Kullback-Leibler Information]], [[Log-likelihood]], [[Model Selection]], [[Null Model]], [[Number of Parameters]], [[Predicting New Data]], [[Predictor Variable]], [[Random Intercept]], [[Rate Ratio]], [[Residual Diagnostics]], [[Sample Size]], [[Spatial Covariance]], [[Spatial Scale]], [[Uninformative Parameters]]

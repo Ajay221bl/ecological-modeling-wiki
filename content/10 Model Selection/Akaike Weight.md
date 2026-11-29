@@ -36,7 +36,7 @@ For focal species the top two were close: M3a (Δ = 0) w = 0.58, M1 (Δ = 1.8) w
 ![[Project Deep Dive Fig 5.1.png|700]]
 *What to look at:* all species has one tall bar (M3c); focal species splits the weight between M3a and M1, both of which contain tree cover.
 
-**Why exp(−Δ/2)?** AIC is −2 × log-likelihood plus a penalty, so dividing a Δ by −2 brings it back to the log-likelihood scale, and exp() turns a log difference into a ratio. exp(−Δ/2) is therefore how many times *less* likely a model is than the best one (Burnham and Anderson's "relative likelihood"). The ratio of two weights is the [[Evidence Ratio|evidence ratio]]: M3c vs M3b is exp(8.389/2) = 66, so M3c is 66 times better supported; focal M3a vs M1 is exp(1.778/2) = 2.4, barely a preference.
+**Why exp(−Δ/2)?** AIC is −2 × log-likelihood plus a penalty, so dividing a Δ by −2 brings it back to the log-likelihood scale, and exp() turns a log difference into a ratio. exp(−Δ/2) is therefore the model's likelihood as a fraction of the best model's (Burnham and Anderson's "relative likelihood"); its inverse, exp(Δ/2), is how many times *less* likely the model is. The ratio of two weights is the [[Evidence Ratio|evidence ratio]]: M3c vs M3b is exp(8.389/2) = 66, so M3c is 66 times better supported; focal M3a vs M1 is exp(1.778/2) = 2.4, barely a preference.
 
 **Watch out.**
 - *"w = 0.97 means a 97% chance M3c is true."* No. It's the weight for M3c being the best approximation *within these eight models*. A model you never fit gets no weight.

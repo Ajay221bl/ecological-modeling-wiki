@@ -32,7 +32,7 @@ Dr. Roberts' group's paper using the same point-count surveys as Ajay's project.
 - Multi-species occupancy models that separate detection from occurrence -> [[Occupancy Model]], [[Imperfect Detection]]
 - Edges where trees meet grassland matter for grassland birds -> [[Edge Effects]], [[Woody Encroachment|Woody Plant Encroachment]], [[Habitat Fragmentation]]
 - Five sites in north-central Arkansas, with codes confirmed by the data release metadata (CR = Camp Robinson, not Cache River) -> [[Study Sites]]
-- Dr. Roberts suggested its spatial covariance metric as a habitat covariate, and the final proposal (Oct 12) used it. H2 expected focal grassland richness to follow the paper's pattern (higher in cores, lower with more tree cover), and the Oct 13 results did -> [[Proposal Feedback from Dr Roberts]], [[Hypotheses]], [[Preliminary Results]]
+- Dr. Roberts suggested its spatial covariance metric as a habitat covariate, and the final proposal (Oct 12) used it. H2 expected focal grassland richness to follow the paper's pattern (higher in cores, lower with more tree cover), and the Final Draft results did for tree cover (rate ratio 0.65 per SD in M3a), while the core effect at 0.81 ha (1.15, 95% CI 0.99 to 1.34) was uncertain -> [[Proposal Feedback from Dr Roberts]], [[Hypotheses]], [[Preliminary Results]]
 
 ## What the method actually was (from the data release metadata)
 - **Habitat measure:** spatial covariance between perennial forb and grass cover and tree cover, from the [[Rangeland Analysis Platform]], computed in a [[Moving Window Analysis]] at 3x3, 9x9 and 27x27 pixels of 30 m (0.81, 7.29 and 65.61 ha). Negative values mark tree-grass boundaries; values near zero can mark grassland cores -> [[Spatial Covariance]], [[Why negative spatial covariance marks a tree-grass boundary]]
@@ -48,7 +48,7 @@ Dr. Roberts' group's paper using the same point-count surveys as Ajay's project.
 - [[Why site identity is a weak test of a habitat hypothesis]]
 - [[How the project could grow into Bayesian and occupancy models]]
 - [[Dataset]]
-- [[Preliminary Results]]: in Ajay's Oct 13 models, focal richness fit best at the same 0.81 ha window and rose toward cores (rate ratio 1.17 per SD).
+- [[Preliminary Results]]: in Ajay's Oct 13 models, focal richness fit best at the same 0.81 ha window and rose toward cores (rate ratio 1.17 per SD). In the Final Draft (M3a) the 0.81 ha window was again best for focal richness, with rate ratio 1.15 per SD (95% CI 0.99 to 1.34).
 
 ## Connections
 - **Part of:** [[MOC 21 - Course Readings|MOC - Course Readings]], [[MOC 23 - Grassland Bird Richness Project|MOC - Grassland Bird Richness Project]]

@@ -21,7 +21,7 @@ status: seedling
 
 **The picture.** You suspect a die is loaded and have a model of how it behaves. For each real throw, roll the *model* 250 times and see where the real throw ranks among them. If the model is right, the real throw is just one more roll, so it lands at the bottom, middle or top equally often. If real throws keep ranking in the middle, the real die is *less* variable than your model; if they keep ranking at the extremes, it's *more* variable.
 
-**Build it from zero, with your point BK1001.** The best all-species model expects 10.15 species at BK1001; 11 were observed. DHARMa simulates 250 Poisson values around 10.15. Of these, 138 were below 11 and 33 were exactly 11. Because counts are whole numbers, ties are split at random, so BK1001's scaled residual lies somewhere between 138/250 = **0.55** and 171/250 = **0.68**: a bit above the middle, nothing unusual.
+**Build it from zero, with your point BK1001.** The best all-species model expects 10.15 species at BK1001; 11 were observed. DHARMa simulates 250 Poisson values around 10.15. In one illustrative set of 250 draws, 138 were below 11 and 33 were exactly 11. Because counts are whole numbers, ties are split at random, so BK1001's scaled residual lies somewhere between 138/250 = **0.55** and 171/250 = **0.68**: a bit above the middle, nothing unusual.
 
 ![[Project Deep Dive Fig 6.1.png|700]]
 *What to look at:* the observed 11 sits a little right of centre among the 250 simulated counts, so its residual is a little above 0.5.
@@ -58,7 +58,7 @@ The hump means the model *under*-predicts richness at mid-range points and *over
 ```r
 # The core idea in base R: where does the observed 11 fall among 250 Poisson draws around 10.15?
 set.seed(3); sims <- rpois(250, 10.15)
-c(below = mean(sims < 11), below_or_equal = mean(sims <= 11))   # about 0.54 and 0.66 here; your run gave 0.55 and 0.68 (random draws differ)
+c(below = mean(sims < 11), below_or_equal = mean(sims <= 11))   # about 0.54 and 0.66 here; the illustration above gave 0.55 and 0.68 (random draws differ)
 # Full DHARMa workflow (needs the DHARMa package):
 # library(DHARMa)
 # res <- simulateResiduals(m_top, n = 250)
