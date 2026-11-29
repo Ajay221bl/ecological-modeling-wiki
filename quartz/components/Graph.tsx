@@ -39,7 +39,7 @@ const defaultOptions: GraphOptions = {
     opacityScale: 1,
     showTags: true,
     removeTags: [],
-    focusOnHover: false,
+    focusOnHover: true,
     enableRadial: false,
   },
   globalGraph: {
@@ -63,12 +63,42 @@ export default ((opts?: Partial<GraphOptions>) => {
   const Graph: QuartzComponent = ({ displayClass, cfg }: QuartzComponentProps) => {
     const localGraph = { ...defaultOptions.localGraph, ...opts?.localGraph }
     const globalGraph = { ...defaultOptions.globalGraph, ...opts?.globalGraph }
+    // the expanded (fullscreen) local graph: same page, wider net, labels shown
+    const expandedGraph = {
+      ...localGraph,
+      depth: 1,
+      scale: 1,
+      fontSize: 0.7,
+      opacityScale: 4.75,
+      showTags: false,
+      repelForce: 0.9,
+      linkDistance: 55,
+      focusOnHover: true,
+    }
+    const expandIcon = (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    )
     return (
       <div class={classNames(displayClass, "graph")}>
         <h3>{i18n(cfg.locale).components.graph.title}</h3>
         <div class="graph-outer">
           <div class="graph-container" data-cfg={JSON.stringify(localGraph)}></div>
-          <button class="global-graph-icon" aria-label="Global Graph">
+          <button class="local-graph-expand" aria-label="Expand graph" title="Expand graph">
+            {expandIcon}
+          </button>
+          <button class="global-graph-icon" aria-label="Global Graph" title="Whole-wiki graph">
             <svg
               version="1.1"
               xmlns="http://www.w3.org/2000/svg"
@@ -97,6 +127,31 @@ export default ((opts?: Partial<GraphOptions>) => {
         </div>
         <div class="global-graph-outer">
           <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>
+          <button class="graph-overlay-close" aria-label="Close graph">
+            ✕
+          </button>
+        </div>
+        <div class="expanded-graph-outer">
+          <div class="expanded-graph-panel">
+            <div class="expanded-graph-bar">
+              <span class="expanded-graph-title">Graph around this note</span>
+              <div class="expanded-graph-depth" role="group" aria-label="How far to show">
+                <button data-depth="1" class="active">
+                  1 step
+                </button>
+                <button data-depth="2">2 steps</button>
+                <button data-depth="3">3 steps</button>
+              </div>
+              <button class="graph-overlay-close" aria-label="Close graph">
+                ✕
+              </button>
+            </div>
+            <div class="expanded-graph-container" data-cfg={JSON.stringify(expandedGraph)}></div>
+            <div class="expanded-graph-hint">
+              Drag to pan, pinch or scroll to zoom. Tap or hover a dot to preview it, click (or tap
+              again) to open.
+            </div>
+          </div>
         </div>
       </div>
     )

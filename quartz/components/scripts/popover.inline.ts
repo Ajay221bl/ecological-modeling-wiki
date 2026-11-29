@@ -13,6 +13,7 @@ const OPEN_DELAY_MS = 150
 const BASE_Z = 10000 // above the global graph overlay (9999)
 
 type Source = {
+  touch?: boolean // opened by a tap: shown as a sheet with Open/Close buttons
   key: object // identity of the thing hovered (a link element, or a graph node id holder)
   url: URL
   ref: Element | VirtualElement
@@ -20,7 +21,7 @@ type Source = {
   depth: number
   pos?: { clientX: number; clientY: number }
 }
-type Layer = { el: HTMLElement; source: Source }
+type Layer = { el: HTMLElement; source: Source; touch: boolean }
 
 const stack: Layer[] = []
 const contentCache = new Map<string, Promise<{ contentType: string; nodes: string } | null>>()
@@ -39,7 +40,111 @@ function truncate(depth: number) {
   while (stack.length > depth) {
     stack.pop()!.el.remove()
   }
+  if (!stack.some((l) => l.touch)) hideBackdrop()
 }
+
+// ---- touch (tap) previews ----
+// Touch screens have no hover. On a tap, the first tap on a link opens its
+// preview as a sheet with "Open note" and "Close" buttons; tapping the same
+// link again (or "Open note") goes to the page. Mouse users keep hover previews.
+
+let lastPointerType = ""
+let lastPointerTime = 0
+document.addEventListener(
+  "pointerdown",
+  (e) => {
+    lastPointerType = e.pointerType
+    lastPointerTime = Date.now()
+  },
+  { capture: true, passive: true },
+)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && stack.some((l) => l.touch)) truncate(0)
+})
+const recentTouch = () =>
+  (lastPointerType === "touch" || lastPointerType === "pen") && Date.now() - lastPointerTime < 1500
+
+let backdrop: HTMLElement | null = null
+function showBackdrop() {
+  if (!backdrop) {
+    backdrop = document.createElement("div")
+    backdrop.className = "popover-backdrop"
+    backdrop.addEventListener("click", () => truncate(0))
+  }
+  backdrop.style.zIndex = String(BASE_Z - 1)
+  if (!backdrop.isConnected) document.body.appendChild(backdrop)
+}
+function hideBackdrop() {
+  backdrop?.remove()
+}
+
+function touchBar(url: URL, inner: HTMLElement): HTMLElement {
+  const bar = document.createElement("div")
+  bar.className = "popover-touch-bar"
+  const title = document.createElement("span")
+  title.className = "popover-touch-title"
+  title.textContent =
+    inner.querySelector("h1")?.textContent?.trim() ||
+    decodeURIComponent(url.pathname.split("/").pop() ?? "").replace(/-/g, " ")
+  const open = document.createElement("a")
+  open.className = "popover-touch-open"
+  open.href = url.toString()
+  open.dataset.noPopover = "true"
+  open.textContent = "Open note →"
+  const close = document.createElement("button")
+  close.className = "popover-touch-close"
+  close.type = "button"
+  close.setAttribute("aria-label", "Close preview")
+  close.textContent = "✕"
+  close.addEventListener("click", (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const i = stack.findIndex((l) => l.el === bar.parentElement)
+    truncate(i === -1 ? 0 : i)
+  })
+  bar.append(title, open, close)
+  return bar
+}
+
+function isTapPreviewable(link: HTMLAnchorElement): boolean {
+  if (link.dataset.noPopover === "true") return false
+  if (link.classList.contains("same-page-link")) return false
+  if (!link.closest("article, .popover-inner, .backlinks, .page-listing")) return false
+  const url = new URL(link.href)
+  if (url.origin !== window.location.origin) return false
+  if (url.pathname === window.location.pathname) return false
+  return true
+}
+
+document.addEventListener(
+  "click",
+  (e) => {
+    if (!recentTouch() || e.ctrlKey || e.metaKey || e.shiftKey) return
+    const target = e.target as Element | null
+    const link = target?.closest?.("a.internal") as HTMLAnchorElement | null
+    if (!link || !isTapPreviewable(link)) return
+    const depth = depthOf(link)
+    if (depth === -1) return
+    // second tap on the link whose preview is already open: follow it
+    if (stack[depth]?.source.key === link) {
+      truncate(0)
+      return
+    }
+    e.preventDefault()
+    e.stopPropagation()
+    window.clearTimeout(openTimer)
+    cancelClose()
+    void openPopover({
+      touch: true,
+      key: link,
+      url: new URL(link.href),
+      ref: link,
+      isHovered: () => true,
+      depth,
+    })
+  },
+  { capture: true },
+)
 
 function scheduleClose() {
   window.clearTimeout(closeTimer)
@@ -47,7 +152,7 @@ function scheduleClose() {
     // keep everything up to the deepest layer the mouse is still on
     let keep = 0
     for (let i = stack.length - 1; i >= 0; i--) {
-      if (stack[i].el.matches(":hover") || stack[i].source.isHovered()) {
+      if (stack[i].touch || stack[i].el.matches(":hover") || stack[i].source.isHovered()) {
         keep = i + 1
         break
       }
@@ -143,11 +248,24 @@ async function openPopover(source: Source) {
     })
   }
 
-  popoverElement.addEventListener("mouseenter", cancelClose)
-  popoverElement.addEventListener("mouseleave", scheduleClose)
+  const touch = source.touch === true
+  if (touch) {
+    popoverElement.classList.add("touch-popover")
+    popoverElement.prepend(touchBar(source.url, popoverInner))
+    showBackdrop()
+  } else {
+    popoverElement.addEventListener("mouseenter", cancelClose)
+    popoverElement.addEventListener("mouseleave", scheduleClose)
+  }
   document.body.appendChild(popoverElement)
-  stack.push({ el: popoverElement, source })
+  stack.push({ el: popoverElement, source, touch })
   bindLinks(popoverInner)
+
+  if (touch) {
+    popoverElement.classList.add("active-popover")
+    scrollToHash(popoverInner, hash, depth)
+    return
+  }
 
   const middleware = source.pos
     ? [inline({ x: source.pos.clientX, y: source.pos.clientY }), shift(), flip()]
@@ -160,14 +278,16 @@ async function openPopover(source: Source) {
     transform: `translate(${x.toFixed()}px, ${y.toFixed()}px)`,
   })
   popoverElement.classList.add("active-popover")
+  scrollToHash(popoverInner, hash, depth)
+}
 
-  if (hash !== "") {
-    const heading = popoverInner.querySelector(
-      `#popover-${depth}-internal-${CSS.escape(hash.slice(1))}`,
-    ) as HTMLElement | null
-    if (heading) {
-      popoverInner.scroll({ top: heading.offsetTop - 12, behavior: "instant" })
-    }
+function scrollToHash(inner: HTMLElement, hash: string, depth: number) {
+  if (hash === "") return
+  const heading = inner.querySelector(
+    `#popover-${depth}-internal-${CSS.escape(hash.slice(1))}`,
+  ) as HTMLElement | null
+  if (heading) {
+    inner.scroll({ top: heading.offsetTop - 12, behavior: "instant" })
   }
 }
 
@@ -176,6 +296,7 @@ async function openPopover(source: Source) {
 function linkEnter(this: HTMLAnchorElement, e: MouseEvent) {
   const link = this
   if (link.dataset.noPopover === "true") return
+  if (recentTouch()) return
   requestOpen({
     key: link,
     url: new URL(link.href),
@@ -227,6 +348,28 @@ window.quartzPopover = {
   graphNodeLeave() {
     hoveredGraphNode = null
     requestClose()
+  },
+  graphNodeTap(href: string, nodeId: string) {
+    if (!graphNodeKeys.has(nodeId)) graphNodeKeys.set(nodeId, { nodeId })
+    const key = graphNodeKeys.get(nodeId)!
+    const url = new URL(href, window.location.toString())
+    // second tap on the node whose preview is open: go there
+    if (stack[0]?.source.key === key) {
+      truncate(0)
+      window.spaNavigate(url)
+      return
+    }
+    window.clearTimeout(openTimer)
+    hoveredGraphNode = null
+    truncate(0)
+    void openPopover({
+      touch: true,
+      key,
+      url,
+      ref: document.body,
+      isHovered: () => true,
+      depth: 0,
+    })
   },
   closeAll() {
     window.clearTimeout(openTimer)

@@ -13,6 +13,7 @@ import {
   select,
   drag,
   zoom,
+  ZoomBehavior,
 } from "d3"
 import { Text, Graphics, Application, Container, Circle } from "pixi.js"
 import { Group as TweenGroup, Tween as Tweened } from "@tweenjs/tween.js"
@@ -88,6 +89,16 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     focusOnHover,
     enableRadial,
   } = JSON.parse(graph.dataset["cfg"]!) as D3Config
+  if (graph.dataset.depth) depth = Number(graph.dataset.depth)
+
+  // On touch screens the small sidebar graph must not swallow page scrolling:
+  // there it only takes taps. Panning and pinch-zoom live in the expanded view.
+  const touchScreen = window.matchMedia("(hover: none), (pointer: coarse)").matches
+  const inOverlay = graph.closest(".global-graph-outer, .expanded-graph-outer") !== null
+  if (touchScreen && !inOverlay) {
+    enableDrag = false
+    enableZoom = false
+  }
 
   const data: Map<SimpleSlug, ContentDetails> = new Map(
     Object.entries<ContentDetails>(await fetchData).map(([k, v]) => [
@@ -248,6 +259,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
 
   let dragStartTime = 0
   let dragging = false
+  let draggingByTouch = false
 
   function renderLinks() {
     tweens.get("link")?.stop()
@@ -362,6 +374,45 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     eventMode: "static",
   })
   graph.appendChild(app.canvas)
+  if (!enableDrag && !enableZoom) {
+    // let the page scroll when a finger swipes across the small graph
+    app.canvas.style.touchAction = "pan-y"
+    app.renderer.events.autoPreventDefault = false
+  }
+
+  // a tap on a node: highlight it and its neighbours, then preview (2nd tap opens)
+  function tapNode(nodeId: string) {
+    updateHoverInfo(nodeId)
+    renderPixiFromD3()
+    const href = resolveRelative(fullSlug, nodeId as SimpleSlug)
+    if (window.quartzPopover) {
+      window.quartzPopover.graphNodeTap(href, nodeId)
+    } else {
+      window.spaNavigate(new URL(href, window.location.toString()))
+    }
+  }
+
+  // the node under a point (canvas coordinates); touch gets a generous hit area
+  function nodeAt(px: number, py: number, slop: number): NodeData | undefined {
+    const k = currentTransform.k
+    const x = (px - currentTransform.x) / k - width / 2
+    const y = (py - currentTransform.y) / k - height / 2
+    let best: NodeData | undefined
+    let bestDist = Infinity
+    for (const n of graphData.nodes) {
+      const d = Math.hypot((n.x ?? 0) - x, (n.y ?? 0) - y)
+      if (d < nodeRadius(n) + slop / k && d < bestDist) {
+        best = n
+        bestDist = d
+      }
+    }
+    return best
+  }
+
+  function isTouchEvent(src: Event | undefined): boolean {
+    if (!src) return false
+    return src.type.startsWith("touch") || (src as PointerEvent).pointerType === "touch"
+  }
 
   const stage = app.stage
   stage.interactive = false
@@ -371,6 +422,10 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   const linkContainer = new Container<Graphics>({ zIndex: 1, isRenderGroup: true })
   stage.addChild(nodesContainer, labelsContainer, linkContainer)
 
+  // crowded graphs (many nodes) start with fainter labels; zooming in brings them back
+  const crowd = Math.max(1, graphData.nodes.length / 40)
+  opacityScale = Math.max(1, opacityScale / crowd)
+  const labelBaseAlpha = Math.min(Math.max((opacityScale - 1) / 3.75, 0), 1)
   for (const n of graphData.nodes) {
     const nodeId = n.id
 
@@ -378,7 +433,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
       interactive: false,
       eventMode: "none",
       text: n.text,
-      alpha: 0,
+      alpha: labelBaseAlpha,
       anchor: { x: 0.5, y: 1.2 },
       style: {
         fontSize: fontSize * 15,
@@ -402,7 +457,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
       .fill({ color: isTagNode ? computedStyleMap["--light"] : color(n) })
       .on("pointerover", (e) => {
         updateHoverInfo(e.target.label)
-        if (!dragging) {
+        if (!dragging && e.pointerType === "mouse") {
           window.quartzPopover?.graphNodeEnter(
             resolveRelative(fullSlug, nodeId as SimpleSlug),
             nodeId,
@@ -463,7 +518,11 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     select<HTMLCanvasElement, NodeData | undefined>(app.canvas).call(
       drag<HTMLCanvasElement, NodeData | undefined>()
         .container(() => app.canvas)
-        .subject(() => graphData.nodes.find((n) => n.id === hoveredNodeId))
+        .subject((event) => {
+          const isTouch = isTouchEvent(event.sourceEvent)
+          if (!isTouch && hoveredNodeId) return graphData.nodes.find((n) => n.id === hoveredNodeId)
+          return nodeAt(event.x, event.y, isTouch ? 16 : 2)
+        })
         .on("start", function dragstarted(event) {
           window.quartzPopover?.closeAll()
           if (!event.active) simulation.alphaTarget(1).restart()
@@ -477,6 +536,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
           }
           dragStartTime = Date.now()
           dragging = true
+          draggingByTouch = isTouchEvent(event.sourceEvent)
         })
         .on("drag", function dragged(event) {
           const initPos = event.subject.__initialDragPos
@@ -492,23 +552,35 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
           // if the time between mousedown and mouseup is short, we consider it a click
           if (Date.now() - dragStartTime < 500) {
             const node = graphData.nodes.find((n) => n.id === event.subject.id) as NodeData
-            const targ = resolveRelative(fullSlug, node.id)
-            window.spaNavigate(new URL(targ, window.location.toString()))
+            if (draggingByTouch) {
+              tapNode(node.id)
+            } else {
+              const targ = resolveRelative(fullSlug, node.id)
+              window.spaNavigate(new URL(targ, window.location.toString()))
+            }
           }
         }),
     )
   } else {
     for (const node of nodeRenderData) {
-      node.gfx.on("click", () => {
+      node.gfx.on("pointertap", (e) => {
+        if (e.pointerType !== "mouse") {
+          tapNode(node.simulationData.id)
+          return
+        }
         const targ = resolveRelative(fullSlug, node.simulationData.id)
         window.spaNavigate(new URL(targ, window.location.toString()))
       })
     }
   }
 
+  let fitTimer: number | undefined
+  let zoomRef: ZoomBehavior<HTMLCanvasElement, NodeData> | undefined
   if (enableZoom) {
+    const zoomBehavior = zoom<HTMLCanvasElement, NodeData>()
+    zoomRef = zoomBehavior
     select<HTMLCanvasElement, NodeData>(app.canvas).call(
-      zoom<HTMLCanvasElement, NodeData>()
+      zoomBehavior
         .extent([
           [0, 0],
           [width, height],
@@ -531,6 +603,27 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
           }
         }),
     )
+  }
+
+  // in the expanded/global overlays, zoom so the whole graph fills the panel
+  if (enableZoom && inOverlay) {
+    fitTimer = window.setTimeout(() => {
+      if (graphData.nodes.length < 2) return
+      const xs = graphData.nodes.map((n) => n.x ?? 0)
+      const ys = graphData.nodes.map((n) => n.y ?? 0)
+      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+      const k = Math.max(
+        0.25,
+        Math.min(4, (0.85 * width) / Math.max(x1 - x0, 1), (0.85 * height) / Math.max(y1 - y0, 1)),
+      )
+      const cx = (x0 + x1) / 2 + width / 2
+      const cy = (y0 + y1) / 2 + height / 2
+      const t = zoomIdentity.translate(width / 2 - k * cx, height / 2 - k * cy).scale(k)
+      select<HTMLCanvasElement, NodeData>(app.canvas)
+        .transition()
+        .duration(400)
+        .call(zoomRef!.transform, t)
+    }, 900)
   }
 
   let stopAnimation = false
@@ -561,6 +654,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
 
   requestAnimationFrame(animate)
   return () => {
+    window.clearTimeout(fitTimer)
     stopAnimation = true
     app.destroy()
   }
@@ -610,6 +704,7 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
     const slug = getFullSlug(window)
     for (const container of containers) {
       container.classList.add("active")
+      document.documentElement.classList.add("graph-overlay-open")
       const sidebar = container.closest(".sidebar") as HTMLElement
       if (sidebar) {
         sidebar.style.zIndex = "1"
@@ -626,6 +721,7 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   function hideGlobalGraph() {
     window.quartzPopover?.closeAll()
     cleanupGlobalGraphs()
+    document.documentElement.classList.remove("graph-overlay-open")
     for (const container of containers) {
       container.classList.remove("active")
       const sidebar = container.closest(".sidebar") as HTMLElement
@@ -644,6 +740,93 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
       anyGlobalGraphOpen ? hideGlobalGraph() : renderGlobalGraph()
     }
   }
+
+  // expanded (fullscreen) graph around the current note
+  const expandedOuters = [
+    ...document.getElementsByClassName("expanded-graph-outer"),
+  ] as HTMLElement[]
+  let expandedCleanups: (() => void)[] = []
+  function cleanupExpanded() {
+    expandedCleanups.forEach((c) => c())
+    expandedCleanups = []
+  }
+  async function renderExpanded(depth?: number) {
+    const slug = getFullSlug(window)
+    cleanupExpanded()
+    for (const outer of expandedOuters) {
+      outer.classList.add("active")
+      document.documentElement.classList.add("graph-overlay-open")
+      const sidebar = outer.closest(".sidebar") as HTMLElement
+      if (sidebar) sidebar.style.zIndex = "1"
+      const container = outer.querySelector(".expanded-graph-container") as HTMLElement
+      if (depth !== undefined) container.dataset.depth = String(depth)
+      const d = container.dataset.depth ?? "1"
+      outer.querySelectorAll<HTMLButtonElement>(".expanded-graph-depth button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.depth === d)
+      })
+      expandedCleanups.push(await renderGraph(container, slug))
+    }
+  }
+  function hideExpanded() {
+    window.quartzPopover?.closeAll()
+    cleanupExpanded()
+    for (const outer of expandedOuters) {
+      outer.classList.remove("active")
+      const sidebar = outer.closest(".sidebar") as HTMLElement
+      if (sidebar) sidebar.style.zIndex = ""
+    }
+    document.documentElement.classList.remove("graph-overlay-open")
+  }
+  for (const outer of expandedOuters) {
+    registerEscapeHandler(outer, hideExpanded)
+    outer.querySelectorAll<HTMLButtonElement>(".expanded-graph-depth button").forEach((b) => {
+      const onDepth = () => void renderExpanded(Number(b.dataset.depth))
+      b.addEventListener("click", onDepth)
+      window.addCleanup(() => b.removeEventListener("click", onDepth))
+    })
+  }
+  const expandButtons = document.getElementsByClassName("local-graph-expand")
+  Array.from(expandButtons).forEach((btn) => {
+    const onExpand = () => void renderExpanded()
+    btn.addEventListener("click", onExpand)
+    window.addCleanup(() => btn.removeEventListener("click", onExpand))
+  })
+
+  // explicit close buttons (touch screens have no Escape key)
+  const closeButtons = document.getElementsByClassName("graph-overlay-close")
+  Array.from(closeButtons).forEach((btn) => {
+    const onClose = (e: Event) => {
+      e.stopPropagation()
+      if (btn.closest(".expanded-graph-outer")) hideExpanded()
+      else hideGlobalGraph()
+    }
+    btn.addEventListener("click", onClose)
+    window.addCleanup(() => btn.removeEventListener("click", onClose))
+  })
+
+  // redraw the sidebar graph when its width changes (rotation, resizing)
+  let lastWidths = [...document.getElementsByClassName("graph-container")].map(
+    (c) => (c as HTMLElement).offsetWidth,
+  )
+  let resizeTimer: number | undefined
+  const onResize = () => {
+    window.clearTimeout(resizeTimer)
+    resizeTimer = window.setTimeout(() => {
+      const widths = [...document.getElementsByClassName("graph-container")].map(
+        (c) => (c as HTMLElement).offsetWidth,
+      )
+      if (widths.some((w, i) => w !== lastWidths[i])) {
+        lastWidths = widths
+        void renderLocalGraph()
+      }
+    }, 250)
+  }
+  window.addEventListener("resize", onResize)
+  window.addCleanup(() => {
+    window.removeEventListener("resize", onResize)
+    window.clearTimeout(resizeTimer)
+    hideExpanded()
+  })
 
   const containerIcons = document.getElementsByClassName("global-graph-icon")
   Array.from(containerIcons).forEach((icon) => {

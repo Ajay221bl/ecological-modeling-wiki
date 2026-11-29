@@ -77,7 +77,101 @@
     visibility 0.3s ease;
 
   @media all and ($mobile) {
-    display: none !important;
+    &:not(.touch-popover) {
+      display: none !important;
+    }
+  }
+}
+
+// Tap previews on phones and tablets: a sheet anchored to the bottom of the screen
+.popover-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.popover.touch-popover {
+  position: fixed;
+  top: auto;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100vw, 44rem);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  visibility: visible;
+  opacity: 1;
+  animation: sheetup 0.2s ease-out;
+
+  & > .popover-touch-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    background-color: var(--light);
+    border: 1px solid var(--lightgray);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+
+    & > .popover-touch-title {
+      flex: 1;
+      min-width: 0;
+      font-weight: $semiBoldWeight;
+      font-family: var(--headerFont);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    & > .popover-touch-open {
+      flex: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      background-color: var(--secondary);
+      color: var(--light);
+      font-weight: $semiBoldWeight;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    & > .popover-touch-close {
+      flex: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--lightgray);
+      background: transparent;
+      color: var(--dark);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+  }
+
+  & > .popover-inner {
+    width: auto;
+    max-height: 62vh;
+    max-height: 62dvh;
+    border-radius: 0;
+    border-top: 1px solid var(--lightgray);
+    box-shadow: none;
+    padding: 0 1rem calc(1rem + env(safe-area-inset-bottom)) 1rem;
+    user-select: text;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@keyframes sheetup {
+  from {
+    transform: translate(-50%, 30%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
   }
 }
 
