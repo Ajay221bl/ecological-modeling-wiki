@@ -12,57 +12,77 @@ status: seedling
 ---
 
 # Why the window size is a choice of scale
+
 > [!summary] In plain words
-> Spatial covariance is computed inside a square "window" around each point, and the window can be small (90 m across), medium (270 m) or large (810 m). Each size answers a different question: "is there a tree line right here?" versus "is this point in a wooded neighbourhood?". Bigger windows almost always catch more forest edge, so their values are more negative. Which size matters most is an ecological question about how far birds "look", so it is tested, not assumed.
+> Spatial covariance depends on how big a square of land you look at. A small window sees only what's right next to the point; a big one reaches out to woodland edges hundreds of metres away. Nobody knows in advance which distance matters to a bird, so your project computed the measure at three window sizes, put each in its own model, and let AICc say which fit best. All-species richness was explained best by the largest window (65.61 ha); focal richness, weakly, by the smallest (0.81 ha).
 
-## The question
-The habitat file gives three spatial covariance columns for each point: 3x3, 9x9 and 27x27 windows. Why three, why do their values differ so much, and how should I pick one?
+> **You need first:** [[Spatial Covariance]] (whether trees and grass are separated inside a window) · [[Spatial Scale]] (the size of area a measurement describes) · [[AICc]] (the score used to compare models)
 
-## Built from
-- [[Spatial Scale|Spatial Scale (Grain and Extent)]]: grain is the pixel size, extent is the window size.
-- [[Pixels and Spatial Resolution]]: each pixel is 30 m x 30 m.
-- [[Moving Window Analysis]]: the window slides across the map, scoring every pixel.
-- [[Spatial Covariance]]: the score computed inside each window.
-- [[Area Sensitivity]] and [[Habitat Selection]]: birds respond to their surroundings at particular distances.
-- [[Collinearity]] and [[AIC]]: why I fit one scale per model and compare.
+**In one line:** the window size decides *how far from the point* you're describing the landscape, and different birds may respond at different distances, so scale is something to test, not assume.
 
-## The reasoning, step by step
-1. **The same place looks different at different zooms.** Zoomed in on a map, a point might be in pure grass. Zoom out and a forest appears at the edge of the screen. Neither view is wrong; they answer different questions.
-2. **Window sizes, worked out.** Pixels are 30 m on a side.
-   - 3x3: 3 x 30 = 90 m per side; 90 x 90 = 8,100 m² = **0.81 ha** (1 ha = 10,000 m²).
-   - 9x9: 270 m per side; 270 x 270 = 72,900 m² = **7.29 ha**.
-   - 27x27: 810 m per side; 810 x 810 = 656,100 m² = **65.61 ha**.
-   Each step is 3 times wider and 9 times the area.
-3. **Compare with the survey.** A 50 m circle around the observer covers 3.14 x 50 x 50 = 7,850 m², about 0.79 ha, almost exactly the 3x3 window. The 100 m circle used for focal species is about 3.1 ha, between the 3x3 and 9x9 windows. Points are 400 m apart ([[Systematic Grid Sampling]]), so 27x27 windows (810 m wide) around neighbouring points **overlap heavily** and share much of their information ([[Spatial Autocorrelation]]).
-4. **Bigger windows catch more edge.** In fragmented sites, almost any 810 m square contains some forest. More contrast inside the window means larger negative covariance. That is why the medians fall from **-2.6** (3x3) to **-69.8** (9x9) to **-182.4** (27x27).
-5. **The values are not on one ruler.** A -70 in a 9x9 window is not "worse" than a -40 in a 3x3 window; they summarise different areas. Compare points within one window size, not across sizes.
-6. **Birds have their own scale.** A Dickcissel defends a small territory but might avoid nesting where a hawk perch is visible from hundreds of metres. Which distance matters is not known in advance, and it may differ by species ([[Area Sensitivity]]).
-7. **So test it.** Fit the same model with each window size and let the data say which fits best. Putting all three in one model would fail: they measure overlapping areas, so they are strongly correlated and the model cannot separate their effects ([[Collinearity]]).
+**The reasoning, step by step.**
+1. **Same place, different zoom.** Zoomed in, a point sits in pure grass. Zoom out and a forest appears at the edge of the map. Neither view is wrong; they answer different questions.
+2. **The three windows, worked out.** Pixels are 30 m wide.
 
-## So in my project
-- The data release abstract reports that the grassland bird community avoided boundaries at all three scales, but that the **smallest** window (0.81 ha) best explained occupancy ([[Roberts et al. 2025]], [[Berry et al. 2026]]).
-- My models (proposal Oct 12, fit Oct 13) follow the same logic: spatial covariance at **one scale per model**, standardized, with tree and scrub cover. M2a uses 0.81 ha, M2b 7.29 ha and M2c 65.61 ha, and they compete with the Property model (M1) by [[AIC]] ([[Candidate Model Set]], [[Analysis Plan]]).
-- The three columns are correlated in my points (Spearman 0.63 for 3x3 vs 9x9, 0.76 for 9x9 vs 27x27, 0.47 for 3x3 vs 27x27), which is the [[Collinearity]] reason for keeping them in separate models.
-- **The two responses picked different scales, and that is a real result** (Oct 13, [[Preliminary Results]]). All-species richness fit best at **65.61 ha** (it was about 7% higher per SD toward edges). Focal richness fit best at **0.81 ha**, the same small scale as in Berry's study (17% higher per SD toward cores). The EDA had hinted at this (Spearman -0.41 with 27x27; +0.26 with 3x3). A plain reading: specialists respond to the tree line right beside them, while the total species count reflects how wooded the wider neighbourhood is, because woodland birds come in from it ([[Why all-species and focal-species richness can disagree]]).
-- The gaps differ in size. For all species, 65.61 ha beat the next scale by 22 AIC units. For focal species, 0.81 ha beat the next by about 5 units: still clearly better (more than 2), but a smaller margin.
-- Because the three scales were named in advance and all three are reported, picking the best is not data dredging (see below). Note that the Report's Figure 2 plots raw counts against the 7.29 ha window, which neither response picked.
-- All three columns use 2022 imagery only, even for the 2023 sites (CR, HB). Change between years is assumed to be small.
+| Window | Side | Area | Reaches about |
+|---|---|---|---|
+| 3 × 3 (`SpCov3`) | 90 m | 0.81 ha | 45 m from the point |
+| 9 × 9 (`SpCov9`) | 270 m | 7.29 ha | 135 m |
+| 27 × 27 (`SpCov27`) | 810 m | 65.61 ha | 405 m |
 
-## What would go wrong otherwise
-- **Picking one scale without saying why** could miss the relevant one, and a reader could suspect it was chosen because it "worked".
-- **Trying every scale and reporting only the best** is a mild form of [[Data Dredging]]. The fix is to name the three scales in advance and report all of them.
-- **Mixing scales in one model** would give unstable, uninterpretable coefficients.
-- **Reading a big negative 27x27 value as a bad point** ignores that large windows are negative almost everywhere in fragmented country.
+Each step is 3 times wider and 9 times the area. For comparison, a 50 m circle around the observer is 3.14 × 50² = 7,850 m² ≈ 0.79 ha, almost the 3 × 3 window, and the largest window reaches about as far as birds were counted (400 m).
+3. **Bigger windows catch more edge.** Most of your points have negative values at every scale, and the share rises with window size: 60%, 66% and 71% of points. A bigger square is more likely to include a woodland edge.
+4. **The values aren't on one ruler.** −100 in a 7.29 ha window doesn't mean the same as −100 in a 0.81 ha window. Compare points within one scale.
+5. **So test it.** Fit the same model at each scale and compare. Don't put all three in one model: they overlap, so they're correlated (Spearman's ρ = 0.62, 0.76 and 0.47 between pairs), and the model can't separate their effects ([[Collinearity]]).
+
+**In your project.** Each candidate model used one scale only: M2a, M2b, M2c (spatial covariance alone) and M3a, M3b, M3c (plus tree and scrub cover), at 0.81, 7.29 and 65.61 ha.
+
+| | All species (AICc) | Focal species (AICc) |
+|---|---|---|
+| 0.81 ha (M3a) | 1,903.3 | **858.8 (best)** |
+| 7.29 ha (M3b) | 1,899.5 | 862.5 |
+| 65.61 ha (M3c) | **1,891.1 (best)** | 862.5 |
+
+For all species, support rose clearly with scale (M3c 8.4 units ahead of M3b), and the rate ratio of 0.94 per SD means more species toward boundaries in the wider neighbourhood. For focal species the order reversed, smallest best, but the margin is small (3.7 units) and the 0.81 ha effect itself is uncertain (1.15, 0.99 to 1.34). A plain reading: the total count reflects how much woodland edge is in the wider area, because woodland birds come in from it, while specialists respond, if at all, to what's right beside them ([[Project Deep Dive 07 - Every Result Explained]], [[Why all-species and focal-species richness can disagree]]).
+
+**Why this isn't data dredging.** All three scales were named before fitting, each in its own model, all fit once and all reported. Picking the best of three pre-planned options is a legitimate test of scale ([[Why build the candidate model set before seeing the data]]).
+
+**Watch out.**
+- *"The biggest window is best for everything."* It was best for all species, not for focal species.
+- *Big windows overlap.* With neighbouring points often about 400 m apart, 810 m windows around them share much of their area, so their values aren't independent ([[Spatial Autocorrelation]]).
+- *All three use 2022 imagery*, including the two properties surveyed in 2023; change between years is assumed small.
+
+```r
+side <- 30 * c(3, 9, 27); data.frame(side_m = side, ha = side^2 / 10000, reach_m = side / 2)
+pi * 50^2 / 10000                                   # 0.785 ha: a 50 m circle, close to the 3x3 window
+c(all_M3b_minus_M3c = 1899.5 - 1891.1, focal_M3b_minus_M3a = 862.5 - 858.8)   # 8.4 vs 3.7 AICc units
+```
+
+**Use it.** A colleague puts `SpCov3 + SpCov9 + SpCov27` in one model and finds none significant. Why might that be, and what should they do?
+*Answer:* The three are correlated (they overlap), so they compete for the same variation and their standard errors balloon. Fit one scale per model and compare the models.
+
+**Explain it back:** why did the project need to test three window sizes instead of just choosing one?
 
 ## Connections
-- **Related:** [[Why negative spatial covariance marks a tree-grass boundary]], [[Landscape Ecology]], [[Why compare models with AIC rather than only p-values]]
-- **Part of:** [[MOC 20 - Why We Do It This Way|MOC - Why We Do It This Way]], [[MOC 25 - Landscape and Remote Sensing|MOC - Landscape and Remote Sensing]]
+- **Built from:** [[Spatial Covariance]], [[Spatial Scale]], [[Pixels and Spatial Resolution]], [[Moving Window Analysis]], [[Collinearity]], [[AICc]]
+- **Leads to:** [[Why all-species and focal-species richness can disagree]], [[Why build the candidate model set before seeing the data]], [[Area Sensitivity]], [[Spatial Autocorrelation]]
+- **Used in the project:** [[Project Deep Dive 05 - Choosing Among Models with AICc]], [[Project Deep Dive 07 - Every Result Explained]], [[Candidate Model Set]]
+- **Go deeper:** [[Berry et al. 2026]], [[Roberts et al. 2025]]
+- **Part of:** [[MOC 25 - Landscape and Remote Sensing|MOC - Landscape and Remote Sensing]]
 
 ## Flashcards
 
-What question does each spatial covariance window size answer?
+What areas do the three spatial covariance windows cover?
 ??
-The small window (90 m) asks whether there is a tree line right here; the large one (810 m) asks whether the point sits in a wooded neighbourhood.
+0.81 ha (3×3, 90 m), 7.29 ha (9×9, 270 m) and 65.61 ha (27×27, 810 m).
 ++++
 
-Why are larger windows' values usually more negative?::Bigger windows almost always catch more forest edge.
+Why does each model contain only one window size?
+??
+The three scales overlap and are correlated (ρ up to 0.76), so together they would compete for the same variation (collinearity).
+++++
+
+Which scale was best for each response?
+??
+All species: 65.61 ha, clearly (8.4 AICc ahead). Focal species: 0.81 ha, weakly (3.7 ahead, effect uncertain).
+++++

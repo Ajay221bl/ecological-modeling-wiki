@@ -21,6 +21,35 @@ Every round of changes and checks on this wiki, newest first. Each round ("pass"
 
 ---
 
+## v1.8 (2026-11-29): easier atomic format for the 28 talk notes
+**Asked for:** an easier version of the atomic notes so that, if I get stuck on a topic while preparing for the Dec 3 talk, I can look it up quickly instead of working through long paragraphs. Sample (Log Link) approved by ajay on Nov 29 ("Looks good"). Every fact must be checked, because the presentation depends on these notes.
+
+**New atomic format** (replaces the v1.6 layout for rewritten notes): a "You need first" line naming 2 or 3 prerequisite notes with a plain gloss; **In one line**; **The picture** (an everyday analogy); a worked example built from zero with real numbers, usually a small table using the project's Final Draft numbers; a figure with "What to look at"; why it is this way; **Watch out** (common confusions, one line each); an R block; **Use it** (a small exercise with answers); **Explain it back**; Connections; Flashcards. The starred molecular "Why..." notes use the same pieces under their summary box.
+
+**Changed (28 notes, the starred must-read notes in [[Presentation Study Guide - Dec 3]])**
+- Atomic (19): [[Log Link]], [[Rate Ratio]], [[Spatial Covariance]], [[Standardizing]], [[Random Intercept]], [[AICc]], [[AIC]], [[Akaike Weight]], [[Uninformative Parameters]], [[Partial Pooling]], [[How Many Levels for a Random Effect]], [[Species Richness]], [[Underdispersion]], [[DHARMa Simulated Residuals]], [[Moran's I]], [[Pseudoreplication]], [[Point Count Survey]], [[Repeat-Visit Design]], [[Occupancy Model]].
+- Molecular (9): [[Why grassland birds avoid trees]], [[Why negative spatial covariance marks a tree-grass boundary]], [[Why all-species and focal-species richness can disagree]], [[Why the window size is a choice of scale]], [[Why Poisson instead of linear regression for richness]], [[Why include wind and sky]], [[Why build the candidate model set before seeing the data]], [[Why observed richness is not true richness]], [[Why site and year cannot be separated]].
+- New figure: `Log link two scales.png` (focal species vs tree cover on the log and count scales).
+
+**Facts corrected while rewriting**
+- Many of these notes quoted the **Oct 13 preliminary results** (for example tree cover 0.55, wind 0.89, spatial covariance 0.93 and 1.17, Property-model weight 1.00, 416-point summaries). All now use the **Final Draft** numbers from the Nov 19 run as given in the Project Deep Dive: tree cover 0.65 (focal), spatial covariance 0.94 at 65.61 ha (all) and 1.15 at 0.81 ha (focal, unclear), wind 0.83, AICc weights 0.97 (M3c) and 0.58/0.24 (M3a/M1), dispersion 0.73/0.61, Moran's I 0.050/0.042, 376 points.
+- [[Repeat-Visit Design]] described visits as rows with a random intercept for point (the Project Report design); the Final Draft combines the three visits into one row per point.
+- [[Occupancy Model]]: Dickcissel 149 of 376 points (was 164 of 416, raw file).
+- [[AIC]]: figure caption rewritten to match the figure (in-sample vs leave-one-out error, AIC lowest at degree 3).
+- [[Uninformative Parameters]]: the focal M3a vs M1 case is now described as close to the pattern, with a log-likelihood gain of about 1.9, as the paper says.
+- [[Log Link]]: Zuur page reference corrected to p. 211. [[AICc]]: Burnham and Anderson's n/K < 40 rule checked against [[Anderson and Burnham 2002]].
+- Removed claims that could not be confirmed from the Deep Dive or the readings (survey start times in [[Point Count Survey]], Bald Knob cropland share, a data-release statement about the best occupancy scale).
+
+**Checks**
+- Every number checked against the Project Deep Dive (Final Draft, Nov 19 run) or the course PDFs; quotes from Harrison et al. 2018, Oberpriller et al. 2022, Anderson and Burnham 2002, Hobbs and Hooten Ch3 and Zuur et al. 2009 Ch9 checked against the PDFs.
+- Every R block in the 28 notes was run (R 4.3); the outputs match the numbers quoted. DHARMa is not installable in the build container, so the DHARMa note shows the idea in base R and leaves the package calls commented.
+- Links: no broken links in the 28 notes; no em dashes; every note keeps Connections and Flashcards.
+- Backup of the 28 old versions: `wiki-build/backup-before-easier-2026-11-29/`.
+
+**Next:** after Dec 3, the remaining atomic notes in the same format.
+
+---
+
 ## v1.7 (2026-11-29): Project Deep Dive and presentation study guide
 **Asked for:** a way to understand my final grassland bird project well enough to present it on Thu Dec 3 and answer questions, without working through every homework; use the First Principles Guide to my project to build that part of the wiki; and put it on the published wiki too.
 
