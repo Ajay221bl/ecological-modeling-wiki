@@ -3,7 +3,7 @@ type: atomic
 tags:
   - selection
   - flashcards/eco/selection
-description: "An uninformative parameter is an extra term that puts a model within about 2 AIC units of the best one only because the AIC fee is small, while it barely improves the fit; its confidence interval includes "no effect"."
+description: "An uninformative parameter is an extra term that puts a model within about 2 AIC units of the best one only because the AIC fee is small, while it barely improves the fit; its confidence interval includes 'no effect'."
 aliases:
   - "Pretending variables"
   - "Pretending Variables"
