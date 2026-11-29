@@ -7,6 +7,7 @@ A first-principles wiki for the Ecological Modeling course (BIOL580V, Fall 2026)
 - **Begin here:** [[Start Here]]
 - **New to the maths or symbols?** [[MOC 01 - Basics from Zero|MOC - Basics from Zero]]
 - **Read in order:** [[Learning Path]]
+- **The grassland bird project (final version) and the Dec 3 talk:** [[MOC 27 - Project Deep Dive and Presentation|Project Deep Dive]]
 - **How the notes are built:** [[How This Wiki Works]]
 - **Every note in one list:** [[Index]]
 - **What changed and when:** [[Change Log]]

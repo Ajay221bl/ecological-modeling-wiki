@@ -16,6 +16,7 @@ Notes about the course itself: what it asks of me, when things are due, and how 
 - [[Course Schedule]]
 - [[Homework]]
 - [[Final Project]]
+- [[Presentation Study Guide - Dec 3]]
 - [[Problem-Solving Guide]]
 
 ## All the maps
@@ -41,6 +42,11 @@ Notes about the course itself: what it asks of me, when things are due, and how 
 - [[MOC 20 - Why We Do It This Way]]
 - [[MOC 21 - Course Readings]]
 - [[MOC 22 - Homework]]
+- [[MOC 23 - Grassland Bird Richness Project]]
+- [[MOC 24 - Grassland Bird Ecology]]
+- [[MOC 25 - Landscape and Remote Sensing]]
+- [[MOC 26 - Survey Design and Detection]]
+- [[MOC 27 - Project Deep Dive and Presentation]]
 
 ## Related MOCs
 [[MOC 21 - Course Readings|MOC - Course Readings]] · [[Start Here]]

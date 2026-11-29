@@ -57,7 +57,8 @@ flowchart LR
 - The "why" behind each rule: [[MOC 20 - Why We Do It This Way|MOC - Why We Do It This Way]]
 - Homework, project and schedule: [[MOC 00 - Ecological Modeling Course|MOC - Ecological Modeling Course]]
 - Every homework, question by question: [[MOC 22 - Homework|MOC - Homework]]
-- My grassland bird richness project: [[MOC 23 - Grassland Bird Richness Project|MOC - Grassland Bird Richness Project]]
+- My grassland bird richness project, final version, and the Dec 3 presentation: [[MOC 27 - Project Deep Dive and Presentation|MOC - Project Deep Dive and Presentation]]
+- My grassland bird richness project, October Report version: [[MOC 23 - Grassland Bird Richness Project|MOC - Grassland Bird Richness Project]]
 - Grassland birds, woody encroachment and fragmentation: [[MOC 24 - Grassland Bird Ecology|MOC - Grassland Bird Ecology]]
 - Land cover, remote sensing and spatial covariance: [[MOC 25 - Landscape and Remote Sensing|MOC - Landscape and Remote Sensing]]
 - Point counts, detection and survey design: [[MOC 26 - Survey Design and Detection|MOC - Survey Design and Detection]]
@@ -68,4 +69,4 @@ flowchart LR
 
 ## Right now
 > [!important] Current focus
-> This week is the Stan labs ([[MOC 17 - Stan|MOC - Stan]]). The project final draft is due Thu Nov 19 and Homework 5 (GAMs) on Tue Nov 24. See [[Course Schedule]] and [[Problem-Solving Guide]].
+> Project presentations are Tue Dec 1 and Thu Dec 3 (5 to 7 minutes plus 2 minutes of questions). Prepare with [[Presentation Study Guide - Dec 3]] and the [[MOC 27 - Project Deep Dive and Presentation|Project Deep Dive]]. See [[Course Schedule]] and [[Final Project]].

@@ -12,6 +12,9 @@ status: seedling
 
 # R Scripts Walkthrough
 
+> [!warning] Superseded by the Final Draft
+> This note describes the **October Project Report** (one row per visit, property as a fixed effect, models chosen in two steps). The **Final Draft** of Nov 19 combines the three visits per point, gives every model a random intercept for property, and compares eight models fixed in advance with AICc. Keep this note as history; for the current analysis read [[Project Deep Dive 00 - The Whole Project on One Page]], and for what changed and why, [[Project Deep Dive 11 - How the Project Changed and Why]].
+
 > [!summary] In plain words
 > My project has two R scripts. The first (Wrangling) reads the bird file and the habitat file, cleans them, and builds one row per survey visit with two species counts and the habitat around the point. The second (Analysis) runs the first, explores the numbers, fits six competing models for each count, ranks them by AIC, checks the best one, and saves 4 tables and 5 figures. This note walks through the code chunk by chunk for someone who has never used R.
 

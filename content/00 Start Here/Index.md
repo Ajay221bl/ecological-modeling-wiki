@@ -9,7 +9,7 @@ status: seedling
 
 # Index
 
-Every note in the wiki, by folder (alphabetical within each folder, so you can scan for a name; for reading order use the [[Learning Path]] and the MOCs). 1256 notes in total.
+Every note in the wiki, by folder (alphabetical within each folder, so you can scan for a name; for reading order use the [[Learning Path]] and the MOCs). 1275 notes in total.
 
 ## 00 Start Here (6)
 - [[Change Log]]
@@ -19,7 +19,7 @@ Every note in the wiki, by folder (alphabetical within each folder, so you can s
 - [[Open Questions]]
 - [[Start Here]]
 
-## 01 Maps of Content (27)
+## 01 Maps of Content (28)
 - [[MOC 00 - Ecological Modeling Course]]
 - [[MOC 01 - Basics from Zero]]
 - [[MOC 02 - Modeling Foundations]]
@@ -47,6 +47,7 @@ Every note in the wiki, by folder (alphabetical within each folder, so you can s
 - [[MOC 24 - Grassland Bird Ecology]]
 - [[MOC 25 - Landscape and Remote Sensing]]
 - [[MOC 26 - Survey Design and Detection]]
+- [[MOC 27 - Project Deep Dive and Presentation]]
 
 ## 02 Molecular Notes (176)
 - [[ACF vs PACF]]
@@ -1248,6 +1249,26 @@ Every note in the wiki, by folder (alphabetical within each folder, so you can s
 - [[Systematic Grid Sampling]]
 - [[Tree Density]]
 - [[Visual Obstruction (Robel Pole)]]
+
+## 22 Project Deep Dive (18)
+- [[Presentation Study Guide - Dec 3]]
+- [[Project Deep Dive - How to Use This Guide]]
+- [[Project Deep Dive 00 - The Whole Project on One Page]]
+- [[Project Deep Dive 01 - The Ecology Behind the Question]]
+- [[Project Deep Dive 02 - How the Data Were Collected]]
+- [[Project Deep Dive 03 - From Raw Records to One Row per Point]]
+- [[Project Deep Dive 04 - Statistics from the Ground Up]]
+- [[Project Deep Dive 05 - Choosing Among Models with AICc]]
+- [[Project Deep Dive 06 - Checking the Models]]
+- [[Project Deep Dive 07 - Every Result Explained]]
+- [[Project Deep Dive 08 - What the Results Mean]]
+- [[Project Deep Dive 09 - Limitations Honestly]]
+- [[Project Deep Dive 10 - The R Code Line by Line]]
+- [[Project Deep Dive 11 - How the Project Changed and Why]]
+- [[Project Deep Dive 12 - Advanced Topics and Next Steps]]
+- [[Project Deep Dive 13 - Glossary]]
+- [[Project Deep Dive 14 - Answers to the Self-test Questions]]
+- [[Project Deep Dive 15 - References]]
 
 ## Course (5)
 - [[Course Overview]]

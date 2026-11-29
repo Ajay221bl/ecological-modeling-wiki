@@ -12,6 +12,9 @@ status: seedling
 
 # Preliminary Results
 
+> [!warning] Superseded by the Final Draft
+> This note describes the **October Project Report** (one row per visit, property as a fixed effect, models chosen in two steps). The **Final Draft** of Nov 19 combines the three visits per point, gives every model a random intercept for property, and compares eight models fixed in advance with AICc. Keep this note as history; for the current analysis read [[Project Deep Dive 00 - The Whole Project on One Page]], and for what changed and why, [[Project Deep Dive 11 - How the Project Changed and Why]].
+
 > [!summary] In plain words
 > For both responses, the best model by far was the one with **both property and habitat** (M3). So which property a point is on matters, and the habitat around the point matters too, and neither one replaces the other (H1 and H2 both get support). All species do better near tree-grass edges; the six focal grassland species do worse with more trees and better in grassland cores. Visits to the same point were more alike for focal species but not for all species (H3 only half supported). The Poisson model fits a little "too well" (underdispersion) and the leftovers show weak spatial patterns, so treat the numbers as preliminary.
 
