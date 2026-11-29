@@ -3,7 +3,7 @@ type: atomic
 tags:
   - exploration
   - flashcards/eco/exploration
-description: "Standardizing turns each value into a z-score, (value − mean) / SD, so every predictor is measured in "standard deviations from average" and their effects can be compared."
+description: "Standardizing turns each value into a z-score, (value − mean) / SD, so every predictor is measured in 'standard deviations from average' and their effects can be compared."
 aliases:
   - "Standardization"
   - "Standardizing Predictors"
