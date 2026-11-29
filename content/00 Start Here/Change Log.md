@@ -21,6 +21,25 @@ Every round of changes and checks on this wiki, newest first. Each round ("pass"
 
 ---
 
+## v1.7 (2026-11-29): Project Deep Dive and presentation study guide
+**Asked for:** a way to understand my final grassland bird project well enough to present it on Thu Dec 3 and answer questions, without working through every homework; use the First Principles Guide to my project to build that part of the wiki; and put it on the published wiki too.
+
+**Changed**
+- **New folder `22 Project Deep Dive`** (18 notes). The First Principles Guide to the project (written Nov 20 from the Final Draft and the Nov 19 run of the R scripts) is split into one note per part: [[Project Deep Dive - How to Use This Guide]], Parts 0 to 14 and the references. Each note has a plain-words summary, previous and next links, its "Check yourself" questions linked to their answers in Part 14, section cross-references turned into links, and 409 first-use links to the concept notes, listed under Connections.
+- **15 new figures** in Figures, named `Project Deep Dive Fig X.Y`.
+- **New [[Presentation Study Guide - Dec 3]]:** the 60-second story, the project built from zero with the real numbers (point BK1001 followed through the pipeline), a reading list tied to each part of the paper, a Sunday to Thursday plan, a bank of 34 likely questions with short answers (including the ones Dr. Roberts' comments raise), a slide outline with a speaking script, a one-page table of numbers, and 19 flashcards.
+- **New map:** [[MOC 27 - Project Deep Dive and Presentation]], linked from [[Start Here]], [[MOC 00 - Ecological Modeling Course]], [[MOC 23 - Grassland Bird Richness Project]], the [[Index]] and the [[Learning Path]] (new section 24). [[MOC 00 - Ecological Modeling Course]] now also lists MOCs 23 to 26.
+- **October notes marked as superseded:** 11 notes describe the October Project Report design (one row per visit, property fixed, models chosen in two steps) and now open with a note pointing to the Final Draft version: [[Project Overview]], [[Hypotheses]], [[Analysis Plan]], [[Preliminary Results]], [[R Scripts Walkthrough]], [[Decision Log]], [[Next Steps]], [[Why the point-visit is the sampling unit]], [[Why a random intercept for point]], [[Why Site is fixed not random]] and [[Why the Report keeps the Poisson model despite the diagnostics]]. Their text is unchanged.
+- [[Start Here]]'s "Current focus" now points to the presentation.
+
+**Checks**
+- Links: every link in the new and edited notes resolves, including the section links into the Deep Dive.
+- Numbers: the study guide's numbers were checked against the Final Draft (Tables 1 to 3 and the Results text) and the Deep Dive; the worked calculations (AICc from the log-likelihoods, Akaike weights, evidence ratios, the 14 to 10 and 1.2 to 0.35 predictions, the property-variance percentages) were recomputed.
+- Style: no em dashes. The Deep Dive notes are project notes, so they keep the guide's own layout instead of the atomic template.
+- Code: the code in Project Deep Dive 04 and 10 is copied from the project scripts and needs the project data, so `check_r.py` now skips the Deep Dive notes. The script listings in Part 10 keep their line numbers and are marked as plain text, so the website does not offer a Run button that would fail; the one model call in Part 04 says it needs the project data.
+
+---
+
 ## v1.6 (2026-11-18): self-contained atomic notes, first-use links, guide pages brought up to date
 **Asked for:** How This Wiki Works still described the old outline, so bring every guide page and every note to the latest format. Make every atomic note self-contained and explained from first principles, with every term used for the first time linked to its own atomic note (and a new note written when none exists).
 

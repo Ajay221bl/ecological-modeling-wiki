@@ -372,3 +372,20 @@ Every homework, question by question, with a worked walkthrough. Use it alongsid
 **Every homework:** [[How to Approach a Course Homework]] → [[librarian shelf()]] → [[Reproducibility]] → [[Data Exploration Protocol]] → [[Why the response type decides the distribution]] → [[How to write up a modeling analysis]]
 
 **The six walkthroughs:** [[Homework 1 - Riparian Plant Diversity]] → [[Homework 2 - Coral Bleaching]] → [[Homework 3 - Woodland Birds and Landscape Scale]] → [[Homework 4 - Thistle Seedlings and Enemy Release]] → [[Homework 5 - Fire Weather HGAMs]] → [[Homework 6 - Penguin Body Mass in brms]]
+
+## 24. [[MOC 27 - Project Deep Dive and Presentation]]
+The final version of the project, taught from zero with your own data, and the plan for the Dec 3 talk. Read it after section 22, or start here if the presentation is close.
+
+**For the talk:** [[Presentation Study Guide - Dec 3]]
+
+**The big picture:** [[Project Deep Dive - How to Use This Guide]] → [[Project Deep Dive 00 - The Whole Project on One Page]]
+
+**Foundations:** [[Project Deep Dive 01 - The Ecology Behind the Question]] → [[Project Deep Dive 02 - How the Data Were Collected]] → [[Project Deep Dive 03 - From Raw Records to One Row per Point]]
+
+**Core methods:** [[Project Deep Dive 04 - Statistics from the Ground Up]] → [[Project Deep Dive 05 - Choosing Among Models with AICc]] → [[Project Deep Dive 06 - Checking the Models]]
+
+**Your project in depth:** [[Project Deep Dive 07 - Every Result Explained]] → [[Project Deep Dive 08 - What the Results Mean]] → [[Project Deep Dive 09 - Limitations Honestly]] → [[Project Deep Dive 10 - The R Code Line by Line]]
+
+**Advanced and context:** [[Project Deep Dive 11 - How the Project Changed and Why]] → [[Project Deep Dive 12 - Advanced Topics and Next Steps]]
+
+**Reference:** [[Project Deep Dive 13 - Glossary]] → [[Project Deep Dive 14 - Answers to the Self-test Questions]] → [[Project Deep Dive 15 - References]]

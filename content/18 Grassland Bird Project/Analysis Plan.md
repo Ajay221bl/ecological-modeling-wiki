@@ -12,6 +12,9 @@ status: seedling
 
 # Analysis Plan
 
+> [!warning] Superseded by the Final Draft
+> This note describes the **October Project Report** (one row per visit, property as a fixed effect, models chosen in two steps). The **Final Draft** of Nov 19 combines the three visits per point, gives every model a random intercept for property, and compares eight models fixed in advance with AICc. Keep this note as history; for the current analysis read [[Project Deep Dive 00 - The Whole Project on One Page]], and for what changed and why, [[Project Deep Dive 11 - How the Project Changed and Why]].
+
 > [!summary] In plain words
 > Join the bird counts to the habitat file, keep only the 376 points that have every habitat value, and count species per visit (all species, and separately the six focal grassland species). Then fit six competing count models: weather only, property, habitat at three window sizes, and property plus habitat. Every model gives each point its own baseline. Rank them with AIC, check that the best ones behave, and report what the data can and cannot say.
 

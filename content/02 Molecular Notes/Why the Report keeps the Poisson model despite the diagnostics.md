@@ -12,6 +12,10 @@ status: seedling
 ---
 
 # Why the Report keeps the Poisson model despite the diagnostics
+
+> [!warning] Superseded by the Final Draft
+> This note describes the **October Project Report** (one row per visit, property as a fixed effect, models chosen in two steps). The **Final Draft** of Nov 19 combines the three visits per point, gives every model a random intercept for property, and compares eight models fixed in advance with AICc. Keep this note as history; for the current analysis read [[Project Deep Dive 00 - The Whole Project on One Page]], and for what changed and why, [[Project Deep Dive 11 - How the Project Changed and Why]].
+
 > [!summary] In plain words
 > The checks on my fitted models found two problems. The counts are tamer than a Poisson expects (underdispersion), which makes the error bars too wide. Nearby points have slightly similar leftovers (spatial autocorrelation), which makes the error bars too narrow. The two push in opposite directions, so they partly cancel. The Report only needs preliminary results, so it keeps the Poisson GLMM, reports both problems honestly, and leaves the fixes for the Final Draft.
 

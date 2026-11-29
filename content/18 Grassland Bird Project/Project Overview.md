@@ -11,6 +11,9 @@ status: seedling
 
 # Project Overview
 
+> [!warning] Superseded by the Final Draft
+> This note describes the **October Project Report** (one row per visit, property as a fixed effect, models chosen in two steps). The **Final Draft** of Nov 19 combines the three visits per point, gives every model a random intercept for property, and compares eight models fixed in advance with AICc. Keep this note as history; for the current analysis read [[Project Deep Dive 00 - The Whole Project on One Page]], and for what changed and why, [[Project Deep Dive 11 - How the Project Changed and Why]].
+
 > [!summary] In plain words
 > Birders stood at 416 spots in five Arkansas grassland properties and wrote down every bird species they saw or heard, visiting each spot about three times. I count how many different species were found on each visit and ask: is that number explained better by *which property* the spot is on, or by *the habitat right around the spot* (trees, scrub, and whether grass meets woods nearby)? The model also handles repeat visits to the same spot and the weather.
 

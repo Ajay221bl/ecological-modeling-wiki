@@ -11,6 +11,10 @@ status: seedling
 ---
 
 # Why a random intercept for point
+
+> [!warning] Superseded by the Final Draft
+> This note describes the **October Project Report** (one row per visit, property as a fixed effect, models chosen in two steps). The **Final Draft** of Nov 19 combines the three visits per point, gives every model a random intercept for property, and compares eight models fixed in advance with AICc. Keep this note as history; for the current analysis read [[Project Deep Dive 00 - The Whole Project on One Page]], and for what changed and why, [[Project Deep Dive 11 - How the Project Changed and Why]].
+
 > [!summary] In plain words
 > Visits to the same point are alike, because the point's habitat stays the same. If the model pretended every visit was a fresh, unrelated sample, it would think it had far more evidence than it does. A random intercept gives each point its own baseline richness, so the model counts repeat visits as related, not as new independent data. In my results the point baselines turned out to matter for focal species (variance 0.20) but not for all species (variance 0), and the random intercept stays in both by design.
 

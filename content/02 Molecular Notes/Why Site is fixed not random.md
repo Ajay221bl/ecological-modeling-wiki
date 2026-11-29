@@ -10,6 +10,10 @@ status: seedling
 ---
 
 # Why Site is fixed not random
+
+> [!warning] Superseded by the Final Draft
+> This note describes the **October Project Report** (one row per visit, property as a fixed effect, models chosen in two steps). The **Final Draft** of Nov 19 combines the three visits per point, gives every model a random intercept for property, and compares eight models fixed in advance with AICc. Keep this note as history; for the current analysis read [[Project Deep Dive 00 - The Whole Project on One Page]], and for what changed and why, [[Project Deep Dive 11 - How the Project Changed and Why]].
+
 > [!summary] In plain words
 > Points and sites are both groups, but I want different things from them. For the 376 modelled points I only need to allow for how much points vary, so point is random. For the 5 properties I want a named answer for each one ("CR versus BK"), and 5 groups are too few to estimate a spread reliably anyway. So Site is fixed.
 
