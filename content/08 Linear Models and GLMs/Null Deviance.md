@@ -15,7 +15,7 @@ Your golf score before taking any lessons is the baseline later scores are judge
 
 `summary(glm())` prints it just above the residual deviance. The code below shows that the null deviance stored in a fitted model equals the deviance of a separately fitted intercept-only model, with n − 1 = 99 df.
 
-The difference between the null deviance and the [[Residual Deviance]] is what the predictors explain, and their ratio gives [[Deviance Explained]]. The null deviance is not "the deviance under the [[Null Hypothesis|null hypothesis]] of my test"; it belongs specifically to the intercept-only model.
+The difference between the null deviance and the [[Residual Deviance]] is what the predictors explain, and that difference as a share of the null deviance gives [[Deviance Explained]]. The null deviance is not "the deviance under the [[Null Hypothesis|null hypothesis]] of my test"; it belongs specifically to the intercept-only model.
 
 ```r
 set.seed(2); x <- runif(100); y <- rpois(100, exp(0.5 + 1.5 * x)); m <- glm(y ~ x, family = poisson)

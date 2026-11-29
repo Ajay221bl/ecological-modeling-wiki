@@ -12,7 +12,7 @@ status: seedling
 
 # Covariance
 
-Think of two friends' moods over a week. If they tend to be cheerful on the same days and glum on the same days, their moods *co-vary* positively; if one is up whenever the other is down, negatively; if there is [[Identity Link|no link]], about zero. **Covariance** puts a number on that for any two variables measured on the same observations: it says whether they tend to be above their averages at the same time (positive), in opposite directions (negative), or with no pattern (near zero). It is built from *[[Deviation|deviations]]*, each value minus its [[Mean]].
+Think of two friends' moods over a week. If they tend to be cheerful on the same days and glum on the same days, their moods *co-vary* positively; if one is up whenever the other is down, negatively; if there is no link, about zero. **Covariance** puts a number on that for any two variables measured on the same observations: it says whether they tend to be above their averages at the same time (positive), in opposite directions (negative), or with no pattern (near zero). It is built from *[[Deviation|deviations]]*, each value minus its [[Mean]].
 
 The recipe is: for each observation, multiply its x deviation by its y deviation, then average the products, dividing by n − 1 for a sample. Multiplying is the trick: both above average (+ × +) or both below (− × −) gives a positive product, meaning "moving together", while one above and one below gives a negative product. Three sites have rain x = 1, 2, 3 and grass y = 2, 4, 7, with means 2 and 4.33. The products are (−1)(−2.33) = 2.33, (0)(−0.33) = 0 and (1)(2.67) = 2.67, which add to 5, so the covariance is 5 / (3 − 1) = 2.5. It is positive: wetter sites have more grass. Notice too that a variable's covariance with itself is its [[Variance]], because multiplying a deviation by itself is squaring it.
 
@@ -30,7 +30,7 @@ cov(x, x); var(x)  # identical: variance is covariance with itself
 
 ## Connections
 - **Builds on:** [[Mean]], [[Variance]], [[Deviation]], [[Matrix]]
-- **Leads to:** [[Correlation]], [[Correlation Structure|Correlation Structures]], [[Variance Components]], [[Identity Link]], [[Mixed Effects Model]]
+- **Leads to:** [[Correlation]], [[Correlation Structure|Correlation Structures]], [[Variance Components]], [[Mixed Effects Model]]
 - **Part of:** [[MOC 01 - Basics from Zero|MOC - Basics from Zero]]
 - **Go deeper:** [[Collinearity]]
 

@@ -25,7 +25,7 @@ This note **owns the Oct 13 numbers**. Other notes quote one or two of them and 
 - **All-species richness** ranged from 0 to 14 species per visit, mean 5.96, standard deviation 2.25 ([[Mean|Average (Mean)]], [[Spread and Variability]]). A 0 is possible because a visit with only fly-overs is kept as 0 rather than dropped: HO55 on Jun 20, 2022 is one such visit ([[Decision Log]]).
 - **Mean richness by property:** BK 4.73, HO 5.56, DC 6.54, HB 6.64, CR 7.58.
 - **Focal richness** (the six [[Focal Species]]) ranged from 0 to 3, mean 0.55. No focal species was seen at 59% of visits.
-- **Focal mean by property:** BK 0.99, HO 0.58, CR 0.25, HB 0.25.
+- **Focal mean by property:** BK 0.99, HO 0.58, DC 0.39, CR 0.25, HB 0.25.
 - **Variance/mean ratios** of richness within each property: 0.56 to 0.93 on these 376 points (0.56 to 0.94 on all 416 points, see [[EDA Findings]]).
 
 ## 2. Which model wins (AIC table)

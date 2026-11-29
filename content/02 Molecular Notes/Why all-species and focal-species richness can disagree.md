@@ -12,70 +12,85 @@ status: seedling
 ---
 
 # Why all-species and focal-species richness can disagree
+
 > [!summary] In plain words
-> Counting every species and counting only grassland specialists are two different questions. Edges, where field meets woods, collect birds from both sides, so they score high on all-species richness while holding few grassland specialists. In my data the two rankings nearly flip: Bald Knob has the lowest all-species richness but the highest focal richness, and Camp Robinson the reverse. A rise in total species can be bad news for grassland birds.
+> Counting every species and counting only grassland specialists answer different questions. A point near a woodland edge collects birds from both habitats, so it scores high on all-species richness while holding few grassland specialists. In your data the two measures were weakly negatively correlated (ρ = −0.21), and habitat pushed them in opposite directions: all species rose toward tree-grass boundaries and with tree cover, focal species fell sharply with tree cover.
 
-## The question
-If intact grassland is what declining grassland birds need, why does the site with the highest richness (CR) have the fewest grassland focal species, and what should I model?
+> **You need first:** [[Species Richness]] (the number of species detected) · [[Focal Species]] (the six declining grassland birds) · [[Grassland Specialists vs Generalists]] (birds that need open grass vs birds that live almost anywhere)
 
-## Built from
-- [[Species Richness]]: the count of species detected at a point-visit.
-- [[Focal Species]]: the six declining grassland birds the original study tracked.
-- [[Grassland Specialists vs Generalists]]: why some species need open grass and others thrive anywhere.
-- [[Edge Effects]]: why boundaries mix species from two habitats.
-- [[Biodiversity]]: richness is only one view of diversity.
-- [[Correlation vs Causation]] and [[Confounding]]: why a site-level pattern is not proof of a mechanism.
+**In one line:** richness counts names, not *which* names, and since most bird species are not grassland birds, anything that adds woodland and edge species raises total richness even while it pushes grassland specialists out.
 
-## The reasoning, step by step
-1. **Richness counts names, not which names.** A meadowlark and a crow each add 1.
-2. **Most species are not grassland specialists.** Eastern North America's bird list is dominated by forest, shrub and edge species. Only a few dozen are true grassland birds ([[Grassland Bird Decline]]).
-3. **Edges add species from both sides.** Stand where a hayfield meets a hedge and woods: you hear woodland birds behind you, shrub birds in the hedge and perhaps a grassland bird in front. Stand in the middle of a big field and you hear mainly the grassland birds.
-4. **A tiny example.** Two made-up point-visits:
+**The reasoning, step by step.**
+1. **Every species adds 1.** A meadowlark and a crow count the same.
+2. **Most species at your points aren't grassland birds.** Of the ten species found at the most points, seven are birds of shrubs, edges and woodland, or generalists; the first grassland specialist, Dickcissel, is eighth (149 of 376 points) ([[Project Deep Dive 01 - The Ecology Behind the Question]]).
+3. **Edges add species from both sides.** Stand where a hayfield meets woods and you hear woodland birds behind you, shrub birds in the hedge, maybe a grassland bird in front. In the middle of a big field you hear mainly grassland birds.
+4. **A tiny made-up example:**
 
-   | Point | Species detected | All-species | Focal |
-   |---|---|---|---|
-   | Edge | INBU, NOCA, YBCH, COYE, TUTI, FISP, AMCR | 7 | 0 |
-   | Core | DICK, EAME, NOBO, RWBL | 4 | 3 |
+| Point | Species detected | All-species | Focal |
+|---|---|---|---|
+| Edge | Indigo Bunting, Cardinal, Yellow-breasted Chat, Yellowthroat, Titmouse, Field Sparrow, Crow | 7 | 0 |
+| Core | Dickcissel, Meadowlark, Bobwhite, Red-winged Blackbird | 4 | 3 |
 
-   The edge "wins" on richness and loses on grassland birds.
-5. **So the two measures can point in opposite directions** along the same habitat gradient. Fragmenting a grassland can raise total richness while removing the specialists.
+The edge "wins" on richness and loses on grassland birds.
 
-## So in my project
-The raw numbers show exactly this ([[EDA Findings]]; all 416 points, ground-detection filter; the 376 model points give the same order, see [[Preliminary Results]]):
+**In your project.** The property means (376 points, cumulative richness) nearly flip between the two measures:
 
-| Site | All-species mean richness | Focal species per point-visit |
+| Property | All species | Focal | Mean tree cover |
+|---|---|---|---|
+| BK | 9.0 (lowest) | 1.64 (highest) | 15% |
+| HO | 10.3 | 1.09 | 32% |
+| HB | 12.4 | 0.35 (lowest) | 56% |
+| DC | 12.5 | 0.72 | 43% |
+| CR | 14.4 (highest) | 0.63 | 54% |
+
+And the models (Final Draft, Table 3) show habitat pulling the two in opposite directions:
+
+| Effect per SD | All species (M3c) | Focal species (M3a) |
 |---|---|---|
-| BK | 4.73 (lowest) | 0.98 (highest) |
-| HO | 5.53 | 0.57 |
-| DC | 6.54 | 0.39 |
-| HB | 6.62 | 0.30 |
-| CR | 7.84 (highest) | 0.28 (lowest) |
+| Tree cover within 50 m | 1.05: a little higher | **0.65: 35% lower** |
+| Spatial covariance | 0.94 at 65.61 ha: higher toward boundaries | 1.15 at 0.81 ha: toward cores, but unclear (0.99 to 1.34) |
 
-- The most frequently detected species (point-visits) are generalists and edge birds: Indigo Bunting 863, Northern Cardinal 685, Red-winged Blackbird 501, American Crow 481, Yellow-breasted Chat 466, Common Yellowthroat 366, Tufted Titmouse 350. Dickcissel, the commonest focal species, comes next with 331.
-- All-species richness is higher near edges (Spearman -0.41 with 27x27 [[Spatial Covariance]]: more negative covariance, more species). Focal richness is higher near zero covariance (+0.26 with the 3x3 value).
-- CR has the most negative site median covariance (-41.0) and BK the least negative (0.0) ([[Why negative spatial covariance marks a tree-grass boundary]]). CR is also the most wooded property (woodland 40% plus forest 10% within 50 m), which fits an edge effect on all-species richness.
-- BK's high focal number does **not** make it an intact grassland core. Its points are open and treeless, but about 42% of the ground near them is soybean or rice ([[Percent Cover]]). Its focal score is driven by [[Dickcissel]] (158 visits) and [[Eastern Meadowlark]] (73 visits), two species that use open grass and farm mosaics. Near-zero covariance at BK means "no tree-grass boundary", not "grassland".
+Even the best scale differed: the largest window for all species, the smallest for focal species ([[Why the window size is a choice of scale]], [[Project Deep Dive 07 - Every Result Explained]]).
 
-Consequences for my plan:
-- The Sep 10 proposal's H1 said less fragmented places have higher richness. For all-species richness the data lean the **other way**. The final proposal (Oct 12) builds this in: its H2 predicts all-species richness higher at tree-grass edges and with more tree cover, but focal richness higher in cores (spatial covariance near zero or slightly positive) and lower with more tree cover ([[Hypotheses]], [[Analysis Plan]]).
-- Focal-species richness (0 to 3 of the six focal species per visit) is a **secondary response**, fit with the same candidate models, so both stories get told.
-- **The models agree (Oct 13).** After property and weather are accounted for, all-species richness is about 7% higher per SD of more negative spatial covariance (toward edges, 65.61 ha), while focal richness is about 45% lower per SD of tree cover and about 17% higher per SD of covariance (toward cores, 0.81 ha). One part did not match: tree cover had no clear effect on all-species richness. Even the best spatial scale differs between the two responses ([[Preliminary Results]]).
-- These are site-level patterns with only five sites, and site is fully tied to year ([[Why site and year cannot be separated]]). Detection differences, roadside share ([[Roadside Surveys]]) and land use all differ too.
+**Why you modelled both.** If you reported only all-species richness, woodland spreading into grassland could look *good* for birds, the opposite of the conservation message. Modelling focal richness too lets both stories be told: edges add species overall, and specialists avoid trees.
 
-## What would go wrong otherwise
-- Reporting only all-species richness could make fragmentation look **good** for birds, the opposite of the conservation message about declining grassland species.
-- Reading CR's high richness as "best grassland" would misdirect management toward edges. Reading BK's high focal richness as "best grassland" would make the opposite mistake, since much of BK is cropland.
-- Treating focal richness as the only response would ignore the real, broader community my data describe. Both are true; they answer different questions.
+**Watch out.**
+- *"Highest richness = best grassland."* Camp Robinson has the most species and among the fewest focal species.
+- *"Most focal species = intact grassland core."* Bald Knob's points are mostly open and treeless, but near-zero spatial covariance means "no tree-grass contrast", which open farmland also gives. Its focal score is mostly Dickcissel and Eastern Meadowlark, which together make up 78% of its focal detections.
+- *Property differences are tangled with year, dates and observers* ([[Why site and year cannot be separated]]). The point-level habitat effects are the stronger evidence.
+
+```r
+rich  <- c(BK = 9.0, HO = 10.3, HB = 12.4, DC = 12.5, CR = 14.4)
+focal <- c(BK = 1.64, HO = 1.09, HB = 0.35, DC = 0.72, CR = 0.63)
+cor(rich, focal, method = "spearman")                  # -0.7 across the 5 properties (points: -0.21)
+c(all_tree = (1.05 - 1) * 100, focal_tree = (0.65 - 1) * 100)   # +5% vs -35% per SD of tree cover
+```
+
+**Use it.** A new point gains 35 percentage points of tree cover after years without fire. Using the rate ratios, what happens to its expected all-species and focal richness, other things equal?
+*Answer:* All species × 1.05 (about 5% more); focal × 0.65 (about 35% fewer). Total richness barely moves, while grassland specialists drop sharply.
+
+**Explain it back:** how can a change in habitat raise total species richness and still be bad news for grassland birds?
 
 ## Connections
-- **Related:** [[Why richness instead of single-species counts]], [[Why grassland birds avoid trees]], [[Why observed richness is not true richness]]
-- **Part of:** [[MOC 20 - Why We Do It This Way|MOC - Why We Do It This Way]], [[MOC 24 - Grassland Bird Ecology|MOC - Grassland Bird Ecology]]
+- **Built from:** [[Species Richness]], [[Focal Species]], [[Grassland Specialists vs Generalists]], [[Edge Effects]], [[Biodiversity]], [[Correlation vs Causation]], [[Confounding]]
+- **Leads to:** [[Why grassland birds avoid trees]], [[Why negative spatial covariance marks a tree-grass boundary]], [[Why the window size is a choice of scale]], [[Grassland Bird Decline]]
+- **Used in the project:** [[Project Deep Dive 01 - The Ecology Behind the Question]], [[Project Deep Dive 07 - Every Result Explained]], [[Spearman Rank Correlation]]
+- **Go deeper:** [[Berry et al. 2026]], [[Roberts et al. 2025]]
+- **Part of:** [[MOC 24 - Grassland Bird Ecology|MOC - Grassland Bird Ecology]]
 
 ## Flashcards
 
-Why do edges score high on all-species richness but low on focal richness?::They collect birds from both the grassland and the woods, but few grassland specialists.
-
-Which two sites show the two rankings nearly flipping?
+Why can all-species and focal richness disagree?
 ??
-Bald Knob has the lowest all-species richness but the highest focal richness; Camp Robinson has the highest all-species richness but among the lowest focal richness.
+Edges add woodland and shrub species, raising total richness, while grassland specialists avoid trees and edges.
+++++
+
+What was the point-level correlation between all-species and focal richness?
+??
+Spearman's ρ = −0.21: weakly negative.
+++++
+
+Which property had the most species overall and which the most focal species?
+??
+Camp Robinson (14.4) overall; Bald Knob (1.64) focal, though BK had the fewest species overall (9.0).
 ++++

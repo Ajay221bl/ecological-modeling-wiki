@@ -29,7 +29,7 @@ This guide teaches your whole project from zero. It assumes you know no statisti
 | Core methods          | 4 to 6    | Statistics from the ground up: counts, the [[Poisson Distribution\|Poisson distribution]], [[Generalized Linear Model\|GLMs]], [[Mixed Effects Model\|mixed models]], [[AICc]] and [[Model Validation\|model checking]] |
 | Your project in depth | 7 to 10   | Every result explained, what it means, its limitations, and the R code line by line                          |
 | Advanced and context  | 11 to 12  | How the project changed after Dr. Roberts’ feedback, and the advanced methods that could come next           |
-| Reference             | 13 to 14  | Glossary, answers to the self-test questions, and references                                                 |
+| Reference             | 13 to 15  | Glossary, answers to the self-test questions, and references                                                 |
 
 **Short reading paths.**
 
@@ -64,8 +64,8 @@ This guide teaches your whole project from zero. It assumes you know no statisti
 | `SpCov3`, `SpCov9`, `SpCov27` | [[Spatial Covariance\|Spatial covariance]] in windows of 0.81, 7.29 and 65.61 ha                                 |
 | `Tree50`, `Scrub50`           | Tree cover and scrub cover within 50 m of the point (%)                                  |
 | `WindMean`, `SkyMean`         | Mean wind code and mean sky code over the three visits                                   |
-| `_z` at the end of a name     | The [[Standardizing|standardized]] version (mean 0, [[Standard Deviation|standard deviation]] 1)                                  |
-| `(1|Site)`                    | A [[Random Intercept\|random intercept]] for property                                                          |
+| `_z` at the end of a name     | The [[Standardizing\|standardized]] version (mean 0, [[Standard Deviation\|standard deviation]] 1)                                  |
+| `(1\|Site)`                    | A [[Random Intercept\|random intercept]] for property                                                          |
 
 ## Connections
 - **Concept notes linked in this part:** [[AICc]], [[Generalized Linear Model]], [[Mixed Effects Model]], [[Model Validation]], [[Poisson Distribution]], [[Random Intercept]], [[Spatial Covariance]], [[Standard Deviation]], [[Standardizing]]

@@ -27,7 +27,7 @@ loglik <- function(p) 7 * log(p) + 3 * log(1 - p)
 optimize(loglik, c(0.01, 0.99), maximum = TRUE)$maximum   # 0.70
 p <- seq(0.05, 0.95, 0.01)
 plot(p, loglik(p), type = "l"); abline(v = 0.7, lty = 2)
-D(expression(7 * log(p) + 3 * log(1 - p)), "p")           # 7/p - 3/(1 - p)
+D(expression(7 * log(p) + 3 * log(1 - p)), "p")           # 7 * (1/p) - 3 * (1/(1 - p)), that is 7/p - 3/(1 - p)
 ```
 `optimize()` climbs the curve numerically and lands on 0.7.
 

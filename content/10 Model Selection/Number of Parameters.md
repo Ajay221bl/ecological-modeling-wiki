@@ -17,7 +17,7 @@ In [[AIC]] and its relatives, **K** is the total number of parameters the model 
 
 R's `logLik()` reports K as `df`, and `AIC()` uses it automatically. In the code below a [[Linear Model|linear model]] with x and a three-level factor has K = 5 (intercept, x, two contrasts, σ); a negative binomial model with one [[Predictor Variable|predictor]] has K = 3 (intercept, slope, θ); and a mixed model with a [[Random Intercept|random intercept]] has K = 4 (intercept, slope, group sd, residual sd). It is related to, but not the same as, residual [[Degrees of Freedom]].
 
-For Bayesian and penalised models the [[Effective Number of Parameters]] is smaller than the nominal count, because priors and penalties constrain the parameters; small K also matters for [[AICc]] and for spotting [[Uninformative Parameters]] ([[Anderson and Burnham 2002]]). σ is a parameter, not "just error": it is estimated, so it counts.
+For Bayesian and penalised models the [[Effective Number of Parameters]] is smaller than the nominal count, because priors and penalties constrain the parameters; K also matters for [[AICc]], whose correction grows as K nears the sample size, and for spotting [[Uninformative Parameters]] ([[Anderson and Burnham 2002]]). σ is a parameter, not "just error": it is estimated, so it counts.
 
 ```r
 d <- data.frame(y = rnorm(30), x = rnorm(30), f = gl(3, 10), g = gl(6, 5))

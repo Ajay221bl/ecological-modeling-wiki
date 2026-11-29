@@ -36,7 +36,7 @@ The standard ecology review of GLMMs: models that combine a non-normal response 
 ## Notes that rely on it
 - [[GLMM]]
 - [[Analysis Plan]]
-- [[Preliminary Results]]: the Oct 13 models are Poisson GLMMs fit with `glmer()`, Site fixed and a random intercept for point.
+- [[Preliminary Results]]: the October Project Report's models (Oct 13) were Poisson GLMMs fit with `glmer()`, Site fixed and a random intercept for point. The Final Draft's models are also Poisson GLMMs fit with `glmer()`, citing this paper, but with one row per point and a random intercept for property.
 
 ## Connections
 - **Part of:** [[MOC 21 - Course Readings|MOC - Course Readings]], [[MOC 23 - Grassland Bird Richness Project|MOC - Grassland Bird Richness Project]]

@@ -19,7 +19,7 @@ Two runners claim to be faster. One ran 5 km, the other 4 km. Comparing their to
 
 Take four points. A has [[Species Richness|richness]] 5, Wind 0 and [[Spatial Covariance|spatial covariance]] −40; B has 7, 1 and NA; C has 6, 0 and 10; D has 4, 2 and NA. A weather-only model could use all 4 rows and a habitat model only A and C, so their AIC values would be sums over 4 and 2 rows, not comparable. Worse, R does this silently: it fits each model to the rows complete for that model's own variables, so a model without habitat terms keeps rows a habitat model drops, which can "invalidate the proper comparison of AIC values" (p. 917). Complete-case analysis fits both models to A and C. Notice what is lost: fewer rows means less precise estimates, and if B and D are the wet spots, the comparison now says nothing about wet spots; deleting incomplete rows "may result in biased parameter estimates" and reduces power ([[Harrison et al. 2018]], p. 19). Methods such as multiple [[Missing Data in Bayesian Models|imputation]] fill in plausible values instead (Harrison et al., p. 19), but they are beyond this project.
 
-In the project, spatial covariance is missing at 39 flood-masked points (BK 2, CR 12, DC 0, HB 21, HO 4), where satellite pixels classed as water or flooded vegetation were removed ([[Flood Masking]]). So every model, including M0 and M1 that use no habitat, is fitted to the same 376 points and 1,130 visits ([[Analysis Plan]], [[Candidate Model Set]]). The wrangling script does this right after joining the habitat file with [[filter()]], keeping a row only if none of the five habitat values is missing:
+In the project, spatial covariance is missing at 39 flood-masked points (BK 2, CR 12, DC 0, HB 21, HO 4), where satellite pixels classed as water or flooded vegetation were removed ([[Flood Masking]]). So every model, including M0, which uses no habitat, and M1, which uses no spatial covariance, is fitted to the same 376 points ([[Analysis Plan]], [[Candidate Model Set]]). The wrangling script does this right after joining the habitat file with [[filter()]], keeping a row only if none of the five habitat values is missing:
 
 ```r
 # norun: needs the project data
@@ -43,9 +43,9 @@ nrow(d[!is.na(d$SpCov), ])   # 2 complete cases for the habitat model
 
 ## Flashcards
 
-Why is M0 fitted to 1,130 visits rather than all 1,250, even though it uses no habitat variable?
+Why is M0 fitted to 376 points rather than all 416, even though it uses no habitat variable?
 ??
-Because AIC is only comparable between models fitted to identical rows. If M0 used the extra visits at the flood-masked points, its score would be a sum over more rows, and comparing it with the habitat models would be meaningless.
+Because AIC is only comparable between models fitted to identical rows. If M0 used the 40 extra points, its score would be a sum over more rows, and comparing it with the habitat models would be meaningless.
 ++++
 
 Why are the dropped flood-masked points not a random subset?::They are the wettest places, so the models describe only the drier parts of each property.

@@ -12,59 +12,66 @@ status: seedling
 ---
 
 # Why include wind and sky
+
 > [!summary] In plain words
-> Observers find birds mostly by ear, and wind and bad sky make birds harder to hear and see. So weather changes how many species get *recorded*, even if the same species are there. If one property happened to get windier mornings, it would look poorer for no ecological reason. Putting Wind and Sky in the model lets us compare properties "at the same weather".
+> A point count records birds *detected*, and weather changes how many you detect: wind drowns out songs, and cloud or drizzle can quiet birds. Putting mean wind and mean sky in every model means habitat effects are estimated "at the same weather" and the model comparison is about habitat, not weather. It paid off: all-species richness was about 17% lower per one-step rise in mean wind.
 
-## The question
-My hypothesis is about properties and habitat, not weather. Why put Wind and Sky in the model at all?
+> **You need first:** [[Imperfect Detection]] (present birds can be missed) · [[Detection Covariates]] (things that change detection, not presence) · [[Confounding]] (two causes tangled so the data can't tell them apart)
 
-## Built from
-- [[Point Count Survey]]: how the data were collected (an observer standing at a point, listening and looking for a fixed time).
-- [[Imperfect Detection]]: birds that are present can be missed.
-- [[Detection Probability]]: the chance (see [[Probability]]) a present bird is recorded, which weather changes.
-- [[Detection Covariates]]: variables included to soak up differences in detectability.
-- [[Confounding]]: what happens if weather differs between sites and is left out.
+**In one line:** wind and sky change how many birds the observer *hears and sees*, not how many *live* at the point, so they go in every model to keep weather from being mistaken for habitat.
 
-## The reasoning, step by step
-1. **Start from the field.** Stand in a grassland at dawn for a few minutes. Most birds you record, you hear. Wind adds noise and shakes the grass, so quiet songs vanish. Cloud, drizzle or rain (higher Sky codes) can reduce singing and make birds harder to see.
-2. **So the count measures two things at once.** What I record is not "species present" but "species present *and* detected" ([[Why observed richness is not true richness]]). Weather changes the second part.
-3. **A tiny example.** Two identical fields each hold 8 species. On a calm morning an observer detects 7 of them. On a windy morning, maybe 5. The fields are the same; the counts differ by 2 because of wind alone. (Invented numbers to show the logic.)
-4. **Now imagine weather lines up with property.** If one property happened to be surveyed on windier mornings, its observed richness would be lower even if its habitat were identical. The weather effect would masquerade as a property effect. That is [[Confounding]]: two causes moving together so the data cannot tell them apart.
-5. **Including weather separates the two.** With Wind and Sky as [[Predictor Variable|predictors]], the model estimates the property effect "at the same weather". It also explains some of the visit-to-visit noise, which can make the property and habitat estimates more precise.
-6. **A predictor only helps if it varies.** Wind varies within every site and in both years (brief), so it is not tangled up with Site. Wind = 3 is rare (8 point-visits, 27 detection rows), and Sky = 5 occurs on only 1 point-visit (4 rows).
-7. **It also sets the baseline to beat.** The Null model (M0) holds only weather and point, and every other model adds property or habitat on top. An idea about place has to explain more than the weather does. See [[Candidate Model Set]].
+**The reasoning, step by step.**
+1. **Most birds on a point count are heard.** Wind adds noise and shakes the grass, so quiet songs vanish. Cloud and drizzle can reduce singing and visibility.
+2. **So a count mixes two things**: species present, and species detected given present ([[Why observed richness is not true richness]]). Weather changes the second.
+3. **A made-up example.** Two identical fields each hold 8 species. On a calm morning the observer detects 7; on a windy morning, 5. The fields are the same; the counts differ because of wind.
+4. **If weather lines up with a predictor, it fakes an effect.** Suppose points with more trees happened to be surveyed on windier mornings: fewer detections there would look like a tree effect.
+5. **Including weather separates them.** With wind and sky in the model, each habitat effect is estimated as if all points had been surveyed in the same conditions. It also soaks up some noise, which can sharpen the other estimates.
 
-## So in my project
-`GrasslandBirdRichness_Wrangling.R` (Oct 13 version) takes one Wind and one Sky value per point-visit (they never change within a visit, which the re-check confirmed). It builds this list from all rows, so a fly-over-only visit still has its weather:
+**In your project.** Observers recorded a Wind code and a Sky code at every visit (most visits were calm or nearly calm: 814 visits at wind 0, 215 at 1, 92 at 2, 7 at 3). Because the Final Draft has one row per point, each point gets the **mean** of its three codes: mean wind from 0 to 2.33 (average 0.37), mean sky from 0 to 2.67 (average 0.45), in steps of one third. They are not standardized, so their effects are per one step of the mean code. Every one of the eight models, including the null model M0, contains `WindMean + SkyMean`, so the comparison among models is purely about habitat ([[Project Deep Dive 02 - How the Data Were Collected]], [[Project Deep Dive 04 - Statistics from the Ground Up]]).
+
+| Rate ratio per step | All species (M3c) | Focal species (M3a) |
+|---|---|---|
+| Wind (mean) | **0.83 (0.77 to 0.90)** | 1.02 (0.82 to 1.28) |
+| Sky (mean) | 1.05 (0.98 to 1.13) | 1.02 (0.78 to 1.35) |
+
+The wind effect on all species is real: about **17% fewer species detected** per step. Wind is unlikely to change which species live at a point from one morning to the next, so this is mostly birds being missed, a reminder that richness counts detections. Sky and the focal-species effects are unclear: their intervals include 1.
+
+**Watch out.**
+- *"Sky had no effect, so drop it."* It was planned in advance as a detection covariate; dropping it after seeing the result would be [[Data Dredging|data dredging]].
+- *Codes as numbers assume equal steps:* going from wind 0 to 1 is assumed to matter as much as 1 to 2. Treating them as categories would be a sensible check.
+- *Averages hide extremes:* a point with codes 0, 0, 3 and one with 1, 1, 1 both average 1.
+- *Weather can't fix everything.* Observer and date also affect detection, but they are tangled with property ([[Why site and year cannot be separated]]).
+
 ```r
-visitDat <-
-  rawDat %>%
-  group_by(PtNum, Site, Date, Survey) %>%
-  summarize(Wind = first(Wind),
-            Sky = first(Sky),
-            .groups = "drop")
+wind_codes <- c(0, 1, 2); mean(wind_codes)          # a point's mean wind: 1
+(0.83 - 1) * 100                                    # -17% per step of mean wind
+0.83^(2.33 - 0)                                     # windiest vs calmest point: about 0.65, i.e. 35% fewer detected
 ```
-In words: take the raw data, and then make one group per point-visit, and then keep the first Wind and Sky value in each group ([[group_by()|group_by and summarize]]). They then enter every candidate model. In `GrasslandBirdRichness_Analysis.R` the Null model is:
-```r
-M0_Null     = paste(response, "~ Wind + Sky + (1|PtNum)"),
-```
-and every other model adds property or habitat terms in front of `+ Wind + Sky + (1|PtNum)`. (The Sep 10 script's separate "Weather" model is gone; the Null model now plays that role.) They are treated as numbers, which assumes each step up in the code has the same effect on log richness. Treating them as categories instead ([[Factors in R|Factors]]), perhaps grouping the rare high codes, would be a sensible check (see [[Open Questions]]).
 
-**What came out (Oct 13, [[Preliminary Results]]):**
-- **Wind:** all-species richness was about 11% lower per one-step rise in the wind code (rate ratio 0.89, 95% CI 0.85 to 0.92). That is a real detection effect, so including wind was worth it. For focal species the effect was unclear (0.95, 0.84 to 1.08).
-- **Sky:** no clear effect for either response (0.99). It stays in the model as designed; dropping it after seeing the result would be data dredging ([[Data Dredging]]).
+**Use it.** Two points have identical habitat. One was surveyed with wind codes 0, 0, 0, the other with 1, 1, 2. (1) What's the difference in mean wind? (2) How many fewer species would the model expect to be *detected* at the windier point?
+*Answers:* (1) 4/3 = 1.33 steps. (2) 0.83^1.33 = 0.78, about 22% fewer, even though the habitat is the same.
 
-## What would go wrong otherwise
-- A property or habitat difference could partly be a weather difference, and I could not tell.
-- The unexplained variation would be larger, so property and habitat estimates would be noisier.
-- A reader familiar with point counts (Dr. Roberts) would immediately ask whether detection conditions were controlled. Wind and Sky do not fix all detection problems: [[Observer Effects]] and survey date also differ between sites, which is part of [[Why site and year cannot be separated]].
+**Explain it back:** why does wind belong in a model of habitat effects even though wind doesn't change where birds live?
 
 ## Connections
-- **Related:** [[Why observed richness is not true richness]], [[Interaction Term]] (the old Sep 10 Global model's `Site * Wind`, dropped in the final proposal and gone from the Oct 13 script), [[Correlation vs Causation]]
-- **Part of:** [[MOC 20 - Why We Do It This Way|MOC - Why We Do It This Way]], [[MOC 26 - Survey Design and Detection|MOC - Survey Design and Detection]]
+- **Built from:** [[Imperfect Detection]], [[Detection Covariates]], [[Confounding]], [[Point Count Survey]], [[Predictor Variable]]
+- **Leads to:** [[Why observed richness is not true richness]], [[Occupancy Model]], [[Data Dredging]], [[Why site and year cannot be separated]]
+- **Used in the project:** [[Project Deep Dive 02 - How the Data Were Collected]], [[Project Deep Dive 04 - Statistics from the Ground Up]], [[Rate Ratio]], [[Candidate Model Set]]
+- **Part of:** [[MOC 26 - Survey Design and Detection|MOC - Survey Design and Detection]]
 
 ## Flashcards
 
-Why can a windier property look poorer even with the same birds?::Wind and bad sky make birds harder to hear and see, so fewer species get recorded.
+Why are wind and sky in every model?
+??
+They affect detection, not presence; including them keeps weather from being mistaken for habitat and makes the model comparison about habitat.
+++++
 
-What does putting Wind and Sky in the model let you do?::Compare properties as if surveyed at the same weather.
+What was the wind effect on all-species richness?
+??
+Rate ratio 0.83 (0.77 to 0.90) per step of mean wind: about 17% fewer species detected.
+++++
+
+How do wind and sky enter the Final Draft models?
+??
+As the mean of each point's three visit codes (WindMean, SkyMean), unstandardized, in all eight models.
+++++

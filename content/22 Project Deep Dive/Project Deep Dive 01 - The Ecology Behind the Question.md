@@ -150,7 +150,7 @@ Tree cover within 50 m and spatial covariance measure different things. Tree cov
 
 > [!question] Check yourself (Q1)
 > A point sits in the middle of a large hayfield with no trees for a kilometer in any direction. What would you expect for its tree cover within 50 m and for its spatial covariance at 65.61 ha, and why?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q1|Q1 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q1|Q1 in Part 14]]
 
 ## 1.8 The five properties
 

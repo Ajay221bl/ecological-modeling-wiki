@@ -32,9 +32,9 @@ m2 <- lmer(Reaction ~ Days + (Days || Subject), data = sleepstudy); round(c(AIC_
 
 ## Flashcards
 
-What does the double bar (x
+What does the double bar (x || g) do in lme4?
 ??
-g) do in lme4? || Fits random intercepts and slopes with their correlation fixed at zero.
+Fits random intercepts and slopes with their correlation fixed at zero.
 ++++
 
 Why does centering x change the intercept-slope correlation?

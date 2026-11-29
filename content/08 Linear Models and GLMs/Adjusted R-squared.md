@@ -16,7 +16,7 @@ Adding a player to a team always adds points to the total score, but only a usef
 
 In the code below, 30 observations with one real predictor are fitted with and without five extra predictors of pure noise. R² rises with the junk predictors; adjusted R² does not reward them.
 
-It is only a partial fix for [[Overfitting]], because the penalty is mild. Johnson and Omland mention it as an early, limited model selection criterion ([[Johnson and Omland 2004]]); [[AIC]] and [[Cross-validation|cross-validation]] are better tools for [[Model Selection]]. So adjusted R² does not solve model selection: it under-penalises complexity.
+It is only a partial fix for [[Overfitting]], because the penalty is mild. Johnson and Omland list it under "maximizing fit", a naive approach they call a poor technique for model selection ([[Johnson and Omland 2004]]); [[AIC]] and [[Cross-validation|cross-validation]] are better tools for [[Model Selection]]. So adjusted R² does not solve model selection: it under-penalises complexity.
 
 ```r
 set.seed(11); n <- 30; x <- rnorm(n); y <- 1 + 0.5 * x + rnorm(n); junk <- matrix(rnorm(n * 5), n)

@@ -12,59 +12,73 @@ status: seedling
 ---
 
 # Why site and year cannot be separated
+
 > [!summary] In plain words
-> Each property was surveyed in only one year: three in 2022, two in 2023. So once you know the property, you already know the year, and the data contain no way to tell a "property effect" from a "year effect". Any difference between, say, CR and BK might be about the place, or about 2023 versus 2022 (weather, dates, crews). I must say this plainly in the Report.
+> Each property was surveyed in only one year: Bald Knob, Dark Corner and Howell in 2022, Camp Robinson and Holla Bend in 2023, each on its own dates and partly by its own observers. Once you know the property you already know the year and the dates, so no model can tell a "property effect" from a "year effect" or a "date effect". The random intercept absorbs them all together. That's why the leftover property differences can't be interpreted, and why the habitat effects, measured within properties, are the stronger evidence.
 
-## The question
-The data span 2022 and 2023. Why can't I add Year to the model, and what does that mean for interpreting Site?
+> **You need first:** [[Confounding]] (two causes that always move together) · [[Random Intercept]] (each property's own baseline) · [[Collinearity]] (predictors carrying the same information)
 
-## Built from
-- [[Correlation vs Causation]]: two things moving together does not tell you which one matters.
-- [[Confounding]]: two explanations that move together, so the data cannot tell them apart.
-- [[Collinearity]]: the extreme case where one predictor is an exact function of another.
-- [[Reference Level|Categorical Predictor and Reference Level]]: how Site and Year would be coded as 0/1 columns.
-- [[Fixed Effect]]: both would be fixed terms.
-- [[Repeat-Visit Design]]: no point was revisited across years.
+**In one line:** if two things always change together in your data, no statistics can say which one caused a difference; only a different design can.
 
-## The reasoning, step by step
-1. **Start with the facts.** The Oct 12 re-check found that each property was surveyed in only one year: **BK, DC and HO in 2022 only; CR and HB in 2023 only**. No point was surveyed in both years.
-2. **Know the site, know the year.** Year adds no information that Site does not already contain.
-3. **An everyday version.** Suppose your two best exam scores both came from the morning exams in Room A, and your two worst from afternoon exams in Room B. Was it the time or the room? With this schedule, you cannot tell. You would need a morning exam in Room B.
-4. **What happens inside the model.** Site is coded as 0/1 columns (one per non-reference site). A Year column (1 for 2023) would equal "CR column + HB column" exactly:
+**The reasoning, step by step.**
+1. **An everyday version.** Your two best exam scores came from morning exams in Room A, your two worst from afternoon exams in Room B. Was it the time or the room? With this schedule you can't tell; you'd need a morning exam in Room B.
+2. **The facts of your design** ([[Project Deep Dive 02 - How the Data Were Collected]]):
 
-   | Site | CR | DC | HB | HO | Year 2023 |
-   |---|---|---|---|---|---|
-   | BK | 0 | 0 | 0 | 0 | 0 |
-   | CR | 1 | 0 | 0 | 0 | 1 |
-   | DC | 0 | 1 | 0 | 0 | 0 |
-   | HB | 0 | 0 | 1 | 0 | 1 |
-   | HO | 0 | 0 | 0 | 1 | 0 |
+| Property | Year | Survey dates | Main observers |
+|---|---|---|---|
+| BK | 2022 | Jun 24 to Jul 12 | KAS, ARB, LLB |
+| DC | 2022 | Jun 7 to Jul 12 | LLB, KAS, ARB |
+| HO | 2022 | Jun 6 to Jul 12 | ARB, KAS, LLB |
+| CR | 2023 | May 16 to 22 | LLB, EAL, CPR |
+| HB | 2023 | Jun 1 to 9 | EAL, LLB |
 
-   That is perfect [[Collinearity]]: the model cannot estimate both. R typically reports that the fixed-effect model matrix is rank deficient and drops a column.
-5. **So cross-year site differences are mixed up with year.** CR versus BK is also 2023 versus 2022: a wetter or drier spring, different crews, different timing.
-6. **Timing differs too.** CR was surveyed May 16-22, 2023, HB June 1-9, 2023, and the 2022 sites from June 6 to July 12, 2022. Bird activity and singing change through the breeding season, so date is tangled in as well.
-7. **Observers differ too.** 2 observer codes at HB, 6 at DC, adding [[Observer Effects]] to the bundle.
-8. **Some comparisons are cleaner.** BK, DC and HO can be compared among themselves, and CR with HB, without a year difference (though dates and observers still differ).
-9. **Year as a random effect does not help.** Two levels is far too few to estimate a variance ([[Harrison et al. 2018]], p. 7).
+3. **Know the property, know the year and the dates.** Property and year are fully confounded; property and dates are fully confounded; property and observers partly (only LLB surveyed all five).
+4. **What it does in a model.** A Year column would equal "is it CR or HB?" exactly. Even in your mixed model, a Year effect could only be estimated by comparing the three 2022 properties with the two 2023 properties, so it would be a property difference under another name.
+5. **So Camp Robinson's high richness (14.4) has many possible causes**: its habitat, its management, the 2023 season, mid-May dates (when migrants may still pass through and many birds sing more), or who surveyed it.
 
-## So in my project
-- Keep the model as planned, but state the limitation plainly in the Report's Methods (the Report has no Discussion, so its Limitations paragraph sits there): "Site is completely confounded with survey year, so site differences may partly reflect year differences."
-- This strengthens Dr. Roberts' suggestion to test habitat covariates measured at each point instead of relying on Site identity ([[Why site identity is a weak test of a habitat hypothesis]]).
-- The final proposal (Oct 12) takes this route. It names the confounding as a limitation (property is tied to year, survey dates and largely to observers) and points out that habitat varies **within** each property, where year and crew are constant. That within-property variation is what makes the habitat comparison informative ([[Analysis Plan]]).
-- Adding Year was considered and settled on Oct 12: Year is not added, and the confounding is stated as a limitation ([[Decision Log]], [[Open Questions]]).
-- It shows up in the Oct 13 results: even with habitat in the model, CR, HB and DC have more species than BK (rate ratios 1.22 to 1.40). That leftover "property effect" may still be partly a year, date or crew effect ([[Preliminary Results]]).
+**In your project.** The [[Random Intercept|random intercept]] for property absorbs every property-level difference at once, without naming the cause. That has two consequences ([[Project Deep Dive 04 - Statistics from the Ground Up]]):
+- **The habitat effects are reasonably protected.** Habitat varies *within* every property, so most of the information about tree cover and spatial covariance comes from comparing points in the same property, surveyed in the same year, season and mostly by the same people.
+- **The leftover property differences can't be interpreted.** After habitat, property effects still range from 0.89 (BK) to 1.11 (CR) for all species and 0.65 (HB) to 1.44 (BK) for focal species. These could reflect management, year, dates or observers, and this data set can never say which.
 
-## What would go wrong otherwise
-- Claiming that "CR is the richest property" as a fact about the property, when it could be a 2023 or mid-May effect.
-- Adding Year without understanding the problem, then misreading which coefficient R dropped.
-- A reader discovering the confounding later would doubt the whole analysis; stating it up front shows the design was understood ([[Hurlbert 1984]] on design problems in field studies).
+Your paper states this as a limitation. Only a different design, such as surveying every property in both years and spreading observers across properties, could separate them.
+
+**Watch out.**
+- *"CR is the richest property"* as a fact about the place: it could be a 2023 or mid-May effect.
+- *"Add Year as a random effect."* Two levels is far too few to estimate a variance ([[How Many Levels for a Random Effect]]).
+- *Don't overstate the habitat result either*: within-property comparisons are cleaner, but habitat could still stand in for something correlated with it ([[Correlation vs Causation]]).
+
+```r
+d <- data.frame(property = c("BK", "DC", "HO", "CR", "HB"), year = c(2022, 2022, 2022, 2023, 2023))
+d$CR <- d$property == "CR"; d$HB <- d$property == "HB"
+all((d$year == 2023) == (d$CR | d$HB))        # TRUE: year is exactly "CR or HB"
+table(d$property, d$year)                      # every property sits in only one year
+```
+
+**Use it.** A reviewer asks: "Couldn't the lower focal richness at Holla Bend just be a 2023 effect?" Give a two-sentence answer.
+*Answer:* Yes, Holla Bend's leftover property effect can't be separated from year, dates or observers, and the paper says so. But the tree-cover effect is estimated mainly from differences between points *within* properties, where year is constant, so it doesn't depend on that confounding.
+
+**Explain it back:** why can no statistical method separate property from year in this data set, and what design would?
 
 ## Connections
-- **Related:** [[Study Sites]], [[EDA Findings]], [[Why include wind and sky]]
-- **Part of:** [[MOC 20 - Why We Do It This Way|MOC - Why We Do It This Way]], [[MOC 10 - Model Selection|MOC - Model Selection and Diagnostics]]
+- **Built from:** [[Confounding]], [[Collinearity]], [[Random Intercept]], [[Correlation vs Causation]], [[Observer Effects]], [[Breeding Season Timing]]
+- **Leads to:** [[Why site identity is a weak test of a habitat hypothesis]], [[How Many Levels for a Random Effect]], [[Pseudoreplication]]
+- **Used in the project:** [[Project Deep Dive 02 - How the Data Were Collected]], [[Project Deep Dive 04 - Statistics from the Ground Up]], [[Project Deep Dive 09 - Limitations Honestly]]
+- **Go deeper:** [[Hurlbert 1984]], [[Harrison et al. 2018]]
+- **Part of:** [[MOC 26 - Survey Design and Detection|MOC - Survey Design and Detection]]
 
 ## Flashcards
 
-Why can the data not tell a property effect from a year effect?::Each property was surveyed in only one year, so knowing the property tells you the year.
+Why can't property and year be separated in the grassland bird data?
+??
+Each property was surveyed in only one year (and on its own dates), so knowing the property tells you the year.
+++++
 
-Which comparisons are free of the year problem?::Comparisons within a year: BK vs DC vs HO (2022) and CR vs HB (2023).
+What does the property random intercept absorb?
+??
+All property-level differences at once (habitat not in the model, management, year, dates, observers), without saying which caused them.
+++++
+
+Why are the habitat effects still informative despite the confounding?
+??
+Habitat varies within each property, so most of the information comes from comparing points in the same property and year.
+++++

@@ -17,7 +17,7 @@ The number of people in a stadium is not the number you can see from your seat, 
 
 True abundance is a [[Latent Variable|latent quantity]], and counts estimate it only after correcting for the area sampled and for detection ([[Count-based Abundance Estimation]], [[Imperfect Detection]]). The estimation methods in this folder include the [[Lincoln-Petersen Estimator]], the [[Schnabel Estimator]], [[Removal Sampling]], [[Double-observer Methods]], the [[N-mixture Model]] and [[Distance Sampling]]. Relative abundance, an index, compares places or years without claiming the true N ([[Population Index]]).
 
-Powell and Gale (2015 Ch7, Ch8 and Ch14) ask "What is the difference between abundance and density?" ([[Powell and Gale 2015]], [[Census]]). Abundance and density are not the same: density divides abundance by area.
+Powell and Gale (2015) estimate abundance in Ch7, Ch8 and Ch14, and Ch14 asks "What is the difference between abundance and density?" ([[Powell and Gale 2015]], [[Census]]). Abundance and density are not the same: density divides abundance by area.
 
 ## Connections
 - **Builds on:** [[Biological Population]], [[Count Data]], [[Latent Variable]]

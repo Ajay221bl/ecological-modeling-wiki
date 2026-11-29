@@ -39,7 +39,7 @@ Figure 0.1 shows the flow. The table gives the row count at each step (from the 
 | **Step** | **Object in R** | **Rows**                   | **What happens**                                                                                   |
 |----------|-----------------|----------------------------|----------------------------------------------------------------------------------------------------|
 | 1        | `rawDat`        | 7,742 records              | Read the bird file; trim stray spaces from codes; take the property code from the start of `PtNum` |
-| 2        | `groundDat`     | 7,623 records              | Keep records with at least one bird in a [[Distance Bands\|distance band]]; this drops the 119 fly-over-only records   |
+| 2        | `groundDat`     | 7,623 records              | Keep records with at least one bird in a [[Distance Bands\|distance band]]; this drops 119 records: 117 fly-over-only records and 2 with every count at 0   |
 | 3        | `visitDat`      | 1,250 visits               | One row per point-visit with its wind and sky, built from *all* records so that no visit is lost   |
 | 4        | `richnessSum`   | 1,249 visits               | [[Species Richness\|Number of species]] (all and focal) per visit, from the ground records                               |
 | 5        | `birdVisits`    | 1,250 visits at 416 points | Join steps 3 and 4. A visit with no ground species gets 0 (there is one: HO55’s mislabeled record) |
@@ -79,7 +79,7 @@ Point BK1001 at Bald Knob was surveyed on July 8, 11 and 12, 2022. These are its
 
 - **Richness per visit:** 6, 7 and 6 species.
 
-- **Cumulative richness:** list every species found on any visit, once: BARS, BEVI, BLGR, BLJA, CACH, COYE, FISP, INBU, NOCA, RWBL, YBCH. That is **11** species, not 6 + 7 + 6 = 19, because Common Yellowthroat and Indigo Bunting were found every time and others twice.
+- **Cumulative richness:** list every species found on any visit, once: BARS, BEVI, BLGR, BLJA, CACH, COYE, FISP, INBU, NOCA, RWBL, YBCH. That is **11** species, not 6 + 7 + 6 = 19, because Common Yellowthroat and Indigo Bunting were found every time and four others twice.
 
 - **Focal richness:** none of the [[Focal Species|six focal species]] was found, so 0.
 
@@ -89,7 +89,7 @@ The Barn Swallow shows the ground rule at work: five birds were within 50 m and 
 
 ## 3.4 Why only birds on the ground count
 
-A bird that only flies over the point may be passing between two other places; it tells you little about the habitat at the point. The 119 fly-over-only records were mostly aerial species: Chimney Swift (51 records), Turkey Vulture (19), American Crow (12), Barn Swallow (12) and Mississippi Kite (5) (from the data).
+A bird that only flies over the point may be passing between two other places; it tells you little about the habitat at the point. The 117 fly-over-only records were mostly aerial species: Chimney Swift (51 records), Turkey Vulture (19), Barn Swallow (12), American Crow (11) and Mississippi Kite (5) (from the data). Two more records had every count at 0 and were dropped by the same step.
 
 The script keeps a species at a visit if its *ground count* (the three bands added together) is above zero. A tempting shortcut, keeping rows where `FlyOver` is 0, would be wrong: it would throw away 90 records where a species was seen *both* on the ground and flying over, like the Barn Swallow at BK1001.
 
@@ -133,21 +133,21 @@ Standardizing does three useful things.
 
 1. **Comparable effects.** Every habitat effect is “per one [[Standard Deviation|standard deviation]]”, so you can compare them directly.
 
-2. **A meaningful intercept.** When every habitat z-score is 0, the point is average in every habitat variable, so the model’s intercept describes an average point.
+2. **A meaningful intercept.** When every habitat z-score is 0, the point is average in every habitat variable, so the model’s intercept describes a point with average habitat.
 
 3. **Easier fitting.** The fitting algorithm works more reliably when [[Predictor Variable|predictors]] are on similar, modest scales.
 
-The script standardizes twice: once in `datClean` (one row per visit, used only for checks) and again in `ptClean`, where each [[Point Count Survey|point counts]] once. The models use the second set, so “one SD” means one standard deviation across the 376 points: 243 covariance units for `SpCov27`, 132 for `SpCov3`, 35 percentage points of tree cover and 20 of scrub cover (Table 3 of your paper). Wind and sky are not standardized; their effects are per one step of the mean code.
+The script standardizes twice: once in `datClean` (one row per visit, used only for checks) and again in `ptClean`, where each point counts once. The models use the second set, so “one SD” means one standard deviation across the 376 points: 243 covariance units for `SpCov27`, 132 for `SpCov3`, 35 percentage points of tree cover and 20 of scrub cover (Table 3 of your paper). Wind and sky are not standardized; their effects are per one step of the mean code.
 
 > [!warning] Watch out
 > A standardized effect depends on the spread of your data. “Per SD of tree cover” means per 35 percentage points *in this data set*. If you compared it with a study whose tree cover varied much less, the same per-SD number would mean a different change in real units. When you talk about effects, give both: “35% fewer focal species per SD of tree cover, that is, per 35 percentage points”.
 
 > [!question] Check yourself (Q3)
 > A point has a cumulative richness of 0 for focal species. Was it surveyed less, or does it simply have no focal species detected? How does the code make sure such a point is still in `ptClean`?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q3|Q3 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q3|Q3 in Part 14]]
 
 ## Connections
-- **Concept notes linked in this part:** [[Distance Bands]], [[Fly-over Detections]], [[Focal Species]], [[Imperfect Detection]], [[Independence of Observations]], [[Occupancy Model]], [[Point Count Survey]], [[Predictor Variable]], [[Pseudoreplication]], [[Random Intercept]], [[Sampling Unit]], [[Spatial Covariance]], [[Species Richness]], [[Standard Deviation]], [[Standardizing]], [[Tidy Data]]
+- **Concept notes linked in this part:** [[Distance Bands]], [[Fly-over Detections]], [[Focal Species]], [[Imperfect Detection]], [[Independence of Observations]], [[Occupancy Model]], [[Predictor Variable]], [[Pseudoreplication]], [[Random Intercept]], [[Sampling Unit]], [[Spatial Covariance]], [[Species Richness]], [[Standard Deviation]], [[Standardizing]], [[Tidy Data]]
 - **Part of:** [[MOC 27 - Project Deep Dive and Presentation|MOC - Project Deep Dive and Presentation]]
 - **Previous:** [[Project Deep Dive 02 - How the Data Were Collected]]
 - **Next:** [[Project Deep Dive 04 - Statistics from the Ground Up]]

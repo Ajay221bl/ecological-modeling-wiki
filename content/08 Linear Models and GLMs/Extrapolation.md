@@ -13,7 +13,7 @@ status: seedling
 
 # Extrapolation
 
-A child grows 6 cm a year from age 5 to 10. Extend the line and at 40 they are 2.8 metres tall. The line was a fine summary where there were data and nonsense beyond. **Extrapolation** is using a model to predict for [[Predictor Variable|predictor]] values outside the range of the data it was fitted to ([[Predicting New Data]]). A model's form is checked only where there are data ([[Linearity]]); beyond that range, it is pure assumption that the same form continues. Straight lines are especially dangerous, because they continue forever, through zero and past any ceiling. Predicting within the range, interpolation, is far safer.
+A child grows 6 cm a year from age 5 to 10. Extend the line and at 40 they are over 3 metres tall. The line was a fine summary where there were data and nonsense beyond. **Extrapolation** is using a model to predict for [[Predictor Variable|predictor]] values outside the range of the data it was fitted to ([[Predicting New Data]]). A model's form is checked only where there are data ([[Linearity]]); beyond that range, it is pure assumption that the same form continues. Straight lines are especially dangerous, because they continue forever, through zero and past any ceiling. Predicting within the range, interpolation, is far safer.
 
 In the code below, a growth line is fitted to children aged 5 to 10. Its [[Prediction Interval|prediction interval]] at age 8 is sensible; at age 40 it confidently predicts an absurd height. The interval widens, but not nearly enough, because it reflects uncertainty in the coefficients assuming the form is right; it cannot reflect the chance that the form changes. So a narrow interval does not mean an extrapolation is safe.
 

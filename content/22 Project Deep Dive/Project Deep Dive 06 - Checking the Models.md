@@ -159,11 +159,11 @@ ModelConvergence.csv lists every one of the 16 Poisson models with `Singular` = 
 
 > [!question] Check yourself (Q9)
 > A friend says: “Your models are underdispersed and spatially autocorrelated, so your confidence intervals are wrong.” Give a two-sentence answer that is honest about both problems.
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q9|Q9 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q9|Q9 in Part 14]]
 
 > [!question] Check yourself (Q10)
 > In the right-hand DHARMa panel for all species, the middle quantile curve rises above 0.5 in the middle of the predicted range and falls below it at both ends. In words, where does the model over-predict richness, and what kind of model change could fix it?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q10|Q10 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q10|Q10 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[AICc]], [[Autocorrelation]], [[Console]], [[Convergence]], [[DHARMa Simulated Residuals]], [[Degrees of Freedom]], [[Dispersion Parameter]], [[Equation of a Line]], [[Expected Value]], [[Fitted Value]], [[Focal Species]], [[Generalized Additive Model]], [[Hessian Matrix]], [[Mixed Effects Model]], [[Moran's I]], [[Normal Distribution]], [[Outlier]], [[Overdispersion]], [[Pearson Residuals]], [[Predicting New Data]], [[Predictor Variable]], [[QQ Plot]], [[Randomized Quantile Residuals]], [[Residual Diagnostics]], [[Sensitivity Analysis]], [[Spatial Autocorrelation]], [[Subscripts and Indexing]], [[Tobler's First Law]], [[Underdispersion]], [[check_overdispersion()]]

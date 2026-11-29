@@ -51,5 +51,5 @@ The number of different groups of n that can be picked from N things when order 
 
 Why does the binomial probability formula include a binomial coefficient?
 ??
-Every particular pattern with k successes has the same probability, so you multiply that probability by the number of such patterns (N choose k).
+Every particular pattern with k successes has the same probability, so you multiply that probability by the number of such patterns (n choose k).
 ++++

@@ -14,7 +14,7 @@ status: seedling
 
 # Truncated Distribution
 
-A fairground ride has a "must be 120 cm" sign. Children under 120 cm never appear in its records, so the heights you see follow the ordinary distribution of children's heights with its lower part sliced away. A **truncated distribution** is an ordinary distribution with part of its range cut off and the remaining probabilities scaled up so that they again total 1 ([[Probability Distribution]], [[Support of a Distribution]]). Start with a distribution, declare a region impossible (below a limit, above a limit, or the value zero), and divide the remaining probabilities by the probability of the allowed region. That [[Scaling Predictors|rescaling]] is conditioning: the new probabilities are P(y | y is allowed) ([[Conditional Probability]]).
+A fairground ride has a "must be 120 cm" sign. Children under 120 cm never appear in its records, so the heights you see follow the ordinary distribution of children's heights with its lower part sliced away. A **truncated distribution** is an ordinary distribution with part of its range cut off and the remaining probabilities scaled up so that they again total 1 ([[Probability Distribution]], [[Support of a Distribution]]). Start with a distribution, declare a region impossible (below a limit, above a limit, or the value zero), and divide the remaining probabilities by the probability of the allowed region. That [[Normalizing Constant|rescaling]] is conditioning: the new probabilities are P(y | y is allowed) ([[Conditional Probability]]).
 
 Group sizes of a herding animal are an example, because a group of zero cannot be observed. If sizes follow a Poisson with mean 2 with the zero removed, P(0) = 0.135 is lost, so the zero-truncated P(1) = 0.271 / (1 − 0.135) = 0.313. The code below writes this zero-truncated Poisson as a function and checks its probabilities add to 1. Cutting off one end shifts the mean away from the cut: the truncated mean is 2 / (1 − e⁻²) = 2.31, above the untruncated 2, which a simulation that simply discards zeros confirms.
 
@@ -29,7 +29,7 @@ z <- abs(rnorm(1e5, 0, 1)); mean(z)                               # half-normal:
 ```
 
 ## Connections
-- **Builds on:** [[Probability Distribution]], [[Conditional Probability]], [[Scaling Predictors]], [[Standard Normal Distribution]]
+- **Builds on:** [[Probability Distribution]], [[Conditional Probability]], [[Normalizing Constant]], [[Standard Normal Distribution]]
 - **Leads to:** [[Hurdle Model]], [[Half-Normal Prior]], [[Censoring]]
 - **Part of:** [[MOC 05 - Probability and Distributions|MOC - Probability and Distributions]]
 

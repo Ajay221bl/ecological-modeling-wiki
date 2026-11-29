@@ -17,7 +17,7 @@ A dart score written as "about here, give or take this much" has a dot for the b
 
 The [[Standard Deviation]] describes the data and does not shrink with more samples. The [[Standard Error]] describes the estimate and shrinks with √n. A 95% [[Confidence Interval]] is roughly ± 2 SE, wider for small n. So decide what the bar means and say which in the caption, always: an unlabelled bar is uninterpretable, and SE bars make differences look more convincing than CIs do. Draw them with `geom_errorbar(aes(ymin, ymax))` or `geom_pointrange()` ([[Geoms]]).
 
-Two confusions. Non-overlapping bars do not reliably mean a significant difference; it depends on the bar type, since SE bars can overlap slightly and the means still differ, and 95% CIs can overlap and still differ. And error bars are not always ± SE; there is no convention, so state it. A row of estimates with interval bars is a [[Coefficient Plot]].
+Two confusions. Non-overlapping bars do not reliably mean a significant difference; it depends on the bar type, since SE bars can fail to overlap without a significant difference, and 95% CIs can overlap and still differ. And error bars are not always ± SE; there is no convention, so state it. A row of estimates with interval bars is a [[Coefficient Plot]].
 
 ![[Error bar types.png|700]]
 *What to look at:* the same data with SD, SE and 95% CI bars: the message changes with the choice.

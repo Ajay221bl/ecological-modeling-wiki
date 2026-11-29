@@ -54,7 +54,7 @@ What the Oct 13 run found in the top model, M3 ([[Preliminary Results]]):
 
 ## What would go wrong otherwise
 - A plain [[glm()]] would give falsely small standard errors where visits really are linked (as for focal richness), raising the chance of a "significant" difference that is really just the same points counted again (a higher Type I error rate, meaning more false alarms).
-- Adding PtNum as a [[Fixed Effect]] instead would spend 415 parameters, make Site impossible to estimate (every point belongs to one site, so point terms absorb the site differences), and lose partial pooling.
+- Adding PtNum as a [[Fixed Effect]] instead would spend 375 parameters, make Site impossible to estimate (every point belongs to one site, so point terms absorb the site differences), and lose partial pooling.
 - H3 in [[Hypotheses]] (repeated visits; numbered H2 in the Sep 10 proposal) would be ignored, and the property and habitat comparisons for H1 and H2 would look more certain than they are.
 
 ## Connections

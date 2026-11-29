@@ -73,7 +73,7 @@ Statistics cannot separate property from year when every property was surveyed i
 
 > [!question] Check yourself (Q16)
 > A focal species was detected at a point on visits 1 and 3 but not visit 2. In an occupancy model, why does that history tell you that p is less than 1, and why is that information impossible to get from a single visit?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q16|Q16 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q16|Q16 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[Akaike Weight]], [[Confounding]], [[Credible Interval]], [[Detection History]], [[Distance Bands]], [[Focal Species]], [[Generalized Additive Model]], [[Hierarchical GAM]], [[MCMC]], [[Model Averaging]], [[Multi-species Occupancy Model]], [[N-mixture Model]], [[Occupancy Model]], [[Overdispersion]], [[Posterior Distribution]], [[Predictor Variable]], [[Rate Ratio]], [[Repeat-Visit Design]], [[Residual Diagnostics]], [[Spatial Autocorrelation]], [[Underdispersion]]

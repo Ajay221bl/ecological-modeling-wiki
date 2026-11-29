@@ -26,7 +26,7 @@ The central result is that local habitat explained bird richness at survey point
 
 The two responses behaved as predicted, in opposite directions.
 
-- **All species** were most numerous near large-scale tree-grass edges and rose slightly with tree and scrub cover close to the point. The likely reason is visible in Section [[Project Deep Dive 01 - The Ecology Behind the Question#1.3 Generalists, specialists and what your data are made of|1.3]]: most of the species at your points are birds of shrubs, edges and woodland, so places where woody and open habitat meet add those species to the grassland community.
+- **All-species richness** was highest near large-scale tree-grass edges and rose slightly with tree and scrub cover close to the point. The likely reason is visible in Section [[Project Deep Dive 01 - The Ecology Behind the Question#1.3 Generalists, specialists and what your data are made of|1.3]]: most of the species at your points are birds of shrubs, edges and woodland, so places where woody and open habitat meet add those species to the grassland community.
 
 - **Focal grassland species** dropped by about a third per SD of tree cover within 50 m. This fits tree avoidance by [[Grassland|prairie]] birds (Thompson et al. 2014) and the avoidance of tree-grass boundaries by these same six species (Berry et al. 2026).
 
@@ -60,11 +60,11 @@ Managers conserving declining grassland birds should not use total bird richness
 
 ## 8.7 The project in one minute (for your presentation)
 
-> Grassland birds are declining, partly because trees invade grasslands. I asked whether the number of bird species at a survey point depends more on the local habitat or on which of five Arkansas properties the point is on. I combined three visits per point, used a Poisson [[Mixed Effects Model|mixed model]] with a [[Random Intercept|random intercept]] for property, and compared eight models chosen in advance with AICc. Habitat won clearly: total [[Species Richness|species richness]] was highest near tree-grass edges, because edges add woodland birds, while the six focal grassland species declined by about a third for each [[Standard Deviation|standard deviation]] of tree cover. Habitat explained about half of the differences among properties. What remains cannot be separated from survey year and dates, because each property was surveyed in only one year. The message for management is that total richness is the wrong target: removing trees may lower it while helping the birds that need open grassland.
+> Grassland birds are declining, partly because trees invade grasslands. I asked whether the number of bird species at a survey point depends more on the local habitat or on which of five Arkansas properties the point is on. I combined three visits per point, used a Poisson [[Mixed Effects Model|mixed model]] with a [[Random Intercept|random intercept]] for property, and compared eight models chosen in advance with AICc. Habitat won clearly: total [[Species Richness|species richness]] was highest near tree-grass edges, likely because edges add woodland birds, while the six focal grassland species declined by about a third for each [[Standard Deviation|standard deviation]] of tree cover. Habitat explained about half of the differences among properties. What remains cannot be separated from survey year and dates, because each property was surveyed in only one year. The message for management is that total richness is the wrong target: removing trees may lower it while helping the birds that need open grassland.
 
 > [!question] Check yourself (Q12)
 > Someone asks: “If removing trees lowers species richness, isn’t removing trees bad for [[Biodiversity|biodiversity]]?” How do your results answer this?
-> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q12|Q12 in Part [[Project Deep Dive 14 - Answers to the Self-test Questions|14]]]]
+> Answer: [[Project Deep Dive 14 - Answers to the Self-test Questions#Q12|Q12 in Part 14]]
 
 ## Connections
 - **Concept notes linked in this part:** [[AICc]], [[Biodiversity]], [[Confounding]], [[Ecological Community]], [[Focal Species]], [[Grassland]], [[Habitat Specialist]], [[Mixed Effects Model]], [[Predictor Variable]], [[Random Intercept]], [[Spatial Covariance]], [[Spatial Scale]], [[Species Richness]], [[Standard Deviation]], [[Uninformative Parameters]]

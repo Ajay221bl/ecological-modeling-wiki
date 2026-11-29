@@ -51,7 +51,7 @@ groundDat <-
 ```
 In words: add up the three distance bands into `GroundCount`, and keep the row if it is above 0. `coalesce(Dist_50, 0)` means "use Dist_50, or 0 if it is missing"; in R, anything plus a missing value is missing, and `filter()` would drop that row. The rule never looks at FlyOver, so the 90 mixed rows are kept and the 5 rows with a missing FlyOver are judged on their bands. It also drops the 2 rows with zero in every band and FlyOver = 0 (see [[Open Questions]]).
 
-Richness is then joined onto a full list of visits, so a fly-over-only visit gets richness 0 instead of vanishing. Only one visit is like that: HO55 on 20 June 2022, and it is among the 376 points in the models.
+Richness is then joined onto a full list of visits, so a fly-over-only visit gets richness 0 instead of vanishing. Only one visit is like that: HO55 on 20 June 2022. It stayed in the October Project Report's models; the Final Draft drops it as a data-entry error (a single fly-over logged on the same day as HO55's round 2 visit), so every point keeps exactly three visits.
 
 History (marked so the change is traceable): the Sep 10 script used `filter(is.na(FlyOver) | FlyOver == 0)`. It dropped the 90 mixed rows, and 2 whole visits vanished (1,248 instead of 1,250). The final proposal (Oct 12) chose the ground rule, and the script was fixed Oct 13. See [[Decision Log]] and [[R Scripts Walkthrough]].
 

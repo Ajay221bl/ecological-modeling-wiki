@@ -18,7 +18,7 @@ status: seedling
 **Syllabus week:** Tue Aug 18, "What is 'modeling?' and WHY model?"
 
 > [!warning] Verify
-> Not in my readings folder. These notes come from the open-access version on PubMed Central (PMC8187274), read on 2026-10-22. The page numbers aren't available, so I cite sections.
+> The PDF is in the readings folder (Tredennick2021ModelSelection.pdf). These notes were first written from the open-access version on PubMed Central (PMC8187274), read on 2026-10-22, so they cite sections rather than pages.
 
 ## What it's about
 It uses one dataset (alpine butterfly *Parnassius smintheus* growth rates in 11 meadows from 1995 to 2015, with about 96 weather covariates) and analyses it three times, once for each goal. That shows how the "right" model and the right selection tool change with the goal.

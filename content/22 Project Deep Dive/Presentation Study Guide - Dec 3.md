@@ -175,7 +175,7 @@ Here is your own table, unpacked with the real log-likelihoods ([[Project Deep D
 - **M3c, all species:** log L = −938.385, so lack of fit = 1,876.77. The penalty is 14 plus the 0.30 correction, giving AICc = **1,891.07**.
 - **M0, all species:** log L = −956.212, so lack of fit = 1,912.42. The penalty is 8 plus 0.11, giving AICc = **1,920.53**.
 - The three habitat terms bought 35.65 units of better fit for about 6.2 units of extra penalty. Net gain: **29.5 AICc units**, which is overwhelming.
-- **M2a, all species** (small-window covariance alone) raised log L by only 0.16, less than the extra penalty of 2. So M2a scores *worse* than the null model. That is AIC working as intended: a useless predictor makes the score go up.
+- **M2a, all species** (small-window covariance alone) raised log L by only 0.16, so lack of fit fell by just 0.32, less than the extra penalty of 2. So M2a scores *worse* than the null model. That is AIC working as intended: a useless predictor makes the score go up.
 - **ΔAICc** is each model's distance from the best ([[Delta AIC]]). An **Akaike weight** w turns those distances into relative support that adds up to 1, w ∝ exp(−Δ/2) ([[Akaike Weight]], [[Project Deep Dive 05 - Choosing Among Models with AICc#5.6 ΔAICc and Akaike weights|Deep Dive 5.6]]). For all species, M3c has w = 0.97. Its nearest rival, M3b, is 8.4 units behind, an **evidence ratio** of exp(8.4/2) ≈ 66 to 1 ([[Evidence Ratio]]).
 
 **The uninformative parameter trap (Arnold 2010).** Add one useless predictor to a good model and the fit can't get worse, so the new model lands about 2 AICc units behind, close enough to look "similarly supported" ([[Uninformative Parameters]], [[Project Deep Dive 05 - Choosing Among Models with AICc#5.7 Rules of thumb, and the uninformative-parameter trap|Deep Dive 5.7]]). So you didn't trust Δ < 2 alone. You also checked whether each rate ratio's 95% confidence interval excluded 1 ([[Wald Confidence Interval]], [[Confidence Interval]], [[Project Deep Dive 04 - Statistics from the Ground Up#4.10 Standard errors, confidence intervals and p-values|Deep Dive 4.10]]). This matters for your focal result. M3a (cover + covariance at 0.81 ha) beats M1 (cover only) by just 1.8 units, an evidence ratio of only 2.4, and the covariance rate ratio's CI, 0.99 to 1.34, just touches 1. So the evidence for small-scale spatial covariance in focal richness is **weak**, and tree cover is the clear focal result.
@@ -393,13 +393,13 @@ You have about **2 minutes** for questions, so expect 1 to 3, very likely from D
 "Spearman uses ranks, so skew and outliers don't throw it off. Spatial covariance has a big pile of values near zero and a long negative tail."
 
 **"Why standardize the covariates?"**
-"Their units are wildly different: covariance units versus percent cover. Standardizing puts every effect on a 'per standard deviation' scale so they can be compared, it makes the intercept describe an average point, and it helps the model fit. Table 3 converts each SD back: 243 covariance units at 65.61 ha, 35 percentage points of tree cover and 20 of scrub."
+"Their units are wildly different: covariance units versus percent cover. Standardizing puts every effect on a 'per standard deviation' scale so they can be compared, it makes the intercept describe a point with average habitat, and it helps the model fit. Table 3 converts each SD back: 243 covariance units at 65.61 ha, 35 percentage points of tree cover and 20 of scrub."
 
 **"Why Wald confidence intervals?"**
 "They're the standard quick interval: the estimate ± 1.96 standard errors on the log scale, then exponentiated. With 376 points they should be close to profile intervals. Profile or bootstrap intervals would be more exact, especially for the property variance."
 
 **"What happened to the 40 points you dropped? Could that bias things?"**
-"39 were flood-masked, so the satellite product has no cover values there, and 2 lacked land cover. AICc needs every model fitted to the same rows, so I used the 376 complete points. Holla Bend lost the most, 22 of its 84 points. The results describe the non-flooded points, so wetter points are under-represented."
+"39 were flood-masked, so the satellite product has no cover values there, and 2 lacked land cover (one point lacked both). AICc needs every model fitted to the same rows, so I used the 376 complete points. Holla Bend lost the most, 22 of its 84 points. The results describe the non-flooded points, so wetter points are under-represented."
 
 **"Why average the sky code when it's categorical?"**
 "Higher codes mean poorer viewing, so the mean works as a rough ordered index. It had no clear effect on either response, so this choice doesn't drive any conclusion."
@@ -411,7 +411,7 @@ You have about **2 minutes** for questions, so expect 1 to 3, very likely from D
 "I didn't model it. 212 of the 376 points were roadside. It's in the data and would be a sensible detection covariate to explore, since roads add noise and edges."
 
 **"How did you compute Moran's I?"**
-"With DHARMa's spatial test on the scaled residuals, using inverse-distance weights from each point's coordinates. The distances came from longitude and latitude as flat coordinates, which slightly stretches east-west distances, but a check in kilometres gave the same Moran's I to two decimals."
+"With DHARMa's spatial test on the scaled residuals, using inverse-distance weights from each point's coordinates. The distances came from longitude and latitude as flat coordinates, which slightly stretches east-west distances, but a check with Pearson residuals gave the same Moran's I to two decimals in kilometres as in degrees."
 
 ### Results and interpretation
 
@@ -448,45 +448,45 @@ You have about **2 minutes** for questions, so expect 1 to 3, very likely from D
 
 ---
 
-## Part 5. Slide outline with speaking script (about 6 minutes)
+## Part 5. Slide outline with speaking script (about 6 to 7 minutes)
 
-Ten slides plus a title slide and backups. The times add up to about 6 minutes. Methods and Results (slides 4 to 8) take most of it, as the syllabus asks. The script lines are suggestions: say them in your own words.
+Ten slides plus a title slide and backups. The times add up to 410 seconds, just under 7 minutes, so treat them as upper limits. Methods and Results (slides 4 to 8) take most of it, as the syllabus asks. The script lines are suggestions: say them in your own words.
 
 **Slide 0. Title (5 s).** "Habitat, not property, explains grassland bird richness in Arkansas." Your name, the course and the date.
 
 **Slide 1. Why it matters (35 s).** A simple picture of open prairie vs prairie with a tree line, plus one line on the decline (Rosenberg et al. 2019).
-*Say:* "Grassland birds have declined faster than almost any group of North American birds, largely because trees are spreading into grassland. Many grassland specialists avoid trees. Berry and colleagues measured this with spatial covariance, which tells you whether tree and grass cover are separated, as at an edge, or not."
+*Say:* "Grassland birds have declined faster than almost any other group of North American birds since 1970, largely because of habitat loss and trees and shrubs spreading into open grassland. Many grassland specialists avoid trees and the edges they create. Berry and colleagues showed that six declining grassland species here in Arkansas avoided tree-grass boundaries and did best in grassland cores. They found those cores with spatial covariance, a satellite measure of how tree and grass cover are arranged around a point."
 
 **Slide 2. Spatial covariance in one picture (30 s).** Figure 1.1 from [[Project Deep Dive 01 - The Ecology Behind the Question#1.6 Spatial covariance: measuring whether trees and grass are separated|Deep Dive 1.6]], or the two 4-pixel windows from section 1.2, with "negative = boundary, near zero = core".
-*Say:* "In a boundary window, wherever grass is high, trees are low, so the covariance is strongly negative. In an open core, trees never vary, so it's near zero."
+*Say:* "Here is that measure in one picture. Take a small window of satellite pixels around a point. In a boundary window, wherever grass cover is high, tree cover is low, and the other way round, so the covariance is strongly negative. In an open core, tree cover is near zero everywhere, so it never varies, and the covariance is near zero. So negative means an edge, and near zero means a core."
 
 **Slide 3. Question and hypotheses (40 s).** H1 vs H2 with their predictions. Two responses: all species and the six focal species, with small photos or names.
-*Say:* "Properties differ in management, year, dates and observers, so a difference among properties doesn't say why richness differs. I asked how much of the variation is explained by the habitat around each point, and how much of the difference among properties habitat accounts for. I predicted opposite responses: more species overall at edges, fewer grassland specialists near trees."
+*Say:* "The five properties differ in management, survey year, dates and observers, so a difference among properties doesn't tell you why richness differs. So I asked how much of the variation is explained by the habitat around each point, and how much of the difference among properties habitat accounts for. If properties still differ a lot after habitat is in the model, that supports H1, property identity. If habitat absorbs most of the difference, that supports H2, local habitat. I also predicted opposite responses: more species overall near edges, fewer specialists near trees."
 
 **Slide 4. Data (40 s).** The point map (Figure 2.1 in [[Project Deep Dive 02 - How the Data Were Collected#2.6 The two data files and their quirks|Deep Dive 2.6]]) or a list of the five properties, with 376 points and 3 visits combined per point. Cumulative richness: all species 3 to 22 (mean 11.3), focal 0 to 4 (mean 0.97). Covariates: spatial covariance at three window sizes, tree and scrub cover within 50 m, mean wind and sky.
-*Say:* "Each point was visited three times. I combined the visits into one count per point, so repeat visits don't count as independent data. Birds seen only flying over were excluded."
+*Say:* "The data are point counts from 2022 and 2023: 376 points, each visited three times. I combined the three visits into one count per point, the number of species detected on the ground across all three, so repeat visits aren't treated as independent data. Birds seen only flying over were excluded. All-species richness ranged from 3 to 22, with a mean of about 11; focal richness ranged from 0 to 4, with a mean of about 1. For habitat I used spatial covariance at three window sizes, plus tree and scrub cover within 50 metres of the point."
 
 **Slide 5. Model and candidate set (60 s).** The model in words plus Table 1.
-*Say:* "Richness is a count, so I used Poisson models with a log link, which means each effect multiplies richness by a rate ratio. Every model has a random intercept for property, so points on the same property aren't treated as independent, plus mean wind and sky for detection conditions. I wrote eight models down in advance: property only, cover only, spatial covariance at each of three scales, and covariance plus cover. I compared them once with AICc, and I checked that each effect's confidence interval excluded 1, so an uninformative variable couldn't sneak in."
+*Say:* "Richness is a count, so I used Poisson models with a log link, which means each effect multiplies richness by a rate ratio. A rate ratio of 0.9, for example, means 10% fewer species per standard deviation of that variable. Every model has a random intercept for property, so points on the same property aren't treated as independent, plus mean wind and sky for detection conditions. I wrote eight models down in advance: property only, cover only, spatial covariance at each of three scales, and covariance plus cover at each scale. I compared them once with AICc, which is AIC corrected for sample size, where lower is better. And I checked that each effect's confidence interval excluded 1, so an uninformative variable couldn't sneak in."
 
 **Slide 6. Results 1: which model wins (55 s).** Title: *"Tree-grass boundary strength at 65.61 ha, tree cover and shrub cover best explained all-species richness."* A simplified Table 2 showing ΔAICc only, or Figure 5.1 from [[Project Deep Dive 05 - Choosing Among Models with AICc#5.6 ΔAICc and Akaike weights|Deep Dive 5.6]], with the best rows highlighted.
-*Say:* "Habitat beat the property-only model by about 30 AICc units for all species and 43 for focal species. For all species, the largest window won clearly, with 97% of the weight, and support rose steadily with window size. That 810-metre window reaches about 400 metres from the point, the same distance birds were counted to. For focal species, every model with tree cover was more than 30 units ahead of every model without it."
+*Say:* "Habitat beat the property-only model by about 30 AICc units for all species and 43 for focal species, which is overwhelming support. For all species, the largest window won clearly, with 97% of the weight, and support rose steadily with window size. That 810-metre window reaches about 400 metres from the point, the same distance birds were counted to. For focal species, every model with tree cover was more than 30 units ahead of every model without it. The smallest window ranked first, but the cover-only model was within 2 units, so the focal result is really about tree cover, not boundary strength."
 
 **Slide 7. Results 2: opposite responses (60 s).** Title: *"All species gain at edges; grassland specialists lose with trees."* Your Figure 3, or Figure 2 if time is tight.
-*Say:* "All-species richness was 6% lower per SD of spatial covariance, so it was highest at strong tree-grass edges, falling from about 14 species to 10 across the range. Tree and scrub cover each added about 5%. Focal richness did the opposite: 35% lower per SD of tree cover, from about 1.2 species with no trees nearby to about 0.35 under full tree cover. Wind cut detected richness by 17% per step."
+*Say:* "Here are the effects from the best models. All-species richness was 6% lower per SD of spatial covariance, so it was highest at strong tree-grass edges, falling from about 14 species to 10 across the range. Tree and scrub cover each added about 5%. Focal richness did the opposite: 35% lower per SD of tree cover, from about 1.2 species with no trees nearby to about 0.35 under full tree cover. All of these intervals exclude 1. Wind also cut detected richness by 17% per step, which is why it's in every model. So the two groups move in opposite directions with trees, just as predicted."
 
 **Slide 8. Results 3: property differences (30 s).** Title: *"Habitat accounts for about half of the differences among properties."* Show σ²_property: 0.017 → 0.008 (−52%) for all species and 0.216 → 0.090 (−58%) for focal species. Figure 4.4 from [[Project Deep Dive 04 - Statistics from the Ground Up#4.13 Partial pooling: how the property effects are estimated|Deep Dive 4.13]] makes this visual.
-*Say:* "Adding habitat roughly halved the variance among properties, which supports H2 over H1. The remaining differences can't be interpreted, because each property was surveyed in a single year and on different dates."
+*Say:* "Adding habitat roughly halved the variance among properties, which supports H2 over H1. Even so, some difference remains: after habitat, focal richness was about 44% higher than at a typical property at Bald Knob and 35% lower at Holla Bend. Those leftover differences can't be interpreted, because property is tangled up with survey year, dates and observers."
 
 **Slide 9. Checks and limitations (35 s).** Three bullets: underdispersion (intervals conservative, and an alternative distribution gave the same ranking), weak spatial autocorrelation, and detection not modelled, with occupancy as the next step.
-*Say:* "The counts were less variable than Poisson assumes, which makes my intervals conservative. There was weak spatial autocorrelation. Most importantly, richness here is detected species. A multi-species occupancy model would separate detection from presence, and that's my next step."
+*Say:* "Three checks. The counts were less variable than Poisson assumes, which makes my intervals conservative, and a generalized Poisson refit, which allows that, gave the same model ranking. There was weak spatial autocorrelation in the residuals. Most importantly, richness here is detected species, not true species. A multi-species occupancy model would separate detection from presence, and that's my next step."
 
 **Slide 10. Take-home (20 s).** Title: *"Total richness is the wrong target for grassland conservation."*
-*Say:* "The richest points were generally not the best for grassland specialists. Reducing trees inside grassland may lower total richness while helping the birds that are declining. Thank you."
+*Say:* "The richest points were generally not the best for grassland specialists, so total richness is the wrong target. Reducing trees inside grassland may lower total richness while helping the birds that are actually declining. If you manage for those birds, measure success with them. Thank you."
 
 **Backup slides (show only if asked):** the full Table 2 with AICc and weights; Table 3 with rate ratios; DHARMa plots (Figures 6.2 and 6.3 in [[Project Deep Dive 06 - Checking the Models#6.5 DHARMa simulated residuals|Deep Dive 6.5]]) and the generalized Poisson refit; what changed from the Report (1.10); how the three windows map onto the ground.
 
-**Delivery tips.** Speak at about 140 words per minute. The script is about 750 words, so it fits in 6 minutes with pauses. Point at the figure as you describe it. When a question comes, pause one second, repeat the question in your own words, then answer in the three-part shape.
+**Delivery tips.** Speak at about 140 words per minute. The script is about 840 words, about 6.0 minutes at that pace, which leaves room for pauses and for pointing at each figure inside the 7-minute limit. Time one full run-through out loud: if you land under 5 minutes, slow down on slides 6 and 7; if you pass 7, trim slide 3. Point at the figure as you describe it. When a question comes, pause one second, repeat the question in your own words, then answer in the three-part shape.
 
 ---
 

@@ -43,7 +43,7 @@ Why can't a GLM model the mean directly as a straight line, and what exactly doe
 Pick the family from the response type, accept its default link unless you have a reason, and always convert predictions with the inverse link before presenting them.
 
 ## What would go wrong otherwise
-Without a link, predictions leave the possible range and fitting can fail outright. Transforming the data instead (log(y + 1)) changes what is being modeled and breaks on zeros.
+Without a link, predictions leave the possible range and fitting can fail outright. Transforming the data instead changes what is being modeled: log(y) breaks on zeros, and log(y + 1) only dodges them by adding an arbitrary constant.
 
 ## Explain it back
 - Explain to a friend why a probability can't be a straight line in x.
