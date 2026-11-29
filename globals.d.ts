@@ -16,6 +16,7 @@ export declare global {
     quartzPopover?: {
       graphNodeEnter(href: string, nodeId: string, clientX: number, clientY: number): void
       graphNodeLeave(): void
+      graphNodeTap(href: string, nodeId: string): void
       closeAll(): void
     }
   }

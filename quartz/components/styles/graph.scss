@@ -10,11 +10,17 @@
     border-radius: 5px;
     border: 1px solid var(--lightgray);
     box-sizing: border-box;
-    height: 250px;
+    height: 380px;
     margin: 0.5em 0;
     position: relative;
     overflow: hidden;
 
+    // below the desktop breakpoint the graph sits under the note, full width
+    @media all and not ($desktop) {
+      height: min(460px, 60vh);
+    }
+
+    & > .local-graph-expand,
     & > .global-graph-icon {
       cursor: pointer;
       background: none;
@@ -28,12 +34,154 @@
       margin: 0.3rem;
       top: 0;
       right: 0;
+      z-index: 1;
       border-radius: 4px;
       background-color: transparent;
       transition: background-color 0.5s ease;
       cursor: pointer;
       &:hover {
         background-color: var(--lightgray);
+      }
+    }
+
+    & > .local-graph-expand {
+      right: 28px;
+    }
+
+    // bigger, always-visible buttons on touch screens
+    @media (hover: none), (pointer: coarse) {
+      & > .local-graph-expand,
+      & > .global-graph-icon {
+        width: 40px;
+        height: 40px;
+        padding: 0.5rem;
+        opacity: 0.85;
+        background-color: var(--light);
+        border: 1px solid var(--lightgray);
+      }
+      & > .local-graph-expand {
+        right: 46px;
+      }
+    }
+  }
+
+  & .graph-overlay-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--lightgray);
+    background-color: var(--light);
+    color: var(--dark);
+    font-size: 1.1rem;
+    cursor: pointer;
+    z-index: 2;
+    &:hover {
+      background-color: var(--highlight);
+    }
+  }
+
+  & > .global-graph-outer > .graph-overlay-close {
+    position: fixed;
+    top: calc(10vh + 0.6rem);
+    right: calc(10vw + 0.6rem);
+    @media all and not ($desktop) {
+      right: calc(5% + 0.6rem);
+    }
+  }
+
+  & > .expanded-graph-outer {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    background-color: rgba(0, 0, 0, 0.15);
+    display: none;
+    overflow: hidden;
+
+    &.active {
+      display: block;
+    }
+
+    & > .expanded-graph-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 92vw;
+      height: 88vh;
+      height: 88dvh;
+      max-width: 1400px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--lightgray);
+      background-color: var(--light);
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+
+      @media all and ($mobile) {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+
+      & > .expanded-graph-bar {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        padding: 0.6rem 3.6rem 0.6rem 1rem;
+        border-bottom: 1px solid var(--lightgray);
+
+        & > .expanded-graph-title {
+          font-family: var(--headerFont);
+          font-weight: $semiBoldWeight;
+        }
+
+        & > .expanded-graph-depth {
+          display: inline-flex;
+          border: 1px solid var(--lightgray);
+          border-radius: 999px;
+          overflow: hidden;
+
+          & > button {
+            border: none;
+            background: transparent;
+            color: var(--darkgray);
+            padding: 0.45rem 0.85rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            &.active {
+              background-color: var(--secondary);
+              color: var(--light);
+            }
+          }
+        }
+
+        & > .graph-overlay-close {
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+
+      & > .expanded-graph-container {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        touch-action: none;
+      }
+
+      & > .expanded-graph-hint {
+        font-size: 0.8rem;
+        color: var(--gray);
+        padding: 0.4rem 1rem calc(0.4rem + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--lightgray);
       }
     }
   }
@@ -70,4 +218,9 @@
       }
     }
   }
+}
+
+html.graph-overlay-open,
+html.graph-overlay-open body {
+  overflow: hidden;
 }
